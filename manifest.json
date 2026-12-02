@@ -66,13 +66,13 @@
   },
   {
     "path": "practice/r-practice.zip",
-    "bytes": 918157,
-    "sha256": "b24f3962f82f092708a549f0ad22921f8e64373fc64a5ea79855cbbba4b4eee5"
+    "bytes": 918238,
+    "sha256": "51a03b539025759f28c739c3c21469df3c8a77fee8a8f1351d57546e208ea540"
   },
   {
     "path": "practice/r-course.zip",
-    "bytes": 227549,
-    "sha256": "84449b3a6771599f3f53b1dade3da60b7dafe05af232293d4f7918869b7d082f"
+    "bytes": 227586,
+    "sha256": "0e2b3749ceb37fa044399e5b438d0844a4df16ae4582e96f602d4f5b304da6d0"
   },
   {
     "path": "practice/library-report.zip",
@@ -251,8 +251,8 @@
   },
   {
     "path": "practice/autumn-03.ipynb",
-    "bytes": 54858,
-    "sha256": "2493d3e5f480b0e5b7f3b398586c1e389e14f99dc99fb2a76bb62444bca36780"
+    "bytes": 54843,
+    "sha256": "9092bb60275fcd355b2fdad80c9338d7e9c1f7301d2d7436228e12b15bc5d03d"
   },
   {
     "path": "practice/autumn-03.R",
@@ -261,18 +261,18 @@
   },
   {
     "path": "practice/autumn-04.ipynb",
-    "bytes": 61651,
-    "sha256": "22cbdc00718fc1caea6648dcdfd7eb050152bd884773ed44fe378f394f6c5381"
+    "bytes": 61789,
+    "sha256": "9f933c6d3e0b73343014792f26ec34951ffb56899f69b8dead1a0680bbd01358"
   },
   {
     "path": "practice/autumn-04.R",
-    "bytes": 12013,
-    "sha256": "310ba0e8146a63fac1584d4bd0c236fb7abf65a2d393bad6f83c075a55bc4305"
+    "bytes": 12151,
+    "sha256": "9ae1933d661ad1dd60c3f8f0514373a7b0d313773d0951f00e09f1c639376dac"
   },
   {
     "path": "practice/autumn-05.ipynb",
-    "bytes": 58646,
-    "sha256": "05d9a663b621fac914c220104155dc34d44c854fa4fba28892a45257772930b7"
+    "bytes": 58706,
+    "sha256": "db1793304cc82cc37f7168414a4bf82841fdcbc5e84e02fc9bcb831f1788c342"
   },
   {
     "path": "practice/autumn-05.R",
@@ -291,8 +291,8 @@
   },
   {
     "path": "practice/autumn-07.ipynb",
-    "bytes": 57950,
-    "sha256": "4f80001e57600c0206fa221ad3fd56b1626ff547d26ecb6fbd9aeb30b53c0c9e"
+    "bytes": 58194,
+    "sha256": "9990cc5c2d961997243916dec25deef57c5062115f6703c6661c2c5f346d80ad"
   },
   {
     "path": "practice/autumn-07.R",
