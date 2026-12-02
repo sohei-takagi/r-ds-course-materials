@@ -13,7 +13,6 @@ weather
 # 日付による対応 ----
 
 weather <- weather |>
-  mutate(date = as.Date(date)) |>
   arrange(date)
 weather |>
   summarize(

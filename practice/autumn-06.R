@@ -10,7 +10,6 @@
 library(tidyverse)
 
 weather <- readr::read_csv(file = "data/kanagawa-temperature.csv", show_col_types = FALSE) |>
-  mutate(date = as.Date(date)) |>
   arrange(date)
 fit <- lm(formula = ebina_max_c ~ yokohama_max_c, data = weather)
 weather <- weather |>
@@ -230,7 +229,7 @@ temperature_bins |>
 at_30 <- data.frame(yokohama_max_c = 30)
 mean_interval <- predict(fit, newdata = at_30, interval = "confidence", level = 0.95)
 day_interval <- predict(fit, newdata = at_30, interval = "prediction", level = 0.95)
-round(rbind(mean_temp = mean_interval, one_day = day_interval), 2)
+round(rbind(mean_temp = mean_interval[1, ], one_day = day_interval[1, ]), digits = 2)
 
 # 区間の幅 ----
 

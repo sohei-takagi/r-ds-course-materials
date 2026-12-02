@@ -83,7 +83,7 @@ rbind(
   staff_baseline = unname(coef(fit_before_factor)),
   self_baseline = unname(coef(fit_self_first))
 )
-max(abs(fitted(fit_before_factor) - fitted(fit_self_first)))
+all.equal(fitted(fit_before_factor), fitted(fit_self_first))
 
 # 3 水準の回帰 ----
 
@@ -163,7 +163,7 @@ c(manual = sum(pieces$contribution), model = unname(fitted(varying)[one]))
 queue$lunch_first <- relevel(queue$period, ref = "lunch")
 lunch_baseline <- lm(formula = seconds ~ counter * lunch_first, data = queue)
 round(coef(lunch_baseline), 1)
-max(abs(fitted(lunch_baseline) - fitted(varying)))
+all.equal(fitted(lunch_baseline), fitted(varying))
 
 # 群内のばらつき ----
 
@@ -287,7 +287,6 @@ last_five <- data.frame(
 )
 last_five
 c(
-  maximum_recorded_so_far = max(last_five$elapsed),
   mean_of_elapsed = mean(last_five$elapsed),
   mean_of_completed = mean(last_five$elapsed[last_five$started_checkout])
 )
@@ -380,11 +379,11 @@ queue |>
 
 # 演習 ----
 
-# 秋の中間課題です。一般クラスは問 1〜3，アドバンストクラスは問 1〜4 に答えてください。昼休み中と昼休み後の待ち時間を比較する表を作り，初めてその表を見る学生に向けて説明します。
+# 秋の中間課題です。一般クラスは問 1〜3，アドバンストクラスは問 1〜4 に答えてください。売店の 30 人の記録を使います。モデルは昼休み前を含む 30 人全員に当てはめた `common` と `varying` を使い，表では昼休み中と昼休み後を比べてください。
 
-# 表には秒と明記し，どちらのレジの値からどちらを引いたかを示してください。Positron または RStudio では，表を作るコードと，回答をコメントに書いた `.R` ファイルを提出します。ノートブックで取り組んだ方は，表・コード・回答を保存した `.ipynb` ファイルを提出してください。
+# 初めてこの表を見る学生に伝わるように，待ち時間の単位と，どちらのレジの値からどちらを引いたかを書いてください。Positron または RStudio では，表を作るコードと，回答をコメントに書いた `.R` ファイルを提出します。ノートブックで取り組んだ方は，表・コード・回答を保存した `.ipynb` ファイルを提出してください。
 
-# 1. 各条件の人数と，両方のレジの実測平均を表にまとめます。「セルフ − 有人」の差を昼休み中・昼休み後でそれぞれ計算し，二つの時間帯で差が何秒変わったかを書いてください。
+# 1. 昼休み中と昼休み後について，レジ別の人数と平均待ち時間を表にまとめてください。各時間帯で「セルフ − 有人」を求め，その差が昼休み中から後にかけて何秒増えたか，または何秒減ったかを答えましょう。
 
 # 問 1 のコード
 

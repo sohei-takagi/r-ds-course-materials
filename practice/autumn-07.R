@@ -257,7 +257,11 @@ round(
   3
 )
 
-# 条件のある説明 ----
+# 材積の差と予測値 ----
+
+3 * coef(fit_metric)["height_m"]
+tree_30cm <- data.frame(diameter_cm = 30, height_m = 23)
+predict(fit_metric, newdata = tree_30cm)
 
 # 駅からの徒歩時間と家賃（補足） ----
 
