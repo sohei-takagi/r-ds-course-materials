@@ -88,7 +88,7 @@ sum(freq$probability)
 
 freq |>
   mutate(extreme = abs(difference) >= abs(observed)) |>
-  ggplot(mapping = aes(x = difference, y = ways)) +
+  ggplot(aes(x = difference, y = ways)) +
   geom_vline(xintercept = c(-abs(observed), abs(observed)), linetype = "dashed") +
   geom_segment(aes(xend = difference, y = 0, yend = ways), color = "grey50") +
   geom_point(aes(shape = extreme, color = extreme), size = 2.5) +
@@ -338,11 +338,28 @@ sapply(observed_cases, function(x) {
 
 # 演習 ----
 
+# 15〜20 分で，実験を担当した人に返す短いメモを書きます。
+
 # 1. `table(null_differences)` には 18 種類の得点差と，それぞれの差になる割付の数が並びます。得点差が正になる割付と負になる割付は，それぞれ 70 通りのうち何通りですか。二つの組が受け取るカードをそっくり交換すると，得点差の符号がどうなるかを使って説明してください。
+
+# 問 1 のコード
+
+# 回答
+#
 
 # 2. もし得点が同じ 8 個で，実際のくじが `c(2, 3, 4, 8)` を選んでいたら，観測された差と両側 p 値はどう変わりますか。手がかりは `new_observed <- difference(c(2, 3, 4, 8))` です。帰無分布の 70 個を作り直す必要があるかも考えます。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 実際の方法がくじ引きではなく，参加者が好きなカードを選ぶ方法だったとします。選んだ人にどんな違いがありそうですか。「どの 4 人も同じ確率」という計算のどの部分が使えなくなるかを説明してください。
+
+# 問 3 のコード
+
+# 回答
+#
 
 # 検算 ----
 

@@ -70,10 +70,7 @@ by_dept |>
   select(Dept, Gender, Admitted, applicants, admit_pct) |>
   arrange(Dept)
 
-ggplot(
-  data = by_dept,
-  mapping = aes(x = Dept, y = admit_pct, shape = Gender, color = Gender)
-) +
+ggplot(by_dept, aes(x = Dept, y = admit_pct, shape = Gender, color = Gender)) +
   geom_point(size = 3, position = position_dodge(width = 0.32)) +
   scale_y_continuous(limits = c(0, 100)) +
   scale_color_manual(values = c(Male = "#1F6578", Female = "#A55319")) +
@@ -148,11 +145,31 @@ left_join(by_dept, common_mix, by = "Dept", relationship = "many-to-one") |>
 
 # 1. C 専攻の男性と女性について，合格者数，出願者数，合格割合を示します。どちらの割合が高いかは，全体の比較と同じでしょうか。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. `result_counts` の `group_by()` に渡す列を替え，「女性出願者のうち不合格だった割合」と「不合格者のうち女性だった割合」を求めてください。分子が同じでも値が違う理由を，分母の人数で説明します。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 女性出願者全体の合格割合のうち，F 専攻で合格した人の分は何ポイントですか。まず，F 専攻の女性の合格割合に，女性出願者のうち F 専攻を選んだ割合（`composition` の `share`）を掛けます。次に，全出願者のうち F 専攻を選んだ割合（`common_mix` の `weight`）を重みに使うと，何ポイントに変わりますか。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 6 専攻のデータから伝えられる事実を 2 文で紹介してください。1 文目は全体，2 文目は自分で選んだ専攻の比較にします。調査年と対象も添えてください。
+
+# 問 4 のコード
+
+# 回答
+#
 
 # 人数のない区分（補足） ----
 
@@ -203,10 +220,7 @@ passengers <- manifest |>
   count(Class, Survived, wt = freq, name = "people")
 passengers
 
-passenger_plot <- ggplot(
-  data = passengers,
-  mapping = aes(x = Class, y = people, fill = Survived)
-) +
+passenger_plot <- ggplot(passengers, aes(x = Class, y = people, fill = Survived)) +
   scale_fill_manual(values = c(No = "#B7CBD0", Yes = "#975126"))
 passenger_plot +
   geom_col() +
@@ -259,13 +273,38 @@ branches |>
 
 # 1. `Titanic` から 2 等の成人を取り出し，乗船人数と生存人数を求めます。「2 等の成人のうち生存した割合」と「生存した成人のうち 2 等だった割合」を，分子・分母から計算してください。後者の分母に乗組員を含めたかも書き添えます。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 0 人の区分を含む子どもの表で，各区分の生存率の単純平均を計算し，子ども全体の生存率と比べます。`NaN` を 0 に置き換えた場合には，何人をどの分母に追加したことになるでしょうか。それとも，その計算に対応する分母を説明できないでしょうか。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 棒の長さを人数にした図で 1 等と 3 等の生存者を比べ，次に構成比の図で同じ 2 区分を比べます。どちらの問いに，どちらの図を使うかを示してください。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 図書館の 2 種類の割合が必ず一致する簡単な例を自分で作ってください。各館の総冊数を等しくそろえる方法と，すべての館の割合を同じにする方法を，一つずつ試せます。
 
+# 問 4 のコード
+
+# 回答
+#
+
 # 5. `branches` から任意の 1 館を除いて，児童書の全冊数に占める割合を計算し直します。結果が上がるか下がるかを，その館の児童書割合と，除く前の全体割合を比べて予想してください。
+
+# 問 5 のコード
+
+# 回答
+#
 
 # 野球の打率（補足） ----
 
@@ -313,10 +352,7 @@ batting_mix |>
 
 # 二つの年を線で結ぶ ----
 
-ggplot(
-  data = season_rates,
-  mapping = aes(x = year, y = average, group = player, color = player)
-) +
+ggplot(season_rates, aes(x = year, y = average, group = player, color = player)) +
   geom_line() +
   geom_point(aes(size = at_bats), alpha = 0.8) +
   scale_x_continuous(breaks = c(1995, 1996)) +
@@ -354,11 +390,31 @@ season_rates |>
 
 # 1. `mean(average)` と `weighted.mean(average, at_bats)` を選手別に求めます。実際に数えた打数をすべて含む打率を返すのはどちらでしょうか。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 1995 年と 1996 年を合わせた全選手の打数構成（この例では 2 選手，4 行の合計）を 2 人に共通の重みとして用い，調整後の打率を計算してください。5 段階の `mix_grid` を使った順位と一致しますか。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 仮に両年とも二人の打数がまったく同じであれば，両年で高い方が通算でも高くなる理由を説明してください。「同じ」は年の間か，選手の間か，どちらを指すかを明記します。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 2 年分を一つにした表だけを渡された場合，両方の年でもジーターが高かったと断定できるでしょうか。それを確かめるために追加で欲しい表を，必要な列名で答えてください。
+
+# 問 4 のコード
+
+# 回答
+#
 
 # 分類結果の評価（補足） ----
 
@@ -428,7 +484,7 @@ day_results |>
 day_results |>
   select(day, Unreadable = found, Readable = wrong_alarm) |>
   pivot_longer(-day, names_to = "actual", values_to = "parcels") |>
-  ggplot(mapping = aes(x = parcels, y = day, fill = actual)) +
+  ggplot(aes(x = parcels, y = day, fill = actual)) +
   geom_col(width = 0.60) +
   scale_fill_manual(values = c(Unreadable = "#A45525", Readable = "#B6CFD2")) +
   labs(x = "Parcels sent for inspection", y = "Day", fill = "Actual label")
@@ -462,11 +518,31 @@ crossing(policies, minutes_per_miss = c(2, 8, 20)) |>
 
 # 1. A 日の荷物について「機械で通したものに限ると，実際に印字が読めた割合」を計算してください。分子と分母を件数で書き，適合率の計算と比べましょう。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 人に回せるのは 1 日 100 個までだとします。A 日と B 日のどちらならこの条件で運用できますか。適合率と人員の都合では，どの日の成績が良く見えるかがどう違いますか。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 2 日分の精度を一つにまとめるとき，各日の適合率を単純平均する計算と，両日の `found` の合計を `flagged` の合計で割る計算を比べてください。後者の計算に相当する重みを挙げましょう。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 全部通す場合と機械を使う場合の合計時間が等しくなる条件を，後からの対応時間を変えて検証してください。検査に 1 個あたり 2 分かかるとき，境目はどちらへ動きますか。
+
+# 問 4 のコード
+
+# 回答
+#
 
 # 未回答のある割合（補足） ----
 
@@ -522,10 +598,7 @@ sites <- tribble(
 sites |>
   select(site, response_rate, yes_rate, lower, upper)
 
-ggplot(
-  data = sites,
-  mapping = aes(y = site)
-) +
+ggplot(sites, aes(y = site)) +
   geom_segment(aes(x = lower, xend = upper, yend = site),
                linewidth = 1.4, color = "#9BB9C0") +
   geom_point(aes(x = yes_rate), size = 3.4, color = "#A25526") +
@@ -571,10 +644,30 @@ updated |>
 
 # 未回答と分母（補足） ----
 
-# 1. 最初の 100 人の例で，希望者が全体の半分を**超える**には，未回答のうち少なくとも何人が希望している必要がありますか。「50 % 以上」に替えた場合も確かめてください。
+# 1. 最初の 100 人の例で，希望者が全体の半分を超えるには，未回答のうち少なくとも何人が希望している必要がありますか。「50 % 以上」に替えた場合も確かめてください。
+
+# 問 1 のコード
+
+# 回答
+#
 
 # 2. A 会場と B 会場を合わせ，200 人全員を分母にした希望割合の下限と上限を求めます。回答した人に限って計算した 65 % と比べ，図にはどのような凡例を書けばよいでしょうか。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 追加回答後の `updated` から，回答者に限った希望割合の変化を求めます。B で回答率が上がったとき，希望割合も上がったといえるでしょうか。どの集団に何人追加されたかを書いて答えてください。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 質問に答えた人の回答内容は正確に分かったと仮定しました。カフェで尋ねた結果を大学全体について述べるとき，未回答とは別に，どの学生には最初から尋ねていないかという問題が残ります。求めたい集団，依頼した集団，回答した集団の三つを挙げて説明しましょう。
+
+# 問 4 のコード
+
+# 回答
+#

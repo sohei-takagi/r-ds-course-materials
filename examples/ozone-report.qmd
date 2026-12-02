@@ -35,7 +35,7 @@ knitr::kable(
 #| fig-width: 6.8
 #| fig-height: 3.7
 #| fig-alt: "横軸はその月の日，縦軸はオゾン濃度。値が記録された日に点が付く。"
-ggplot(data = month_days, mapping = aes(x = Day, y = Ozone)) +
+ggplot(month_days, aes(x = Day, y = Ozone)) +
   geom_point(na.rm = TRUE, color = "#286374", size = 2.4) +
   scale_x_continuous(limits = range(month_days$Day),
                      breaks = c(1, 10, 20, max(month_days$Day))) +

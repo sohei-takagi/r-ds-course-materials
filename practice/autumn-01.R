@@ -78,10 +78,7 @@ draw_table <- as_tibble(draws) |>
     sample_size, levels = c("n10", "n30", "n90"), labels = c("10", "30", "90")
   ))
 
-ggplot(
-  data = draw_table,
-  mapping = aes(x = sample_size, y = sample_mean)
-) +
+ggplot(draw_table, aes(x = sample_size, y = sample_mean)) +
   geom_boxplot(fill = "#aed2dd", width = 0.55) +
   geom_hline(yintercept = mean(bike$cnt), linetype = "dashed") +
   labs(x = "Number of sampled days", y = "Mean daily rentals") +
@@ -355,11 +352,28 @@ c(
 
 # 演習 ----
 
+# 15〜20 分で，記録係への依頼文と，その根拠になる表を作ってください。
+
 # 1. `draw_mean(60)` を 1,500 回繰り返し，平均の中心と標準偏差を求めます。標本平均の標準偏差が 30 日のときより大きいか，小さいか，90 日のときとはどうかを予想してから結果を確かめます。
+
+# 問 1 のコード
+
+# 回答
+#
 
 # 2. 「祝日なら 10 日分を調べられる」と言われました。`holidays <- filter(bike, holiday == 1)` として，その 21 日のうち重複しない 10 日を選び，貸出件数の平均を記録します。これを 1,500 回繰り返し，標本平均の中心を祝日全体の日平均，2 年間の日平均と比べてください。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 依頼主が知りたいのが「2 年間の日平均」の場合と「祝日の日平均」の場合に分けて，どの範囲から何日分の記録を頼むかを説明してください。1 問目または 2 問目で得た数値を添えます。
+
+# 問 3 のコード
+
+# 回答
+#
 
 # 検算 ----
 

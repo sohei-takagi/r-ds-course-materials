@@ -49,10 +49,7 @@ workday_counts |>
 
 # 日別のばらつき ----
 
-ggplot(
-  data = july,
-  mapping = aes(x = day_type, y = cnt)
-) +
+ggplot(july, aes(x = day_type, y = cnt)) +
   geom_point(
     position = position_jitter(width = 0.1, height = 0, seed = 1),
     color = "#276778",
@@ -144,13 +141,43 @@ races |>
 
 # 演習 ----
 
+# 春の期末レポートは，次の問 1〜4 を一つにまとめます。
+
+# - Positron または RStudio で作成した場合は，原稿の `.qmd` と，図表を埋め込んだ `.html` を提出してください。CSV を使ったら，分析に使ったときと同じ配置でフォルダーごと ZIP にまとめます。例えば `read_csv(file = "data/bike-day.csv")` と書いたら，原稿と並ぶ `data` フォルダーに `bike-day.csv` を入れます。
+
+# - 配布ノートを使う場合は，問 1〜4 のコード，図表，説明を保存した `.ipynb` を提出してください。ほかの回のデータを選ぶときは，その回のノートに回答をまとめても構いません。
+
+# 採点の観点は「問いに合ったデータ」「計算の再現性」「図表を選んだ理由」「結果から言えること」の四つです。それぞれ 10 点，合わせて 40 点を予定しています。年間の授業案内
+
+# アドバンストクラスでは，問 2 で対象期間や集計の条件を一つ替えて計算し直し，最初の値と変更後の値を並べます。問 3 で，条件を替えると結論も変わったかを説明してください。
+
 # 1. データの出所と，「いつ・どこで・何を比べるか」を書いてください。元の表から 1 行を選んで読み，今回の集計に含める理由を説明します。
+
+# 問 1 のコード
+
+# 回答
+#
 
 # 2. 読み込みから図表を作るまでのコードを残します。図表には値の単位と対象の件数を示し，割合や 1 日あたりの値には分母も添えてください。何を比べるためにその図表を選んだか，1 行で説明しましょう。平均や中央値を使った場合は，その値を選んだ理由も書きます。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 図表から分かったことを 2，3 文で書きます。対象や期間から考えて，この結果をどこまで当てはめられるでしょうか。読み手に，結論の根拠が図表のどこにあるか尋ね，指摘を受けて直した 1 か所を記してください。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 提出するファイルだけを別のフォルダーにコピーし，そこにある `.qmd` をレンダリングします。ノートブックの場合は，ランタイムを再起動して最初から実行します。問 2 と同じ図表が出たかを確かめ，照合した数値を一つ挙げてください。生成 AI を使った方は，使った箇所と自分で確かめたこともここに書き添えます。
+
+# 問 4 のコード
+
+# 回答
+#
 
 # 同じ日を組にした比較（補足） ----
 
@@ -220,10 +247,7 @@ bind_rows(
 
 # 日ごとの図 ----
 
-ggplot(
-  data = station_days,
-  mapping = aes(x = date, y = gap_c)
-) +
+ggplot(station_days, aes(x = date, y = gap_c)) +
   geom_hline(yintercept = 0, color = "grey45") +
   geom_point(aes(shape = ebina_quality), color = "#245F70", size = 1.8) +
   scale_shape_manual(values = c(normal = 16, "quasi-normal" = 1),
@@ -267,10 +291,7 @@ focus <- branch_use |>
   )
 focus
 
-ggplot(
-  data = branch_use,
-  mapping = aes(x = books, y = children_pct)
-) +
+ggplot(branch_use, aes(x = books, y = children_pct)) +
   geom_point(size = 2.7, color = "#276778") +
   labs(x = "Books loaned per day", y = "Children's books (%)")
 
@@ -281,10 +302,7 @@ races |>
   transmute(race, ascent_m = round(climb * 0.3048), time_min = time) |>
   arrange(ascent_m)
 
-race_plot <- ggplot(
-  data = races,
-  mapping = aes(x = dist, y = time)
-) +
+race_plot <- ggplot(races, aes(x = dist, y = time)) +
   geom_point(size = 2.2) +
   labs(x = "Distance on map (miles)", y = "Course record (minutes)")
 race_plot +
@@ -311,13 +329,38 @@ races |>
 
 # 1. 自転車の 7 月の例で，登録利用者の件数を縦軸に替えた図を作ります。「休日の方が多い」という文をどのように直せば，各日の記録と各群の中央値の両方に合うでしょうか。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 同じ日の 2 地点から作った気温差について，差が 0 ℃ だった日を正のグループに含める集計と，独立したグループにする集計を比較します。「海老名の方が高かった」という文に合う条件はどちらでしょうか。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 図書館の例で `general_2024` を使い，一般書の割合と児童書の割合を同じ表に並べます。館内で合計 100 % に戻ることを検算したうえで，2 列を別々に順位付けする必要があるかを説明してください。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 3 マイルのレースに限った記録の最大値を全 3 件と，注のある 1 件を除いた 2 件で示してください。除く根拠，残った件数，結論への影響を，報告の注に書きます。
 
+# 問 4 のコード
+
+# 回答
+#
+
 # 5. 二人一組で，出典を見ずに読み手が推測してしまいそうな箇所を 1 か所選びます。図注・表の列名・結論のどれを直せば曖昧さが減るかを決め，直す前と直した後の 2 文を添えてください。
+
+# 問 5 のコード
+
+# 回答
+#
 
 # 比較期間を動かす（補足） ----
 
@@ -349,10 +392,7 @@ monthly_groups <- six_months |>
   )
 monthly_groups
 
-ggplot(
-  data = monthly_groups,
-  mapping = aes(x = month, y = median_daily, color = day_type)
-) +
+ggplot(monthly_groups, aes(x = month, y = median_daily, color = day_type)) +
   geom_linerange(aes(ymin = lower, ymax = upper),
                  position = position_dodge(width = 0.4), linewidth = 0.8) +
   geom_point(
@@ -438,11 +478,31 @@ branch_use |>
 
 # 1. 2011 年 5〜10 月の差 `offday_minus_workday` を対象に，同じ目盛りの棒グラフを作ります。`0` を示す線を入れれば，差の向きが月によってどう動くかを読み取れます。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 10 月 29 日を含めた場合・除いた場合について，平均の差と中央値の差を求めてください。わずか 1 日を外したのに結果が変わる理由を，元の群の日数と，どの順番の値を使うかに分けて説明します。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 読み手に渡すレポートから，自分の意図を知らなくても再現できる数値を一つ選びます。元の CSV のどの列を使い，どう絞り，何を計算したかの 3 段階を示してください。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 7 月の例の結論が「週末は利用者が 457 人増えた」と書かれていたら，少なくとも二つの点を訂正してください。元データで観察できる単位と，異なる日をまとめた比較であることに注目します。
+
+# 問 4 のコード
+
+# 回答
+#
 
 # 地域館の年度比較（補足） ----
 
@@ -479,10 +539,7 @@ ranked_changes |>
 labelled_branches <- ranked_changes |>
   filter(library %in% c("都筑", "緑")) |>
   mutate(short_name = if_else(library == "都筑", "Tsuzuki", "Midori"))
-ggplot(
-  data = ranked_changes,
-  mapping = aes(x = previous / 1000, y = change_books / 1000)
-) +
+ggplot(ranked_changes, aes(x = previous / 1000, y = change_books / 1000)) +
   geom_hline(yintercept = 0, linetype = "dashed", color = "grey55") +
   geom_point(size = 2.4, color = "#236778") +
   geom_text(
@@ -533,8 +590,28 @@ library_loans |>
 
 # 1. 2023 年度から冊数が減った 4 館を取り出し，減少冊数と減少率の大きい順に並べます。どちらを比較したかを書かず，「減った順」とだけ見出しを付けると何が伝わらないでしょうか。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. `year_pairs` を使って，2023 年度比では増，2022 年度比では減の館を取り出してください。そのうち一つを選び，3 年度の元の値で確かめましょう。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 比較の単位を館から冊に変更すると，17 館合計の増加率を作る重みは変わるでしょうか。`mean_branch_pct`，`combined_pct`，`weighted_pct` から対応する値を選び，理由を説明します。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 開館日が増えた館の年間冊数が増えていたとします。「開館 1 日あたりの貸出も増えたか」を調べるには，どの年度について，どんな表が追加で必要ですか。すでにある 2024 年度の `library_daily` だけで分かる範囲も書きましょう。
+
+# 問 4 のコード
+
+# 回答
+#

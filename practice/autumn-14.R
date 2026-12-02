@@ -87,7 +87,7 @@ branches <- nodes |>
     by = "parent"
   )
 
-ggplot(data = nodes, mapping = aes(x = x, y = y)) +
+ggplot(nodes, aes(x = x, y = y)) +
   geom_segment(
     data = branches,
     mapping = aes(xend = parent_x, yend = parent_y),
@@ -148,10 +148,7 @@ branch_cells <- tibble(
   step = c("First", "Second")
 )
 
-ggplot(
-  data = tree_pixels,
-  mapping = aes(x = column, y = row)
-) +
+ggplot(tree_pixels, aes(x = column, y = row)) +
   geom_tile(aes(fill = ink)) +
   geom_tile(
     data = branch_cells,
@@ -263,10 +260,7 @@ rates <- comparison |>
     names_to = "sample", values_to = "error_rate"
   )
 
-ggplot(
-  data = rates,
-  mapping = aes(x = depth, y = error_rate, color = sample, shape = sample)
-) +
+ggplot(rates, aes(x = depth, y = error_rate, color = sample, shape = sample)) +
   geom_line() +
   geom_point(size = 2.5) +
   scale_x_continuous(breaks = 1:5) +
@@ -318,11 +312,28 @@ test_results |>
 
 # 演習 ----
 
+# 15〜20 分を目安に，マスの値から読み方が決まるまでを追います。
+
 # 1. `source_row` が 74，237，405 の検証用画像について，深さ 2 の木の条件を順番に書き，どの葉に入るかを求めてください。`predict()` の分類結果と，葉の中の 8 の割合も照合しましょう。
+
+# 問 1 のコード
+
+# 回答
+#
 
 # 2. `r6c4` について，1 から 16 までの各しきい値で `gini_gain()` の値を求めてください。最良の切り方での改善は，`r6c3` の場合を上回りますか。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 検証用の 193 枚で選んだのは，木のどの条件でしたか。その条件で木を作り直したとき，学習に使ったのは何枚でしょうか。最後に，別の 13 人が書いた画像での誤読率を「何枚中何枚」と百分率の両方で示してください。
+
+# 問 3 のコード
+
+# 回答
+#
 
 # 確認例 ----
 
@@ -478,8 +489,8 @@ small_rates <- small_trees |>
   )
 
 ggplot(
-  data = small_rates,
-  mapping = aes(x = depth, y = error_rate, color = sample, shape = sample)
+  small_rates,
+  aes(x = depth, y = error_rate, color = sample, shape = sample)
 ) +
   geom_line() +
   geom_point(size = 2.5) +
@@ -591,4 +602,14 @@ fold_totals |>
 
 # 1. `inspect_small_tree()` の定義で，葉に残す最小枚数を 1 から 2 に変えてください。深さ 3 と 5 について，学習用と検証用の誤読枚数がどう変わりましたか。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 学生がスマートフォンで撮影した数字を読む仕事に，このままの成績を使えるか尋ねられました。入力画像を `r1c1`〜`r8c8` にするまでにそろえる必要がある条件と，新しく評価用に集めたい画像を挙げてください。
+
+# 問 2 のコード
+
+# 回答
+#

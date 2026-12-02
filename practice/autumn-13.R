@@ -111,10 +111,7 @@ image_table <- function(images) {
 }
 
 draw_digits <- function(pixels) {
-  ggplot(
-    data = pixels,
-    mapping = aes(x = column, y = row, fill = ink)
-  ) +
+  ggplot(pixels, aes(x = column, y = row, fill = ink)) +
     geom_tile() +
     scale_fill_gradient(low = "white", high = "black", limits = c(0, 16)) +
     scale_x_continuous(breaks = c(1, 4, 8)) +
@@ -165,7 +162,7 @@ counts |>
     actual = factor(digit, levels = c(8, 3)),
     predicted = factor(read_digit, levels = c(3, 8))
   ) |>
-  ggplot(mapping = aes(x = predicted, y = actual)) +
+  ggplot(aes(x = predicted, y = actual)) +
   geom_tile(aes(fill = images), color = "white", linewidth = 1.2) +
   geom_text(aes(label = images, color = images > 50), size = 6) +
   scale_fill_gradient(low = "#eaf5f4", high = "#176565") +
@@ -224,10 +221,7 @@ mistakes <- scores |>
   ) |>
   mutate(error = if_else(error == "false_positive", "3 read as 8", "8 read as 3"))
 
-ggplot(
-  data = mistakes,
-  mapping = aes(x = cutoff, y = images, color = error, shape = error)
-) +
+ggplot(mistakes, aes(x = cutoff, y = images, color = error, shape = error)) +
   geom_line() +
   geom_point(size = 2.5) +
   scale_color_manual(values = c("#15618a", "#bf5400")) +
@@ -277,11 +271,28 @@ forms
 
 # 演習 ----
 
+# 15〜20 分を目安に，混同行列の 1 セルを選び，どの分母で割るかを確かめます。
+
 # 1. 混同行列を読み，3 の再現率と適合率を計算してください。それぞれ分母になる画像を，数字と日本語で示しましょう。
+
+# 問 1 のコード
+
+# 回答
+#
 
 # 2. しきい値を 0.35 に下げると，0.5 のときに正しかった画像のうち何枚が新たに誤読されますか。0.5 のときの誤りが直った画像も数え，差し引きが `scores` と合うか確かめてください。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 「8 を見逃すと記録の確認が 5 分増え，3 を 8 と読むと 1 分増える」と仮定します。各しきい値について確認に要する時間を `scores` から求めてください。単に誤読の枚数を減らした場合と同じ値が選ばれますか。
+
+# 問 3 のコード
+
+# 回答
+#
 
 # 確認例 ----
 
@@ -370,10 +381,7 @@ threshold_points |>
   slice(c(1, 2, 3, n())) |>
   mutate(cutoff = format(cutoff, digits = 9))
 
-ggplot(
-  data = threshold_points,
-  mapping = aes(x = fpr, y = recall)
-) +
+ggplot(threshold_points, aes(x = fpr, y = recall)) +
   geom_abline(intercept = 0, slope = 1, linetype = "dashed", color = "grey55") +
   geom_path(linewidth = 0.8, color = "#176565") +
   annotate("point", x = 4 / 98, y = 93 / 95, size = 2.8, color = "#ac502d") +
@@ -385,7 +393,7 @@ ggplot(
 
 threshold_points |>
   filter(!is.na(precision)) |>
-  ggplot(mapping = aes(x = recall, y = precision)) +
+  ggplot(aes(x = recall, y = precision)) +
   geom_hline(yintercept = mean(results$digit == 8), linetype = "dashed") +
   geom_point(size = 1.2, alpha = 0.6, color = "#176565") +
   annotate("point", x = 93 / 95, y = 93 / 97, shape = 17, size = 3, color = "#ac502d") +
@@ -450,4 +458,14 @@ tibble(
 
 # 1. 確率が 0.35 以上 0.65 未満の字だけを人に回すとします。人が読む枚数と，自動で読んだ部分に残る誤読数を求め，本文の 0.2〜0.8 の場合と比べてください。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 8 が全体の 1 % しかない用紙で，毎回 3 と答えると，正解率と 8 の再現率はそれぞれいくつですか。この場合に 8 の適合率を計算しようとすると，分母は何になりますか。
+
+# 問 2 のコード
+
+# 回答
+#

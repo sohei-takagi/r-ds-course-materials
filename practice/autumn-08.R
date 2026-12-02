@@ -42,8 +42,8 @@ group_means <- as.matrix(select(wide_means, staff, self))
 rownames(group_means) <- as.character(wide_means$period)
 
 ggplot(
-  data = group_summary,
-  mapping = aes(x = period, y = average, color = counter, group = counter)
+  group_summary,
+  aes(x = period, y = average, color = counter, group = counter)
 ) +
   geom_line(aes(linetype = counter), linewidth = 0.8) +
   geom_point(aes(shape = counter), size = 2.7) +
@@ -122,10 +122,7 @@ differences |>
   select(period, model, self_minus_staff) |>
   pivot_wider(names_from = model, values_from = self_minus_staff)
 
-ggplot(
-  data = differences,
-  mapping = aes(x = period, y = self_minus_staff)
-) +
+ggplot(differences, aes(x = period, y = self_minus_staff)) +
   geom_hline(yintercept = 0, color = "grey55") +
   geom_line(
     data = filter(differences, model == "common"), aes(group = 1),
@@ -380,13 +377,37 @@ queue |>
 
 # 演習 ----
 
+# 秋の中間課題です。一般クラスは問 1〜3，アドバンストクラスは問 1〜4 に答えてください。昼休み中と昼休み後の待ち時間を比較する表を作り，初めてその表を見る学生に向けて説明します。
+
+# 表には秒と明記し，どちらのレジの値からどちらを引いたかを示してください。Positron または RStudio では，表を作るコードと，回答をコメントに書いた `.R` ファイルを提出します。ノートブックで取り組んだ方は，表・コード・回答を保存した `.ipynb` ファイルを提出してください。
+
 # 1. 各条件の人数と，両方のレジの実測平均を表にまとめます。「セルフ − 有人」の差を昼休み中・昼休み後でそれぞれ計算し，二つの時間帯で差が何秒変わったかを書いてください。
+
+# 問 1 のコード
+
+# 回答
+#
 
 # 2. 二つのモデルについて，同じ二つの時間帯の当てはめ値とレジ間の差を並べます。どちらのモデルで，観測したどの違いが表現できるでしょうか。実測平均とモデルの値を区別し，数値を添えて答えてください。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 昼休み中にセルフレジに並んだ 5 人の実測値を取り出し，最小値，最大値，交互作用を含むモデルで求めたこの群の当てはめ値を並べます。平均に合うことと 1 人ずつに合うことの違いを説明します。最後に，ある人の待ち時間を知るために，時間帯とレジの種類のほかに知りたいことを一つ挙げます。
 
-# 4. **アドバンストクラス**　交互作用を含む式で，時間帯の基準を昼休み後に替えます。新しい `counterself` の係数を昼休み後の二つの実測平均から求め，`coef()` の出力と照合してください。次に，基準を替える前後の `fitted()` を比べ，係数の意味と各人の当てはめ値がそれぞれどうなったか説明します。「基準の変更」の例が使えます。
+# 問 3 のコード
+
+# 回答
+#
+
+# 4. アドバンストクラス　交互作用を含む式で，時間帯の基準を昼休み後に替えます。新しい `counterself` の係数を昼休み後の二つの実測平均から求め，`coef()` の出力と照合してください。次に，基準を替える前後の `fitted()` を比べ，係数の意味と各人の当てはめ値がそれぞれどうなったか説明します。「基準の変更」の例が使えます。
+
+# 問 4 のコード
+
+# 回答
+#
 
 # 提出前の検算 ----
 

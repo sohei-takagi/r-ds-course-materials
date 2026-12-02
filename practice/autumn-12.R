@@ -35,10 +35,7 @@ pixels
 count(pixels, source_row)
 
 draw_digits <- function(pixels) {
-  ggplot(
-    data = pixels,
-    mapping = aes(x = column, y = row, fill = ink)
-  ) +
+  ggplot(pixels, aes(x = column, y = row, fill = ink)) +
     geom_tile() +
     scale_fill_gradient(low = "white", high = "black", limits = c(0, 16)) +
     scale_x_continuous(breaks = c(1, 4, 8)) +
@@ -157,10 +154,7 @@ observed <- training |>
   group_by(upper_left) |>
   summarize(images = n(), share_eight = mean(is_eight))
 
-ggplot(
-  data = observed,
-  mapping = aes(x = upper_left, y = share_eight)
-) +
+ggplot(observed, aes(x = upper_left, y = share_eight)) +
   geom_vline(xintercept = 8, linetype = "dotted", color = "grey45") +
   geom_point(aes(size = images), alpha = 0.5) +
   geom_line(
@@ -176,10 +170,7 @@ filter(observed, upper_left == 8)
 
 # 二つの特徴量 ----
 
-ggplot(
-  data = training,
-  mapping = aes(x = upper_left, y = lower_left)
-) +
+ggplot(training, aes(x = upper_left, y = lower_left)) +
   geom_point(aes(color = factor(digit), shape = factor(digit)), alpha = 0.55) +
   scale_shape_manual(values = c("3" = 0, "8" = 16)) +
   scale_color_manual(values = c("3" = "#15618a", "8" = "#bf5400")) +
@@ -254,11 +245,28 @@ draw_digits(image_table(changed_images)) +
 
 # 演習 ----
 
+# 15〜20 分を目安に，図とモデルの答えを同じ画像について確かめます。
+
 # 1. `source_row` が 38 と 48 の画像を並べて描いてください。どちらも 3 です。左上が濃いのはどちらか，図を見てから `upper_left` の値で確かめましょう。
+
+# 問 1 のコード
+
+# 回答
+#
 
 # 2. 左上の濃さが 15，16，17 のとき，左上だけの式で 8 の確率を求めてください。しきい値を 0.5 とすると，どこで読み方が変わりますか。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 両クラスとも，左下の濃さを加えると誤読から正解に変わった字を 1 枚描き，左下の形を確かめてください。逆に，正解から誤読に変わった字は何枚ありますか。アドバンストクラスでは，選んだ 1 枚について，二つの式が出した確率（`prob_left`，`prob_eight`）と判定（`read_left`，`read_both`）を並べ，しきい値 0.5 を使って判定が変わった理由を説明してください。
+
+# 問 3 のコード
+
+# 回答
+#
 
 # 確認例 ----
 
@@ -279,10 +287,7 @@ average_pixels |>
 average_pixels |>
   count(digit, name = "cells")
 
-ggplot(
-  data = average_pixels,
-  mapping = aes(x = column, y = row, fill = average_ink)
-) +
+ggplot(average_pixels, aes(x = column, y = row, fill = average_ink)) +
   geom_tile() +
   facet_wrap(vars(digit), nrow = 1) +
   scale_fill_gradient(low = "white", high = "black", limits = c(0, 16)) +
@@ -345,10 +350,7 @@ border_intercept <- unname(-b["(Intercept)"] / b["lower_left"])
 border_slope <- unname(-b["upper_left"] / b["lower_left"])
 c(intercept = border_intercept, slope = border_slope)
 
-ggplot(
-  data = results,
-  mapping = aes(x = upper_left, y = lower_left)
-) +
+ggplot(results, aes(x = upper_left, y = lower_left)) +
   geom_abline(intercept = border_intercept, slope = border_slope, linetype = "dashed") +
   geom_point(aes(shape = factor(digit), color = factor(digit)), alpha = 0.65) +
   scale_shape_manual(values = c("3" = 0, "8" = 16)) +
@@ -386,10 +388,7 @@ calibration <- results |>
 calibration
 sum(calibration$images)
 
-ggplot(
-  data = calibration,
-  mapping = aes(x = average_probability, y = observed_share)
-) +
+ggplot(calibration, aes(x = average_probability, y = observed_share)) +
   geom_abline(intercept = 0, slope = 1, linetype = "dashed", color = "grey50") +
   geom_point(aes(size = images), color = "#116b72") +
   scale_size_area(max_size = 7) +
@@ -428,4 +427,14 @@ results |>
 
 # 1. `lower_left` だけの式を作ります。学習用の枚数，評価した画像，判定のしきい値を本文とそろえ，三つの式による誤読の枚数を一つの表にしてください。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 数字を書いた人の違いや，用紙の取り込み方の違いで成績が変わるかもしれません。今回の検証用画像で調べられたことと，別の資料を用意して調べたいことを，一つずつ挙げてください。
+
+# 問 2 のコード
+
+# 回答
+#

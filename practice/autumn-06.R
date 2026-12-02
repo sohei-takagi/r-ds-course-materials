@@ -72,10 +72,7 @@ c(
 
 # 残差プロット ----
 
-ggplot(
-  data = weather,
-  mapping = aes(x = yokohama_max_c, y = residual)
-) +
+ggplot(weather, aes(x = yokohama_max_c, y = residual)) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   geom_point(alpha = 0.7, color = "#23536b") +
   labs(x = "Yokohama (deg C)", y = "Residual (deg C)") +
@@ -83,10 +80,7 @@ ggplot(
 
 # 日付順の残差 ----
 
-ggplot(
-  data = weather,
-  mapping = aes(x = date, y = residual)
-) +
+ggplot(weather, aes(x = date, y = residual)) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   geom_line(linewidth = 0.45, color = "#829ba6") +
   geom_point(size = 1.3, color = "#23536b") +
@@ -171,10 +165,7 @@ example_residuals |>
   select(pattern, x, outcome, residual) |>
   filter(x == min(x))
 
-ggplot(
-  data = example_residuals,
-  mapping = aes(x = x, y = residual)
-) +
+ggplot(example_residuals, aes(x = x, y = residual)) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   geom_point(size = 1.1, alpha = 0.75, color = "#23536b") +
   facet_wrap(
@@ -294,10 +285,7 @@ bands <- tibble(
   day_lower = day_band[, "lwr"] - day_band[, "fit"],
   day_upper = day_band[, "upr"] - day_band[, "fit"]
 )
-ggplot(
-  data = bands,
-  mapping = aes(x = x)
-) +
+ggplot(bands, aes(x = x)) +
   geom_ribbon(aes(ymin = day_lower, ymax = day_upper, fill = "One day")) +
   geom_ribbon(aes(ymin = mean_lower, ymax = mean_upper, fill = "Mean")) +
   geom_hline(yintercept = 0, linetype = "dashed") +
@@ -411,11 +399,28 @@ c(
 
 # 演習 ----
 
+# 15〜20 分を目安に，横浜が暑かった日に海老名の気温をどこまで説明できるかを確かめます。
+
 # 1. `slice_min(weather, residual, n = 1)` と `slice_max(weather, residual, n = 1)` で，残差が最も小さい日と大きい日を取り出します。それぞれ海老名の実測値から当てはめ値を引き，どちらの日に回帰式が高めに見積もったか確かめてください。次に片方の日を選び，日付順の残差の図で前日と翌日の点を探します。どちらも選んだ日と同じ側にありますか。残差 0 の破線を基準に説明してください。
+
+# 問 1 のコード
+
+# 回答
+#
 
 # 2. `data.frame(yokohama_max_c = c(26, 36))` に対する二種類の区間を作ります。区間の幅は `upr - lwr` で求まります。横浜が同じ気温でも，平均と別の 1 日とで値の幅が違う理由を書いてください。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 横浜の最高気温が 29〜31 ℃ だった日に絞り，日数と，実際の海老名の気温の最小・最大を求めます。この範囲と，横浜がちょうど 30 ℃ のときの予測区間が一致する必要はあるでしょうか。比較対象と，値の求め方をそれぞれ確かめて答えてください。
+
+# 問 3 のコード
+
+# 回答
+#
 
 # 検算 ----
 

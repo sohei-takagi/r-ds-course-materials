@@ -76,10 +76,7 @@ fit <- lm(formula = ebina_max_c ~ yokohama_max_c, data = weather)
 coef(fit)
 
 temp_range <- c(22, 39)
-temperature_plot <- ggplot(
-  data = weather,
-  mapping = aes(x = yokohama_max_c, y = ebina_max_c)
-) +
+temperature_plot <- ggplot(weather, aes(x = yokohama_max_c, y = ebina_max_c)) +
   geom_point(alpha = 0.6, color = "#244c61") +
   coord_fixed(ratio = 1, xlim = temp_range, ylim = temp_range) +
   labs(x = "Yokohama (deg C)", y = "Ebina (deg C)") +
@@ -122,7 +119,7 @@ round(slope_table, 3)
 
 fine_slopes <- seq(0.8, 1.2, length.out = 101)
 tibble(slope = fine_slopes, sum_of_squares = sapply(slope, compare_slope)) |>
-  ggplot(mapping = aes(x = slope, y = sum_of_squares)) +
+  ggplot(aes(x = slope, y = sum_of_squares)) +
   geom_line(linewidth = 0.8, color = "#23536b") +
   annotate(
     "point", x = unname(coef(fit)[2]), y = sum(residuals(fit)^2),
@@ -319,10 +316,7 @@ monthly_mean <- weather |>
     yokohama_max_c = mean(yokohama_max_c), ebina_max_c = mean(ebina_max_c),
     .groups = "drop"
   )
-ggplot(
-  data = weather,
-  mapping = aes(x = yokohama_max_c, y = ebina_max_c, color = month)
-) +
+ggplot(weather, aes(x = yokohama_max_c, y = ebina_max_c, color = month)) +
   geom_abline(intercept = 0, slope = 1, linetype = "dashed", color = "grey50") +
   geom_point(aes(shape = month)) +
   geom_point(
@@ -385,11 +379,28 @@ examples
 
 # 演習 ----
 
+# 15〜20 分を目安に，2 地点の気温の関係を説明する表を作ります。
+
 # 1. 横浜の最高気温が 26 ℃ と 36 ℃ の場合について，海老名の気温の見積もりを回帰式から手計算し，`predict()` の結果と比べましょう。横浜が 36 ℃ のときの見積もりから 26 ℃ のときの見積もりを引くと，傾きの何倍になりますか。
+
+# 問 1 のコード
+
+# 回答
+#
 
 # 2. 全 92 日について，方法 A と回帰直線の二乗和を求めます。方法 A の見積もりは `weather$yokohama_max_c`，回帰直線の見積もりは `fitted(fit)` で取り出せます。二乗和が小さくなるのはどちらですか。また，この比較に別の夏の記録を使ったでしょうか。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. `filter(weather, ebina_quality == "normal")` で準正常値の 1 日を除き，回帰をやり直してください。横浜が 30 ℃ の場合の見積もりは，除く前後で小数第 1 位まで変わりますか。どの日をどのように扱ったかを含めて報告します。
+
+# 問 3 のコード
+
+# 回答
+#
 
 # 検算 ----
 

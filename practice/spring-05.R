@@ -70,10 +70,7 @@ coverage |>
 
 # 日数の図 ----
 
-ggplot(
-  data = coverage,
-  mapping = aes(x = factor(Month))
-) +
+ggplot(coverage, aes(x = factor(Month))) +
   geom_col(aes(y = days), width = 0.65, fill = "#d6e5e6") +
   geom_col(aes(y = measured), width = 0.65, fill = "#327488") +
   geom_text(aes(y = measured, label = measured), vjust = 1.4, color = "white") +
@@ -230,10 +227,7 @@ bounds |>
 
 # 範囲を表示する図 ----
 
-ggplot(
-  data = bounds,
-  mapping = aes(x = factor(Month))
-) +
+ggplot(bounds, aes(x = factor(Month))) +
   geom_linerange(aes(ymin = min_pct, ymax = max_pct), linewidth = 1.1, color = "#327488") +
   geom_point(aes(y = min_pct), shape = 1, size = 2.7) +
   geom_point(aes(y = max_pct), shape = 16, size = 2.7) +
@@ -265,9 +259,24 @@ air |>
 
 # 1. `monthly` から 6 月の行を取り出します。`days` と `measured` を見て，6 月の日数と，そのうちオゾン濃度の記録がある日数を読み取ってください。`total_ppb` をどちらの日数で割ればよいでしょうか。手で計算し，`mean_ppb` と比べましょう。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. しきい値を 80 ppb に上げると，60 ppb のときよりも超過日数が多くなる月はあるでしょうか。先に予想し，月別に数え直します。先ほどの集計セルを複製して `threshold <- 80` とし，新しい表に `above_80` と名前を付ければ，60 ppb で集計した `above` と比べられます。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. `air` から 8 月の `Ozone` が大きい順に 3 日を取り出します。一方，`monthly` からは同じ問いに答えられるでしょうか。元の表に戻る理由を，ほしい列の名前で説明してください。
+
+# 問 3 のコード
+
+# 回答
+#
 
 # 横浜の気温の月別集計 ----
 
@@ -284,13 +293,30 @@ weather_by_month |>
 
 # 1. 6 月，7 月，8 月の日数を足して，全表の行数に戻るか確認します。次に，「8 月の横浜は，7 月より猛暑日が多かった」という文の根拠となる 2 個の度数を挙げてください。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 月の分け方と日数の数え方はそのままにして，海老名でも日最高気温の平均と猛暑日の日数を求めてください。横浜について書いた文の「横浜」だけを「海老名」に替えても，結果と一致しますか。
+
+# 問 2 のコード
+
+# 回答
+#
 
 filter(weather, ebina_quality == "quasi-normal")
 
 # 3. この行の日付と気温を気象庁の表で確かめてください。問 2 で求めた平均にはこの日の値も含まれます。そのことが読み手に伝わるように，出所を添えて注記を書きましょう。気象庁の 6 月の日最高気温
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 月別平均から全期間の平均へ ----
+
+# アドバンストクラスでは，授業でここまで計算します。月別の平均から 5 か月全体の平均へ戻せるでしょうか。まず，5 行の `mean_ppb` の単純平均を求め，日別の元の表から求めた平均と比べます。
 
 mean(monthly$mean_ppb)
 mean(air$Ozone, na.rm = TRUE)
@@ -329,9 +355,24 @@ double_june |>
 
 # 1. 今度は 6 月が抜けた表 `filter(monthly, Month != 6)` を作ります。暦の日数と濃度の記録がある日数がそれぞれいくつ足りなくなるか，6 月の行を見て予想し，集計し直してください。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 暦の日数，濃度の記録がある日数，60 ppb を超えた記録がある日数について，`high <= measured` と `measured <= days` が 5 行とも成り立つかを確認します。両方が成り立っても，1 問目のような月の抜けを発見できるでしょうか。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 同じ期間の報告書に「6 月のオゾン濃度は平均約 29.4 ppb。計 30 日を使用」とありました。自分の表のどの 2 列を見せれば，読み手に必要な修正を伝えられるでしょう。修正後の 1 文も書いてください。
+
+# 問 3 のコード
+
+# 回答
+#
 
 above |>
   filter(high > measured | measured > days) |>

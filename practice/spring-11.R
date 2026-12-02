@@ -7,10 +7,7 @@
 library(tidyverse)
 head(trees)
 
-volume_plot <- ggplot(
-  data = trees,
-  mapping = aes(x = Girth, y = Volume)
-) +
+volume_plot <- ggplot(trees, aes(x = Girth, y = Volume)) +
   labs(x = "Trunk diameter (in)", y = "Timber volume (ft³)")
 volume_plot
 
@@ -70,10 +67,7 @@ pairs_long |>
   group_by(group) |>
   summarize(points = n(), x_mean = mean(x), correlation = round(cor(x, y), 3))
 
-ggplot(
-  data = pairs_long,
-  mapping = aes(x = x, y = y)
-) +
+ggplot(pairs_long, aes(x = x, y = y)) +
   geom_point(size = 2.3, color = "#286374") +
   facet_wrap(vars(group), ncol = 2)
 
@@ -85,11 +79,31 @@ pairs_long |>
 
 # 1. 直径 11.0 インチの 2 本を抽出し，材積の平均とそれぞれの残差を計算してください。小さく見積もったのはどちらの木でしょうか。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 木の散布図の横軸を樹高 `Height`（フィート）に替え，縦軸は材積（立方フィート）のままにします。横軸のラベルも書き換えてください。樹高 80 フィートのところで，材積はどこからどこまで広がっていますか。直径 12.9 インチの 2 本を調べたときと同じように，図で読み取った範囲を表でも確かめましょう。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 四重奏の III では，10 点がほぼ一直線に並んでいます。その並びから外れた点はどこにありますか。散布図でおよその座標を読んでから，`pairs_long` で正確な値を確かめてください。IV の右端の点についても同じように調べ，残りの 10 点と比べて何が違うかを説明しましょう。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. `range(trees$Girth)` で調べられる範囲を求めます。直径 40 インチの木の材積を尋ねられたら，何を追加で測りたいですか。
+
+# 問 4 のコード
+
+# 回答
+#
 
 trees |>
   filter(Height == 80) |>
@@ -127,10 +141,7 @@ cor(stem$cylinder_ft3, stem$Volume)
 # 一致と相関 ----
 
 common_limits <- c(0, max(stem$cylinder_ft3))
-ggplot(
-  data = stem,
-  mapping = aes(x = cylinder_ft3, y = Volume)
-) +
+ggplot(stem, aes(x = cylinder_ft3, y = Volume)) +
   geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "grey45") +
   geom_point(size = 2.3, color = "#276778") +
   coord_fixed(xlim = common_limits, ylim = common_limits) +
@@ -160,10 +171,7 @@ scaled |>
 head(faithful, 4)
 dim(faithful)
 
-geyser_plot <- ggplot(
-  data = faithful,
-  mapping = aes(x = eruptions, y = waiting)
-) +
+geyser_plot <- ggplot(faithful, aes(x = eruptions, y = waiting)) +
   labs(x = "Eruption duration (minutes)", y = "Waiting for next eruption (minutes)")
 geyser_plot +
   geom_point(alpha = 0.62, size = 1.9, color = "#286374")
@@ -219,13 +227,38 @@ geyser_plot +
 
 # 1. 木の直径から底面積を求める式で，直径を半径と取り違えると底面積と円柱の体積は何倍になるでしょうか。最初の木で確かめます。相関係数だけを見ていると，この間違いを発見できますか。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. `middle_fraction` に標本の中央値を使う場合と，`sum(Volume) / sum(cylinder_ft3)` を使う場合で，材積の見積もりを比較します。全木での合計を元の合計に一致させるのはどちらでしょうか。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 間欠泉の散布図で，`waiting` が 65〜70 分の点を目立たせます。この範囲から現在の噴出時間を言い当てようとする場合と，噴出時間から次回を見積もる場合で，図のどの方向に幅を読み取るかを書いてください。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 3 分の境界を 2.8 分，3.2 分に変えた場合も区分ごとの件数と相関を求めます。数値が少し変わっても，散布図から読み取った点の集まりの特徴がどこまで残るかを述べてください。
 
+# 問 4 のコード
+
+# 回答
+#
+
 # 5. 四重奏に戻り，4 組で同じ横軸範囲を使う図と，組ごとに横軸範囲を自動調整した図を作ります。IV の点の位置を比べるとき，軸範囲をそろえる利点は何でしょうか。図を 1 組選んで，縦軸を 10 倍しても変わらない数値と変わる数値を一つずつ確かめます。
+
+# 問 5 のコード
+
+# 回答
+#
 
 # 排気量と燃費（補足） ----
 
@@ -246,10 +279,7 @@ cars |>
 cars |>
   count(year)
 
-mileage_plot <- ggplot(
-  data = cars,
-  mapping = aes(x = displ, y = hwy)
-) +
+mileage_plot <- ggplot(cars, aes(x = displ, y = hwy)) +
   labs(x = "Engine displacement (L)", y = "Highway miles per US gallon")
 mileage_plot +
   geom_point(alpha = 0.55, size = 2.1, color = "#286374")
@@ -266,10 +296,7 @@ consumption <- cars |>
 consumption |>
   select(model, year, hwy, litres_per_100_km)
 
-ggplot(
-  data = consumption,
-  mapping = aes(x = displ, y = litres_per_100_km)
-) +
+ggplot(consumption, aes(x = displ, y = litres_per_100_km)) +
   geom_point(alpha = 0.55, size = 2.1, color = "#286374") +
   labs(x = "Engine displacement (L)", y = "Highway fuel (L per 100 km)")
 
@@ -288,7 +315,7 @@ cars |>
 cars |>
   mutate(drive = factor(drv, levels = c("4", "f", "r"),
                         labels = c("4-wheel", "Front-wheel", "Rear-wheel"))) |>
-  ggplot(mapping = aes(x = displ, y = hwy)) +
+  ggplot(aes(x = displ, y = hwy)) +
   geom_point(alpha = 0.6, size = 1.8) +
   facet_wrap(vars(drive), nrow = 1) +
   labs(x = "Engine displacement (L)", y = "Highway mpg")
@@ -324,11 +351,31 @@ same_engine_size |>
 
 # 1. `cty` を横軸，`hwy` を縦軸にした図を描き，両値が等しい線を加えます。点が線より上にあるとき，高速道路と市街地のどちらで 1 ガロン当たり長く走れるでしょうか。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. ある車の `hwy` が 20 mpg から 25 mpg になる場合と，35 mpg から 40 mpg になる場合で，100 km あたりの消費量が何 L 減るかを計算します。同じ 5 mpg の差でも，燃料の節約量が同じかを説明します。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. `displ` と `hwy` の関連を 1999 年と 2008 年に分けて描いてください。二つのパネルの各点には，同じ車を時系列に追跡したという意味まであるでしょうか。`model` と `trans` の欄に戻って確かめましょう。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 車，木，間欠泉のうち一つを選び，散布図に入っていない事情で，特定の 1 件の値を見積もりにくくしそうなものを挙げます。図だけで確かめられる事実と，追加の記録が欲しい問いを分けて 2 文で示します。
+
+# 問 4 のコード
+
+# 回答
+#
 
 # 相関係数の計算（補足） ----
 
@@ -340,10 +387,7 @@ four_points <- tibble(
 four_points |>
   summarize(mean_x = mean(x), mean_y = mean(y))
 
-ggplot(
-  data = four_points,
-  mapping = aes(x = x, y = y)
-) +
+ggplot(four_points, aes(x = x, y = y)) +
   geom_vline(xintercept = 3, linetype = "dashed", color = "grey50") +
   geom_hline(yintercept = 3, linetype = "dashed", color = "grey50") +
   geom_point(size = 3, color = "#236778") +
@@ -401,10 +445,7 @@ curve
 curve |>
   summarize(product_sum = sum(product), correlation = cor(x, y))
 
-ggplot(
-  data = curve,
-  mapping = aes(x = x, y = y)
-) +
+ggplot(curve, aes(x = x, y = y)) +
   geom_line(color = "#87A5AA") +
   geom_point(size = 2.6, color = "#236778") +
   scale_x_continuous(breaks = -3:3) +
@@ -436,7 +477,7 @@ air |>
 
 radiation_pairs |>
   mutate(month_label = factor(month, levels = 5:9, labels = month.abb[5:9])) |>
-  ggplot(mapping = aes(x = radiation, y = ozone)) +
+  ggplot(aes(x = radiation, y = ozone)) +
   geom_point(alpha = 0.72, size = 1.8, color = "#286575") +
   facet_wrap(vars(month_label), ncol = 3) +
   labs(x = "Solar radiation (Langleys)", y = "Ozone (ppb)")
@@ -478,11 +519,31 @@ air |>
 
 # 1. 4 点の例で D の `y` を 6 から 3 に変えてください。平均との差の表を作り直す前に，D 自身の差だけを書き換えればよいか考えます。新旧の平均と相関係数を示してください。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. `curve` から `x >= 0` の行だけを取り，元の 7 点の相関と比べます。散布図のどの部分が残り，比較対象の選び方で係数がどちらに動いたかを説明しましょう。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 日射量とオゾン濃度がそろった日について，月別に日数と相関係数を並べてください。6 月の 9 点を扱うときに，全月の 111 点を使う場合と同じ確かさでいえるか，図を参照して考えます。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 同じ 111 日の風速・オゾン濃度を，横軸と縦軸を入れ替えて 2 枚描きます。相関係数は同じですが，「風速からオゾン濃度を予測したときの誤差」と「オゾン濃度から風速を予測したときの誤差」の単位も同じでしょうか。
+
+# 問 4 のコード
+
+# 回答
+#
 
 # 同じ木を繰り返し測る（補足） ----
 
@@ -510,10 +571,7 @@ orange_growth |>
 
 # 同じ木の点をつなぐ ----
 
-orange_plot <- ggplot(
-  data = orange_growth,
-  mapping = aes(x = age_days, y = circumference_mm)
-) +
+orange_plot <- ggplot(orange_growth, aes(x = age_days, y = circumference_mm)) +
   labs(x = "Days since 1968-12-31", y = "Trunk circumference (mm)")
 orange_plot +
   geom_point(size = 2.5, alpha = 0.7, color = "#236778")
@@ -596,10 +654,7 @@ first_last <- orange_growth |>
 first_last |>
   arrange(desc(change_mm))
 
-ggplot(
-  data = first_last,
-  mapping = aes(x = day_118, y = day_1582)
-) +
+ggplot(first_last, aes(x = day_118, y = day_1582)) +
   geom_point(size = 2.7, color = "#236778") +
   geom_text(aes(label = tree), nudge_x = 0.12, hjust = 0, size = 3.3) +
   scale_x_continuous(breaks = 30:33, limits = c(29.7, 33.5)) +
@@ -609,8 +664,28 @@ ggplot(
 
 # 1. `tree_steps` から，木 2 で `change_mm` が 0 の区間を探し，前後の日の値を確かめます。「増加を記録しなかった」と「この間，一度も太くも細くもならなかった」の違いを説明してください。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 5 本の幹の周囲を，まず各日で平均し，7 個の平均を折れ線で結びます。その折れ線はどの 1 本を追った記録でもありません。図注には点の単位をどう書けばよいでしょうか。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 仮に 3 番の木で最後の測定値だけが得られなかった場合，最初と最後の平均の差と，各木の最初から最後への差の平均は同じ 5 本を比べていますか。表をコピーし，その 1 行を取り除いて確かめます。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 木の番号 `"1"` と `"5"` の間隔を，測定結果の大小を表す数値として相関係数に入れてよいでしょうか。番号の付け方を入れ替えたときにも答えの意味が保たれるか考えてください。
+
+# 問 4 のコード
+
+# 回答
+#

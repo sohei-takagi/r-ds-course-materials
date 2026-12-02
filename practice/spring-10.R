@@ -21,10 +21,7 @@ slice_head(carbon, n = 6) |>
 first_two_years <- carbon |>
   filter(date < as.Date("1961-01-01"))
 
-ggplot(
-  data = first_two_years,
-  mapping = aes(x = date, y = ppm)
-) +
+ggplot(first_two_years, aes(x = date, y = ppm)) +
   geom_line(color = "#276778") +
   geom_point(size = 1.7) +
   scale_x_date(
@@ -81,10 +78,7 @@ early_1964 <- carbon |>
 as.data.frame(early_1964)
 sum(is.na(early_1964$ppm))
 
-ggplot(
-  data = early_1964,
-  mapping = aes(x = date, y = ppm)
-) +
+ggplot(early_1964, aes(x = date, y = ppm)) +
   geom_line(color = "grey55") +
   geom_point(aes(shape = interpolated), size = 3) +
   scale_shape_manual(values = c("FALSE" = 16, "TRUE" = 1),
@@ -105,10 +99,7 @@ left_join(five_months, recorded, by = "date", relationship = "one-to-one") |>
 
 # 長期の変化 ----
 
-ggplot(
-  data = carbon,
-  mapping = aes(x = date, y = ppm)
-) +
+ggplot(carbon, aes(x = date, y = ppm)) +
   geom_line(color = "#276778", linewidth = 0.55) +
   labs(x = "Year", y = "CO2 (ppm)")
 
@@ -125,10 +116,7 @@ annual |>
   filter(year %in% c(1959, 1964, 1997)) |>
   mutate(across(ends_with("_ppm"), two_decimals))
 
-ggplot(
-  data = annual,
-  mapping = aes(x = year, y = mean_ppm)
-) +
+ggplot(annual, aes(x = year, y = mean_ppm)) +
   geom_linerange(aes(ymin = low_ppm, ymax = high_ppm), color = "grey65") +
   geom_point(color = "#276778", size = 1.6) +
   labs(x = "Year", y = "CO2 (ppm)")
@@ -137,9 +125,24 @@ ggplot(
 
 # 1. 1959 年 5 月から 6 月までの濃度の差と増減率を求めます。どちらの月の濃度を分母にしたか，単位と一緒に示してください。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 1959 年と 1997 年で 1 月どうし，10 月どうしを比べ，濃度の差を求めます。別の季節を比べたときに入る違いは，どの図を使うと説明しやすいでしょうか。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 1964 年の年平均を，補間値を含む 12 か月と，観測値のある 9 か月で求めます。後者の値を，他の年の 12 か月分の値と同じ条件で比較できるか，欠けた月を挙げて説明します。
+
+# 問 3 のコード
+
+# 回答
+#
 
 # 日ごとの気温と移動平均（補足） ----
 
@@ -197,10 +200,7 @@ weekly |>
 c(from_daily_values = mean(week_one$yokohama_max_c),
   first_complete_window = weekly$trailing_7[7])
 
-ggplot(
-  data = weekly,
-  mapping = aes(x = date)
-) +
+ggplot(weekly, aes(x = date)) +
   geom_line(aes(y = yokohama_max_c), color = "grey65", linewidth = 0.55) +
   geom_line(data = filter(weekly, !is.na(trailing_7)),
             aes(y = trailing_7), color = "#175C72", linewidth = 1) +
@@ -241,13 +241,38 @@ c(ratio_in_celsius = celsius[2] / celsius[1],
 
 # 1. 6 月 10 日の `trailing_3` と `centred_3` が使う日付をそれぞれ書き出し，元の 3 行の平均と照合してください。6 月 10 日の夜に計算できるのはどちらでしょうか。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 直近 7 日平均を，`sides = 2` の中央 7 日平均に変更します。平均が付かない日を両端で数え，端の値を 0 で埋めたら，夏の図の形がどう変わるか説明します。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 横浜と海老名の 2 地点について直近 7 日の平均を比較するなら，海老名の 6 月 20 日の資料区分をどう扱いますか。採用した場合と，その日の気温を欠損値として扱った場合で，6 月 20〜26 日のどの平均に影響が出るか確かめましょう。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 気温について，月ごとの最高値を 3 か月で平均した量と，日最高気温を 92 日で平均した量を計算してください。どの期間から何個の数を取り出したかを，それぞれ説明します。
 
+# 問 4 のコード
+
+# 回答
+#
+
 # 5. `co2` に戻って，36 か月分の折れ線，39 年分の月別の折れ線，年ごとの平均の点のうち，月ごとの季節変動と長期の増加を報告するために使う図を二つ選んでください。凡例を読まなくても各点の期間と単位が分かる図注を付けます。
+
+# 問 5 のコード
+
+# 回答
+#
 
 # 季節ごとの基準（補足） ----
 
@@ -289,10 +314,7 @@ departures |>
 
 # 1 年を重ねて描く ----
 
-ggplot(
-  data = nottingham,
-  mapping = aes(x = month, y = celsius)
-) +
+ggplot(nottingham, aes(x = month, y = celsius)) +
   geom_line(aes(group = year), color = "grey58", alpha = 0.5) +
   geom_line(data = month_reference, mapping = aes(y = reference_c),
             color = "#1D6278", linewidth = 1.2) +
@@ -301,10 +323,7 @@ ggplot(
 
 # 月を格子に並べる ----
 
-ggplot(
-  data = departures,
-  mapping = aes(x = month, y = year, fill = departure_c)
-) +
+ggplot(departures, aes(x = month, y = year, fill = departure_c)) +
   geom_tile(color = "white", linewidth = 0.13) +
   scale_x_continuous(breaks = 1:12, expand = expansion(mult = 0)) +
   scale_y_continuous(breaks = seq(1920, 1939, by = 2), expand = expansion(mult = 0)) +
@@ -335,11 +354,31 @@ later |>
 
 # 1. 2 月の `reference_c` を使って，気温が最も低かった 2 月の年月と平均との差を求めます。全 240 か月で最も低い月と同じでしょうか。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 華氏のまま月平均との差を計算し，摂氏で求めた差と比較してください。個々の温度を換算するときには 32 を引き，差を換算するときには 32 を引かずに済む理由を，二つの式の引き算で示します。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. `geom_tile()` の `fill` を `departure_c` から `celsius` に替えます。0 を中心にした配色が引き続き適切かを考え，実際の月平均の季節の違いを見せる図と，同じ月としての珍しさを見せる図を選び分けます。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. マウナロアの `co2` に戻り，1959〜1968 年の各月の平均を基準に，1990 年代の各月の差を描いてください。長期的な変化を含む系列では，どの期間を基準としたかが特に大切になる理由を説明します。
+
+# 問 4 のコード
+
+# 回答
+#
 
 # 間隔のそろわない記録（補足） ----
 
@@ -369,10 +408,7 @@ time_scale <- scale_x_datetime(
   date_labels = "%H:%M", timezone = "Asia/Tokyo"
 )
 
-ggplot(
-  data = room_path,
-  mapping = aes(x = time, y = people)
-) +
+ggplot(room_path, aes(x = time, y = people)) +
   geom_step(direction = "hv", linewidth = 0.9, color = "#236778") +
   geom_point(data = room, size = 2.4, color = "#234951") +
   time_scale +
@@ -450,11 +486,31 @@ with_extra |>
 
 # 1. 10 時 50 分から 11 時 00 分までに，何人が何分間いたかを手で書いてください。`from` と `to` を変え，区間を切り取る計算で確かめます。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 「定員 10 人を超えた時間は 83.3 %」という文について，基準を `> 10` としたのか `>= 10` としたのかを確認し，どの状態の人数を 10 人に変えると両者の答えが分かれるか試してください。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 終了時刻を 11 時 15 分に延ばした場合，計算に必要になる仮定を一つ挙げましょう。11 時以降も記録機器が動いていた場合と，11 時に電源を切った場合を区別します。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 毎時の乗客数，駅を通った人の累計，1 時間に駅を通った人数について，それぞれを線で結ぶときの解釈を述べてください。ある時刻の状態，そこまでの累積，区間内の件数の違いに注目します。
+
+# 問 4 のコード
+
+# 回答
+#
 
 # 駅の月別乗車人員（補足） ----
 
@@ -512,10 +568,7 @@ two_years <- station |>
   filter(year %in% c(2024, 2025)) |>
   mutate(series = as.character(year))
 
-ggplot(
-  data = two_years,
-  mapping = aes(x = month, y = boardings, color = series, shape = series)
-) +
+ggplot(two_years, aes(x = month, y = boardings, color = series, shape = series)) +
   geom_line(linewidth = 0.8) +
   geom_point(size = 2.2) +
   scale_x_continuous(breaks = 1:12) +
@@ -531,10 +584,7 @@ station_index |>
   filter(month %in% c(2, 5, 6)) |>
   select(year, month, boardings, index)
 
-ggplot(
-  data = station_index,
-  mapping = aes(x = month, y = index, color = series, shape = series)
-) +
+ggplot(station_index, aes(x = month, y = index, color = series, shape = series)) +
   geom_hline(yintercept = 100, linetype = "dashed", color = "grey50") +
   geom_line(linewidth = 0.8) +
   geom_point(size = 2.2) +
@@ -564,8 +614,28 @@ station_fiscal
 
 # 1. 2024 年 2 月から 3 月への変化を，月合計と 1 日平均のそれぞれについて増加率で表してください。基準になる月と単位を添え，二つの増加率の符号が違う理由を説明しましょう。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 2024 年の合計から 2024 年度の合計を求めるには，どの 3 か月分を引き，どの 3 か月分を足せばよいでしょうか。元の 36 行から必要な乗車人員を取り出し，市の年度別の表と照合してください。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 2024 年について，月合計が最大の月と，1 日平均が最大の月をそれぞれ求め，人数と日数を示してください。先ほどの図の縦軸を `per_day` に替えて，比べたい月がどこにあるか確かめましょう。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 2025 年 1 月末の時点で，その年の月平均を 100 とする 1 月の指数は求められるでしょうか。過去のデータだけを使って前の年の同じ月と比較する場合は，どの 2 か月の記録があれば計算できますか。
+
+# 問 4 のコード
+
+# 回答
+#

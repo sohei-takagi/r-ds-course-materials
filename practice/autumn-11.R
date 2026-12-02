@@ -46,10 +46,7 @@ periods <- bind_rows(
 periods |>
   filter(month == starts[1])
 
-ggplot(
-  data = periods,
-  mapping = aes(x = from, y = fold, xend = to, yend = fold, color = role)
-) +
+ggplot(periods, aes(x = from, y = fold, xend = to, yend = fold, color = role)) +
   geom_segment(linewidth = 4.5, lineend = "butt") +
   scale_color_manual(values = c(Training = "#38868c", Validation = "#ce773a")) +
   scale_x_date(date_breaks = "4 months", date_labels = "%Y-%m") +
@@ -145,10 +142,7 @@ monthly <- errors |>
 monthly |>
   pivot_wider(names_from = method, values_from = mae)
 
-ggplot(
-  data = monthly,
-  mapping = aes(x = month, y = mae, color = method, shape = method)
-) +
+ggplot(monthly, aes(x = month, y = mae, color = method, shape = method)) +
   geom_line() +
   geom_point(size = 2.4) +
   scale_x_date(date_breaks = "1 month", date_labels = "%m") +
@@ -200,11 +194,31 @@ final_result |>
 
 # 1. 9 月を検証する行を `schedule` から取り出し，学習の最終日，検証の初日と最終日を示してください。9 月 2 日の `lag1` は，いつ初めて分かりますか。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. `monthly` で，曜日の区分を使った回帰（`calendar`）の MAE が最も大きかった月を調べましょう。次に，`errors` からその月の同じ方法の予測を取り出し，絶対誤差が大きかった 3 日を示してください。いちばん外れた日には，実際の貸出は何件で，何件と予測していましたか。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 方法ごとに「その月で最小の MAE だった回数」を数えましょう。最も多く勝った方法と，153 日分を平均して選んだ方法を，比較条件を書いて報告してください。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 12 月中に，使う回帰式を毎朝作り直したいとします。本文の評価のどこを書き換える必要がありますか。前日までの値を説明変数として更新することと，係数を更新することを分けて説明しましょう。
+
+# 問 4 のコード
+
+# 回答
+#
 
 # 検証期間の重なり（補足） ----
 
@@ -270,7 +284,7 @@ daily_ranges |>
 
 daily_ranges |>
   filter(month == october_start) |>
-  ggplot(mapping = aes(x = date)) +
+  ggplot(aes(x = date)) +
   geom_linerange(aes(ymin = lower, ymax = upper), color = "grey55") +
   geom_point(aes(y = actual, shape = inside), size = 2.3) +
   scale_shape_manual(
@@ -430,10 +444,7 @@ weekly_errors <- error_by_horizon(weekly_plans)
 weekly_errors |>
   pivot_wider(names_from = method, values_from = mae)
 
-ggplot(
-  data = weekly_errors,
-  mapping = aes(x = ahead, y = mae, color = method, shape = method)
-) +
+ggplot(weekly_errors, aes(x = ahead, y = mae, color = method, shape = method)) +
   geom_line() +
   geom_point(size = 2.5) +
   scale_x_continuous(breaks = 1:7) +
@@ -495,8 +506,28 @@ daily_plans |>
 
 # 1. 過去 90 日で学習する関数の `days` を 180 に変え，7〜11 月の 153 日で MAE を比べましょう。学習に使った行数と，誤差の比較に使った行数をそれぞれ報告してください。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. `starts` を 8 月から 11 月までに限ると，候補の順位はどうなりますか。対象期間を替えたことを明記して最初の結果と比べ，どちらを本来の問いに対する答えとして示すか説明してください。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. `daily_ranges` から 10 月 29 日を取り出し，実績が下限を何件下回ったかを調べてください。10〜11 月の結果を見て幅を広げたら，新しい幅の成績はいつのデータで確かめられるでしょうか。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 学内の売店から「商品の明日の販売個数を知りたい」と相談されました。この章の表では自転車全体の貸出しか分かりません。商品別の売上を記録する表の 1 行，曜日・欠品日の扱い，検証期間，基準となる予測を具体的に提案してください。
+
+# 問 4 のコード
+
+# 回答
+#

@@ -124,10 +124,7 @@ lines <- predictions |>
 
 july_sundays <- seq(as.Date("2012-07-01"), as.Date("2012-07-31"), by = "1 week")
 
-ggplot(
-  data = lines,
-  mapping = aes(x = date, y = rentals, color = series, linetype = series)
-) +
+ggplot(lines, aes(x = date, y = rentals, color = series, linetype = series)) +
   geom_line(linewidth = 0.8) +
   scale_color_manual(values = c(
     actual = "grey15", previous_day = "#bd571a", regression = "#146672"
@@ -143,10 +140,7 @@ predictions |>
 regression_errors <- daily_errors |>
   filter(method == "regression")
 
-ggplot(
-  data = regression_errors,
-  mapping = aes(x = date, y = error)
-) +
+ggplot(regression_errors, aes(x = date, y = error)) +
   geom_hline(yintercept = 0, color = "grey55") +
   geom_segment(aes(xend = date, yend = 0), color = "#8caeb2") +
   geom_point(size = 2, color = "#125662") +
@@ -166,11 +160,31 @@ regression_errors |>
 
 # 1. 7 月 4 日について，前日の件数，先週の件数，回帰式のうち，どれが実測に最も近いか求めましょう。予測値と誤差を同じ表に示してください。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 回帰の絶対誤差が大きい順に 3 日を取り出し，図の中で探してください。同じ日付について前日の件数を使う方法も大きく外れていますか。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 前日の件数を使う方法より回帰が実測に近かった日を数えてください。勝った日が多いことと，MAE が小さいことは同じでしょうか。外れが大きい日を一つ取り上げて説明してください。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 7 月 1 日にまとめて 1 か月分の貸出を予測した成績だ，と友人がこの結果を紹介しました。係数を決めた日と，各日の入力がそろう日を示して書き直してください。
+
+# 問 4 のコード
+
+# 回答
+#
 
 # 大きな誤差（補足） ----
 
@@ -299,11 +313,31 @@ delivery |>
 
 # 1. 絶対誤差が 1,000 件を超えた日（`abs(error) > 1000`）を，大きく外れた日とします。4 方法についてその日数を求め，どの方法のどの日に限られたかを調べてください。基準を 500 件に変えると順位は変わりますか。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 欠けた日を 7 月 22 日から 25 日に替え，予測がそろった日だけの MAE と，前日で補った MAE を求めてください。予測が欠けたのはどちらも 1 日です。MAE が変わる理由を，それぞれの日の貸出件数から説明しましょう。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 見込みが実績より 1 件少ないと困る度合いを 2，多いときは 1 として，1 日の損失を `if_else(error < 0, -2 * error, error)` で計算します。31 日で平均したときの順位を求め，MAE の順位と比較してください。この重みは架空の条件です。実際に決めるには誰にどのようなことを尋ねたいですか。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 7 月の結果を 3 文以内で報告してください。予測する時点，比較方法，対象の日数と単位を含め，まだ確かめていない月の成績まで言い切らないようにします。
+
+# 問 4 のコード
+
+# 回答
+#
 
 # 一時利用と登録利用（補足） ----
 
@@ -394,10 +428,7 @@ part_errors |>
 # 図で比べる ----
 
 error_range <- range(part_errors$casual, part_errors$registered)
-ggplot(
-  data = part_errors,
-  mapping = aes(x = casual, y = registered)
-) +
+ggplot(part_errors, aes(x = casual, y = registered)) +
   geom_hline(yintercept = 0, color = "grey70") +
   geom_vline(xintercept = 0, color = "grey70") +
   geom_abline(intercept = 0, slope = -1, linetype = 2, color = "grey45") +
@@ -531,8 +562,28 @@ four_days |>
 
 # 1. `part_errors` から，二つの区分の誤差の符号が同じ日をすべて取り出してください。その日の `absolute_total` と `separate_total` を比較し，符号が違う日との違いを図で説明してください。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. `by_member` について，7 月の最初の 15 日と残りの 16 日を分けて MAE を求めてください。件数の大きい区分と，利用規模に対する誤差の大きい区分はどちらでしょう。各区間に何日分の記録があるかも添えます。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 売店の例で，不足の重みを変えずに「余りのうち半分は翌日にも使える」と仮定します。日々の細かな在庫を追う場合と，余りの損失を単純に半分とみなす場合では，集めておきたい列はどう違いますか。まず単純な場合を計算してみましょう。
 
+# 問 3 のコード
+
+# 回答
+#
+
 # 4. 「レジの記録では全数売れたから，仕入れはちょうどよかった」という説明について，`receipts` から反例になる日を探しましょう。欲しかった数を観測していない店で何が言えて何が言えないか，表の 1 行と結び付けて説明してください。
+
+# 問 4 のコード
+
+# 回答
+#

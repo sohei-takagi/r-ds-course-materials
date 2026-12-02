@@ -53,7 +53,7 @@ limits <- quantile(boot_means, c(0.025, 0.975))
 round(c(bootstrap_se = sd(boot_means), limits))
 
 tibble(mean_rentals = boot_means) |>
-  ggplot(mapping = aes(x = mean_rentals)) +
+  ggplot(aes(x = mean_rentals)) +
   geom_histogram(bins = 25, fill = "#b7d8ca", color = "white") +
   geom_vline(xintercept = limits, linetype = "dashed", linewidth = 0.7) +
   geom_vline(xintercept = mean(observed), linewidth = 0.8) +
@@ -132,10 +132,7 @@ observed_stats <- tibble(
   statistic = c("Mean", "Median"), rentals = c(mean(observed), median(observed))
 )
 
-ggplot(
-  data = stat_table,
-  mapping = aes(x = rentals, y = statistic)
-) +
+ggplot(stat_table, aes(x = rentals, y = statistic)) +
   geom_boxplot(fill = "#a7c9d1", width = 0.5) +
   geom_point(data = observed_stats, shape = 18, size = 3, color = "#203f4b") +
   labs(x = "Daily rentals", y = NULL) +
@@ -193,10 +190,7 @@ shown <- as_tibble(surveys) |>
   mutate(survey = row_number(), covered = contains_mean) |>
   slice_head(n = 25)
 
-ggplot(
-  data = shown,
-  mapping = aes(y = survey)
-) +
+ggplot(shown, aes(y = survey)) +
   geom_vline(xintercept = truth, linetype = "dashed") +
   geom_segment(
     aes(x = lower, xend = upper, yend = survey, color = covered),
@@ -330,10 +324,7 @@ for_plot <- bind_rows(sampled_counts, resampled_means) |>
 for_plot |>
   count(quantity)
 
-ggplot(
-  data = for_plot,
-  mapping = aes(x = rentals)
-) +
+ggplot(for_plot, aes(x = rentals)) +
   geom_histogram(binwidth = 400, boundary = 0, fill = "#79abb9", color = "white") +
   facet_wrap(vars(quantity), ncol = 1, scales = "free_y") +
   labs(x = "Daily rentals", y = "Number of values in bin") +
@@ -389,11 +380,28 @@ bind_rows(
 
 # 演習 ----
 
+# 15〜20 分で「今回の区間は何に対するものか」を調べます。
+
 # 1. `mean(bike$cnt)` で 731 日の貸出件数の平均を求めてください。全 731 日から無作為に選んだ 30 日で作った区間 `limits` は，この平均を含みますか。この 1 回の結果から，同じ調査を繰り返せば区間の 95 % が全日平均を含むといえるでしょうか。理由も説明してください。
+
+# 問 1 のコード
+
+# 回答
+#
 
 # 2. 今度は 2012 年 7 月だけを記録できたとします。`july <- filter(bike, yr == 1, mnth == 7)` とし，`bootstrap_mean(july$cnt, 4000)` から区間を作ります。両端と 2 年間の全日平均との位置関係を示してください。なぜ中心が移動したのでしょう。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 夏休み中の貸出を調べたい人と，2 年間を通じた 1 日平均の貸出件数を調べたい人では，どんな日を調べるべきかが変わります。それぞれについて調査対象と抽出方法を一文ずつ提案してください。
+
+# 問 3 のコード
+
+# 回答
+#
 
 # 検算 ----
 

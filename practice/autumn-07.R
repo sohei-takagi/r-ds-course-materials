@@ -27,10 +27,7 @@ trees |>
 
 pair <- trees |>
   filter(Girth == 11)
-ggplot(
-  data = trees,
-  mapping = aes(x = Girth, y = Height)
-) +
+ggplot(trees, aes(x = Girth, y = Height)) +
   geom_point(color = "#23536b") +
   geom_point(data = pair, shape = 1, size = 4.2, stroke = 1.2, color = "#ad4d29") +
   labs(x = "Diameter (in)", y = "Height (ft)") +
@@ -112,10 +109,7 @@ remaining <- trees |>
 remaining
 
 partial_fit <- lm(formula = volume_left ~ height_left, data = remaining)
-ggplot(
-  data = remaining,
-  mapping = aes(x = height_left, y = volume_left)
-) +
+ggplot(remaining, aes(x = height_left, y = volume_left)) +
   geom_hline(yintercept = 0, linetype = "dotted", color = "grey50") +
   geom_vline(xintercept = 0, linetype = "dotted", color = "grey50") +
   geom_point(color = "#23536b") +
@@ -144,10 +138,7 @@ slices |>
   arrange(Height, Girth) |>
   mutate(estimate = round(estimate, 2))
 
-ggplot(
-  data = trees,
-  mapping = aes(x = Girth, y = Volume)
-) +
+ggplot(trees, aes(x = Girth, y = Volume)) +
   geom_point(color = "#606f73") +
   geom_line(
     data = slices, aes(y = estimate, color = factor(Height), linetype = factor(Height)),
@@ -290,10 +281,7 @@ room_pairs <- rooms |>
 room_pairs
 
 walk_only <- lm(formula = rent_thousand_yen ~ walk_min, data = rooms)
-ggplot(
-  data = rooms,
-  mapping = aes(x = walk_min, y = rent_thousand_yen)
-) +
+ggplot(rooms, aes(x = walk_min, y = rent_thousand_yen)) +
   geom_line(aes(group = area_m2), color = "#6f8790", linewidth = 0.65) +
   geom_point(size = 2.2, color = "#23536b") +
   geom_abline(
@@ -362,11 +350,28 @@ near_rooms(80, 0)
 
 # 演習 ----
 
+# 15〜20 分を目安に，調査担当者に渡す短い記録を作ります。
+
 # 1. 直径が 12.9 インチの 2 本について，樹高，実測の材積，重回帰 `with_diameter` で見積もった材積を表にしてください。樹高の高い木から低い木の値を引き，実測の材積差と回帰式による材積差を比べましょう。回帰式による差は，樹高差に `Height` の係数を掛けた値と一致しますか。
+
+# 問 1 のコード
+
+# 回答
+#
 
 # 2. 「樹高が 1 フィート違えば材積は 1.54 立方フィート違う」とだけ書いてある説明に，どのモデルで，比較の際にどういう条件をそろえたかを書き足します。重回帰の結果についても同じ形式の一文を作りましょう。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 樹高 76 フィートの木を 2 本考え，直径を 11 インチと 17 インチにしてモデルの材積差を求めます。この差はどの係数を何倍した値でしょうか。さらに，直径 9 インチ，樹高 86 フィートの場合と比べて，どの条件に近い観測があるかを散布図で確かめてください。
+
+# 問 3 のコード
+
+# 回答
+#
 
 # 検算 ----
 

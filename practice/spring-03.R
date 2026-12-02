@@ -107,10 +107,7 @@ air |>
   filter(Month == 5 & (Day == 5 | Day == 6)) |>
   select(Month, Day, Solar.R, Ozone)
 
-ggplot(
-  data = may,
-  mapping = aes(x = Solar.R, y = Ozone)
-) +
+ggplot(may, aes(x = Solar.R, y = Ozone)) +
   geom_point() +
   labs(x = "Solar radiation (Langleys)", y = "Ozone (ppb)")
 
@@ -120,9 +117,24 @@ ggplot(
 
 # 1. `air` から，6 月の日だけを選んで `june` という表を作ります。最初の日と最後の日を取り出し，両方とも `Month` が 6 であることを確かめてください。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. `nrow(june)` を求め，次に `sum(!is.na(june$Ozone))` を求めます。いずれも「日数」ですが，それぞれ何を数えましたか。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 6 月のオゾン濃度について，測定値を得られた日の平均を出します。対象，日数，単位を添えて 1 文にしてください。
+
+# 問 3 のコード
+
+# 回答
+#
 
 june <- filter(air, Month == 6)
 june |>
@@ -134,9 +146,24 @@ c(calendar_days = nrow(june), measured_days = sum(!is.na(june$Ozone)))
 
 # 1. 5 月 25 日から 31 日までを選ぶ条件を書きます。5 月の `may` から選ぶ場合と，5 か月が入った `airquality` から選ぶ場合の違いを確かめてください。
 
-# 2. 5 月のうち，オゾンと日射量の**どちらかが欠けた**日を取り出し，次に**どちらも欠けた**日を取り出しましょう。`|` と `&` はどちらに使いますか。
+# 問 1 のコード
+
+# 回答
+#
+
+# 2. 5 月のうち，オゾンと日射量のどちらかが欠けた日を取り出し，次にどちらも欠けた日を取り出しましょう。`|` と `&` はどちらに使いますか。
+
+# 問 2 のコード
+
+# 回答
+#
 
 # 3. 「7 月で，オゾン濃度が 25 ppb 未満または 90 ppb を超える」と分かる日を探します。表全体を使う場合は，どこにかっこを付けると「7 月である」が両方の条件にかかるかを考えてください。
+
+# 問 3 のコード
+
+# 回答
+#
 
 may |>
   filter(is.na(Ozone) | is.na(Solar.R)) |>
@@ -303,10 +330,7 @@ calendar <- air |>
   mutate(status = if_else(is.na(Ozone), "Missing", "Recorded"))
 count(calendar, Month, status)
 
-ggplot(
-  data = calendar,
-  mapping = aes(x = Day, y = factor(Month, levels = 9:5), fill = status)
-) +
+ggplot(calendar, aes(x = Day, y = factor(Month, levels = 9:5), fill = status)) +
   geom_tile(color = "white", linewidth = 0.4) +
   geom_text(
     data = filter(calendar, status == "Missing"),
@@ -341,10 +365,7 @@ june_weather |>
     mean_temp_c = mean(temp_c)
   )
 
-ggplot(
-  data = june_weather,
-  mapping = aes(x = Day, y = temp_c)
-) +
+ggplot(june_weather, aes(x = Day, y = temp_c)) +
   geom_line(color = "grey63", linewidth = 0.5) +
   geom_point(aes(shape = ozone_record, color = ozone_record), size = 2.5) +
   scale_shape_manual(values = c(Missing = 1, Recorded = 16)) +
@@ -362,6 +383,21 @@ ggplot(
 
 # 1. `Temp >= 85` を `temp_c >= 30` に替えたら，選ぶ日が同じになるでしょうか。30 ℃ を °F に換算し，二つの条件の境目を比べてから実行してください。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 6 月 21 日から 30 日までを取り出し，気温の値がそろっていることと，オゾン濃度に一つも値がないことを別々に確かめます。この期間の平均を求められるのは，この 2 列のうちどちらでしょう。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 「気温が高い日にはオゾン濃度の記録がない」といえるでしょうか。6 月の表から反例となる日を一つ挙げ，その日の気温とオゾン濃度を示してください。何 °F 以上を高温としたかも書きましょう。
+
+# 問 3 のコード
+
+# 回答
+#

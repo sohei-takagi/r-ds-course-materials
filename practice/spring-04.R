@@ -47,10 +47,7 @@ round(100 * sum(temp_c >= 30) / length(temp_c), 1)
 
 # 棒の位置と高さ ----
 
-temp_plot <- ggplot(
-  data = weather,
-  mapping = aes(x = yokohama_max_c)
-)
+temp_plot <- ggplot(weather, aes(x = yokohama_max_c))
 temp_plot +
   geom_histogram(
     binwidth = 5,
@@ -174,10 +171,7 @@ weekly_points <- bind_rows(
   "August 22-28" = august_week,
   .id = "period"
 )
-ggplot(
-  data = weekly_points,
-  mapping = aes(x = yokohama_max_c, y = period)
-) +
+ggplot(weekly_points, aes(x = yokohama_max_c, y = period)) +
   geom_vline(xintercept = mean(july_week$yokohama_max_c), linetype = "dashed") +
   geom_point(size = 3.2, alpha = 0.8, color = "#286979") +
   scale_x_continuous(breaks = seq(26, 38, by = 2)) +
@@ -216,10 +210,7 @@ weather <- weather |>
   mutate(month = format(date, "%m"))
 count(weather, month)
 
-ggplot(
-  data = weather,
-  mapping = aes(x = month, y = yokohama_max_c)
-) +
+ggplot(weather, aes(x = month, y = yokohama_max_c)) +
   geom_boxplot(width = 0.48, fill = "#b8dce0", color = "#204957") +
   labs(x = "Month (2024)", y = "Yokohama daily maximum (°C)")
 
@@ -245,6 +236,11 @@ weather |>
 
 # 1. 階級の幅が 5 ℃ の図から，25 ℃ 以上 35 ℃ 未満の日が何日あったかを読み取ってください。次に `sum(temp_c >= 25 & temp_c < 35)` で確かめます。二つの棒のうち，どの範囲の日数を足したかを書き添えましょう。
 
+# 問 1 のコード
+
+# 回答
+#
+
 temp_plot +
   geom_histogram(
     binwidth = 1, boundary = 20, closed = "left",
@@ -256,7 +252,17 @@ temp_plot +
 
 # 2. 「階級の幅」で描いた図の `binwidth` を変え，見本と同じ幅の棒を描いてください。横軸の目盛りは 2 ℃ 刻みのままです。最も高い棒には，何 ℃ 以上何 ℃ 未満の日が何日入っていますか。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 階級の幅が 2 ℃ の図を二つ見比べましょう。35 ℃ 以上の日数が棒の高さから分かるのは，偶数の気温で区切った図と，奇数の気温で区切った図のどちらでしょうか。それぞれの図で 35 ℃ の位置を確かめてください。
+
+# 問 3 のコード
+
+# 回答
+#
 
 one_degree <- cut(temp_c, breaks = seq(22, 38, by = 1), right = FALSE)
 sort(table(one_degree), decreasing = TRUE)[1:4]
@@ -273,9 +279,24 @@ weather |>
 
 # 1. 表を基に，平均値について 1 文，最高の日について 1 文を書いてください。「横浜」「日最高気温」「2024 年」を一度は入れます。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. 7 月と 8 月の中央値の差を求めます。月内のばらつきと比べてどれくらいかを箱ひげ図で確認し，中央値を比較するだけでは読み落とす特徴を一つ挙げてください。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 毎日測った数字の中に含まれている必要があるのは，平均値，中央値，最大値のうちどれでしょう。92 日分の気温について `median(temp_c) %in% temp_c` の結果と，定義の両方を使って考えてください。
+
+# 問 3 のコード
+
+# 回答
+#
 
 # 期間別の度数と割合（補足） ----
 
@@ -297,10 +318,7 @@ period_counts |>
 
 # 日付順と気温順（補足） ----
 
-ggplot(
-  data = week,
-  mapping = aes(x = date, y = yokohama_max_c)
-) +
+ggplot(week, aes(x = date, y = yokohama_max_c)) +
   geom_line(color = "#368497") +
   geom_point(size = 2.5, color = "#205568") +
   scale_x_date(date_breaks = "1 day", date_labels = "%m/%d") +
@@ -327,10 +345,7 @@ at_most <- ecdf(temp_c)
 at_most(thresholds_c)
 at_most(35) * length(temp_c)
 
-ggplot(
-  data = weather,
-  mapping = aes(x = yokohama_max_c)
-) +
+ggplot(weather, aes(x = yokohama_max_c)) +
   stat_ecdf(geom = "step", linewidth = 0.8, color = "#286779") +
   geom_vline(xintercept = 35, linetype = "dotted") +
   geom_point(
@@ -342,6 +357,21 @@ ggplot(
 
 # 1. `sum(temp_c < 35)` と `sum(temp_c <= 35)` を比べ，35.0 ℃ の直前と直後で縦の値がどれだけ違うかを，日数と割合で説明してください。
 
+# 問 1 のコード
+
+# 回答
+#
+
 # 2. `at_most(median(temp_c))` を求めます。この夏の中央値 32.25 ℃ の位置で割合がいくつになるか，46 番目と 47 番目の観測値も使って説明してください。
 
+# 問 2 のコード
+
+# 回答
+#
+
 # 3. 「2024 年 6 月から 8 月の横浜では，観測した日のおよそ 8 割で日最高気温が 35 ℃ 以下だった」という説明を，92 日の表で確かめてください。同じ文の「以下」を「未満」に替えたら，分子はいくつに変わるでしょう。
+
+# 問 3 のコード
+
+# 回答
+#
