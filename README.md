@@ -1,8 +1,10 @@
 # R で学ぶデータサイエンス（仮）　実習サポート
 
-[R スクリプトとデータ一式](practice/r-course.zip)をダウンロードして展開します。Positron では展開先のフォルダーを開き，RStudio ではその中の `r-course.Rproj` を開きます。ブラウザーで実習する場合は，各章の「Colab で開く」を選びます。Colab のノートには使うデータも入っています。
+[R スクリプトとデータ一式（ZIP）](practice/r-course.zip?raw=true)をダウンロードして展開します。Positron では展開先のフォルダーを，RStudio ではその中の `r-course.Rproj` を開きます。第 1 章で使うファイルは `spring-01.R` です。ブラウザーで実習する方は，下の表の「Colab で開く」を選んでください。
 
 ## 各章の実習ファイル
+
+個別に `.R` や `.ipynb` を保存するには，ファイルを開き，右上の「Download raw file」（下向きの矢印）を選んでください。
 
 ### 第 1 部　データの整理と可視化
 
@@ -46,9 +48,9 @@
 
 ## ダウンロード
 
-- [全 30 章の実習ノート（ZIP）](practice/r-practice.zip)
+- [全 30 章の実習ノート（ZIP）](practice/r-practice.zip?raw=true)
 - [実習データ（CSV）](data/) ／ [データの出典と利用条件](data/README.md)
 - [オゾン濃度のレポート見本（.qmd）](examples/ozone-report.qmd)
-- [図書館レポートの見本と CSV（ZIP）](practice/library-report.zip)
+- [図書館レポートの見本と CSV（ZIP）](practice/library-report.zip?raw=true)
 
 © 2026-2027 Sohei Takagi。実習ノートの説明と練習問題は CC BY-NC-ND 4.0，教材用の R コードは MIT ライセンスで提供します。[利用条件](LICENSE.md) ／ [配布ファイル一覧と SHA-256](manifest.json)
