@@ -66,13 +66,13 @@
   },
   {
     "path": "practice/r-practice.zip",
-    "bytes": 917336,
-    "sha256": "0fb0491c18bf28e75cde6d6281e07112aaa13e953385d319656d594f2f8ad6bc"
+    "bytes": 917362,
+    "sha256": "c3e2beb0c65bd8c545df701946385cc76215a39ac6682888def054cf425f9305"
   },
   {
     "path": "practice/r-course.zip",
-    "bytes": 227165,
-    "sha256": "202b3ef8e5c7a2ff4f8ecb14137134c10b49d27e65cf5de773aeb84c9a24daaa"
+    "bytes": 227166,
+    "sha256": "eaa975b24305cc5662fdb074375fd0d0cc7753f094803c70db8171ed2760a109"
   },
   {
     "path": "practice/library-report.zip",
@@ -81,13 +81,13 @@
   },
   {
     "path": "practice/spring-01.ipynb",
-    "bytes": 92591,
-    "sha256": "287c0f4b06a1722e572a19c0f079eda381519bbe0796d909784331e52da0aa9f"
+    "bytes": 92643,
+    "sha256": "82c9a307565fd2a2f71cc2bf3915daf71abc4f07e4908fb92f6242b6d5c4a861"
   },
   {
     "path": "practice/spring-01.R",
-    "bytes": 12838,
-    "sha256": "c6b5e0a7377dfc64b897d82906c6bfc188892ef2d5344a03d5fd6dcef8c8bd43"
+    "bytes": 12854,
+    "sha256": "56024ef0d17a6e19e50b35aeeeb89f59ad8d503a566bbdf55f013a90ec563220"
   },
   {
     "path": "practice/spring-02.ipynb",
@@ -111,13 +111,13 @@
   },
   {
     "path": "practice/spring-04.ipynb",
-    "bytes": 67644,
-    "sha256": "5939e1d127547af4827b68cf128cbf1e54c0eaa29a5e3aa4d52364f4f6360d26"
+    "bytes": 67774,
+    "sha256": "a44258ff854320520ccae935d919011c24ac09596481dea984d690d20970a537"
   },
   {
     "path": "practice/spring-04.R",
-    "bytes": 10911,
-    "sha256": "c1f5cf1edbd96c38a8b827402989fd82810b2c7e1520ecb288b39519beb46318"
+    "bytes": 10951,
+    "sha256": "dc0c40001f86fb3685481df988be8202ea1bdeba10862c35f044b9f731205749"
   },
   {
     "path": "practice/spring-05.ipynb",
@@ -211,8 +211,8 @@
   },
   {
     "path": "practice/spring-14.ipynb",
-    "bytes": 67283,
-    "sha256": "d3ffdcddb7aeaac52d647fe9ce47d50f57e8be510029c0e53bbb7e43deaa4282"
+    "bytes": 67461,
+    "sha256": "00b6cfee938fa4e31f53207d7fb713b7d1263698374b6531275aa4ad506177fb"
   },
   {
     "path": "practice/spring-14.R",

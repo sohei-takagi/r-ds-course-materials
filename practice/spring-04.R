@@ -56,7 +56,8 @@ temp_plot +
     binwidth = 5,
     boundary = 20,
     closed = "left",
-    fill = "#368497", color = "white"
+    fill = "#368497",
+    color = "white"
   ) +
   scale_x_continuous(breaks = limits) +
   labs(x = "Yokohama daily maximum (°C)", y = "Days")
@@ -72,8 +73,11 @@ c(at_least_35 = sum(temp_c >= 35), above_35 = sum(temp_c > 35))
 
 temp_plot +
   geom_histogram(
-    binwidth = 2, boundary = 20, closed = "left",
-    fill = "#368497", color = "white"
+    binwidth = 2,
+    boundary = 20,
+    closed = "left",
+    fill = "#368497",
+    color = "white"
   ) +
   scale_x_continuous(breaks = seq(22, 38, by = 2)) +
   coord_cartesian(xlim = c(21, 39), ylim = c(0, 30), expand = FALSE) +
@@ -91,8 +95,11 @@ table(cut(temp_c, breaks = odd_edges, right = FALSE))
 
 temp_plot +
   geom_histogram(
-    binwidth = 2, boundary = 21, closed = "left",
-    fill = "#368497", color = "white"
+    binwidth = 2,
+    boundary = 21,
+    closed = "left",
+    fill = "#368497",
+    color = "white"
   ) +
   scale_x_continuous(breaks = seq(21, 39, by = 2)) +
   coord_cartesian(xlim = c(21, 39), ylim = c(0, 30), expand = FALSE) +
@@ -246,8 +253,11 @@ weather |>
 
 temp_plot +
   geom_histogram(
-    binwidth = 1, boundary = 20, closed = "left",
-    fill = "#368497", color = "white"
+    binwidth = 1,
+    boundary = 20,
+    closed = "left",
+    fill = "#368497",
+    color = "white"
   ) +
   scale_x_continuous(breaks = seq(22, 38, by = 2)) +
   scale_y_continuous(breaks = seq(0, 16, by = 4)) +

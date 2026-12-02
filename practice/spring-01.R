@@ -169,8 +169,12 @@ select(same_yokohama, date, yokohama_max_c, ebina_max_c)
 all_days_plot +
   geom_vline(xintercept = 34.1, linetype = "dashed", color = "#595959") +
   geom_point(
-    data = same_yokohama, shape = 21, size = 3.4,
-    stroke = 0.8, color = "#333333", fill = "white"
+    data = same_yokohama,
+    shape = 21,
+    size = 3.4,
+    stroke = 0.8,
+    color = "#333333",
+    fill = "white"
   )
 
 range(same_yokohama$ebina_max_c)
