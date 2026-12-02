@@ -66,13 +66,13 @@
   },
   {
     "path": "practice/r-practice.zip",
-    "bytes": 974439,
-    "sha256": "cb79501265a00c8878bf18f5a2e0e8c4e37ebc006ab679bc8c9c0d6ab66f6922"
+    "bytes": 974629,
+    "sha256": "b6f5ba7f871372c37e952f6545dcd142732af5b74c462d0cf7d2ec930d27fb2b"
   },
   {
     "path": "practice/r-course.zip",
-    "bytes": 227638,
-    "sha256": "bc75f84cf78a494ec73c8eba2d794b719f3c05033bd29e141034c5db23777b30"
+    "bytes": 228049,
+    "sha256": "59e6798d575df8417dc64d1803995ced7fc48d9e3f478d99d52af19cfd636922"
   },
   {
     "path": "practice/library-report.zip",
@@ -211,23 +211,23 @@
   },
   {
     "path": "practice/spring-14.ipynb",
-    "bytes": 67461,
-    "sha256": "00b6cfee938fa4e31f53207d7fb713b7d1263698374b6531275aa4ad506177fb"
+    "bytes": 67793,
+    "sha256": "386d60c3e90f95a3fa39be2f71072f72da8557bf05365d29f498ce084941f6f7"
   },
   {
     "path": "practice/spring-14.R",
-    "bytes": 10764,
-    "sha256": "304ff91f441ba490fdd5ee739615d5996159603870a2d553cf275644681bcb63"
+    "bytes": 10963,
+    "sha256": "617fa6f9403012e72622e0fd21ceb9f467028d70a07a118da7ffbfabf12ac0cd"
   },
   {
     "path": "practice/spring-15.ipynb",
-    "bytes": 124752,
-    "sha256": "4b0dfe3ab118a5353fa7724fd2aa662bf02ecaeaa423b8c9ca67ce555c777e44"
+    "bytes": 124838,
+    "sha256": "0046b18420b3ff5204ca6b3497f129ee539a3e3eece8fc5cc24a300292e408fa"
   },
   {
     "path": "practice/spring-15.R",
-    "bytes": 19915,
-    "sha256": "47cde988e23d4eed1572f8b2c616a95db0a4091fd0ce6f0f5c22a643551429ad"
+    "bytes": 20198,
+    "sha256": "87f2f02954b3d7f5548d63e191078f3a001a3496d8c5c82cdb34d9cba399964a"
   },
   {
     "path": "practice/autumn-01.ipynb",
@@ -371,12 +371,12 @@
   },
   {
     "path": "practice/autumn-15.ipynb",
-    "bytes": 80619,
-    "sha256": "023519084818c19db0395035981fa637ef56d505ce6502967dc55a528105cc47"
+    "bytes": 80719,
+    "sha256": "c7941b7c1d84f92830a8e6b52e5619b22238b4670c29b64019a50e6f64b70e7a"
   },
   {
     "path": "practice/autumn-15.R",
-    "bytes": 12723,
-    "sha256": "387bf215199754a79e9220401f9f44fe6612fd6d3546c9dc4f4edf0471b9ab80"
+    "bytes": 13077,
+    "sha256": "cb4167e7049d45e80260724e3875b8d9a5dc2ddb653fbf8ac3ca16e10930e3bb"
   }
 ]

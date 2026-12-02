@@ -5,6 +5,9 @@
 
 # ファイルを個別に保存した方は，作業フォルダーの中に data フォルダーを作り，この回で使う CSV をそこに置いてください。
 
+# レポートの見本は，実習ファイル一式の examples フォルダーにあります。
+# https://raw.githubusercontent.com/sohei-takagi/r-ds-course-materials/main/practice/r-course.zip
+
 # 集計と作図 ----
 
 library(tidyverse)
