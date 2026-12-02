@@ -292,11 +292,15 @@ ggplot(bands, aes(x = x)) +
   geom_ribbon(aes(ymin = mean_lower, ymax = mean_upper, fill = "Mean")) +
   geom_hline(yintercept = 0, linetype = "dashed") +
   geom_point(
-    data = weather, aes(x = yokohama_max_c, y = residual),
+    data = weather,
+    mapping = aes(x = yokohama_max_c, y = residual),
     size = 1.2, color = "#323e40"
   ) +
   scale_fill_manual(values = c("Mean" = "#91bbc7", "One day" = "#d7e5ea")) +
-  labs(x = "Yokohama (deg C)", y = "Difference from fitted line (deg C)", fill = NULL) +
+  labs(
+    x = "Yokohama (deg C)", y = "Difference from fitted line (deg C)",
+    fill = NULL
+  ) +
   theme_minimal(base_size = 12) +
   theme(legend.position = "bottom")
 

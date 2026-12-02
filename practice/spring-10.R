@@ -204,8 +204,11 @@ c(from_daily_values = mean(week_one$yokohama_max_c),
 
 ggplot(weekly, aes(x = date)) +
   geom_line(aes(y = yokohama_max_c), color = "grey65", linewidth = 0.55) +
-  geom_line(data = filter(weekly, !is.na(trailing_7)),
-            aes(y = trailing_7), color = "#175C72", linewidth = 1) +
+  geom_line(
+    data = filter(weekly, !is.na(trailing_7)),
+    mapping = aes(y = trailing_7),
+    color = "#175C72", linewidth = 1
+  ) +
   scale_x_date(
     breaks = seq(as.Date("2024-06-01"), as.Date("2024-08-31"), by = "2 weeks"),
     date_labels = "%m/%d"
@@ -321,8 +324,11 @@ departures |>
 
 ggplot(nottingham, aes(x = month, y = celsius)) +
   geom_line(aes(group = year), color = "grey58", alpha = 0.5) +
-  geom_line(data = month_reference, mapping = aes(y = reference_c),
-            color = "#1D6278", linewidth = 1.2) +
+  geom_line(
+    data = month_reference,
+    mapping = aes(y = reference_c),
+    color = "#1D6278", linewidth = 1.2
+  ) +
   scale_x_continuous(breaks = 1:12) +
   labs(x = "Month", y = "Monthly mean (°C)")
 
@@ -332,8 +338,10 @@ ggplot(departures, aes(x = month, y = year, fill = departure_c)) +
   geom_tile(color = "white", linewidth = 0.13) +
   scale_x_continuous(breaks = 1:12, expand = expansion(mult = 0)) +
   scale_y_continuous(breaks = seq(1920, 1939, by = 2), expand = expansion(mult = 0)) +
-  scale_fill_gradient2(low = "#236B86", mid = "white", high = "#AC4826",
-                       midpoint = 0, name = "Difference (°C)") +
+  scale_fill_gradient2(
+    low = "#236B86", mid = "white", high = "#AC4826",
+    midpoint = 0, name = "Difference (°C)"
+  ) +
   labs(x = "Month", y = "Year") +
   theme(legend.position = "bottom")
 
@@ -371,7 +379,7 @@ later |>
 # 回答
 #
 
-# 3. `geom_tile()` の `fill` を `departure_c` から `celsius` に替えます。0 を中心にした配色が引き続き適切かを考え，実際の月平均の季節の違いを見せる図と，同じ月としての珍しさを見せる図を選び分けます。
+# 3. `aes()` の `fill = departure_c` を `fill = celsius` に替え，凡例の見出しも `"Monthly mean (°C)"` に替えてください。月平均気温を表すときも，0 ℃ を境に色を変えるのがよいでしょうか。季節による気温の違いと，例年の同じ月からのずれは，それぞれどちらの図で読み取りやすいか比べましょう。
 
 # 問 3 のコード
 

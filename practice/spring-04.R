@@ -363,7 +363,8 @@ ggplot(weather, aes(x = yokohama_max_c)) +
   geom_vline(xintercept = 35, linetype = "dotted") +
   geom_point(
     data = data.frame(x = 35, y = at_most(35)),
-    aes(x = x, y = y), inherit.aes = FALSE, size = 2.8, color = "#713329"
+    mapping = aes(x = x, y = y),
+    inherit.aes = FALSE, size = 2.8, color = "#713329"
   ) +
   scale_y_continuous(breaks = seq(0, 1, by = 0.25)) +
   labs(x = "Yokohama daily maximum (°C)", y = "Proportion at or below")

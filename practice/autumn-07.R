@@ -142,7 +142,11 @@ slices |>
 ggplot(trees, aes(x = Girth, y = Volume)) +
   geom_point(color = "#606f73") +
   geom_line(
-    data = slices, aes(y = estimate, color = factor(Height), linetype = factor(Height)),
+    data = slices,
+    mapping = aes(
+      y = estimate,
+      color = factor(Height), linetype = factor(Height)
+    ),
     linewidth = 0.95
   ) +
   scale_color_manual(values = c("70" = "#23536b", "80" = "#aa4c26")) +

@@ -128,7 +128,8 @@ differences |>
 ggplot(differences, aes(x = period, y = self_minus_staff)) +
   geom_hline(yintercept = 0, color = "grey55") +
   geom_line(
-    data = filter(differences, model == "common"), aes(group = 1),
+    data = filter(differences, model == "common"),
+    mapping = aes(group = 1),
     linetype = "dashed", linewidth = 0.9, color = "#a45130"
   ) +
   geom_point(data = filter(differences, model == "varying"), size = 2.7) +

@@ -584,15 +584,19 @@ orange_plot +
 
 endpoints <- orange_growth |>
   filter(age_days == max(age_days)) |>
-  mutate(label_mm = circumference_mm + case_when(tree == "1" ~ 2.5,
-                                                tree == "3" ~ -2.5,
-                                                .default = 0))
+  mutate(
+    label_mm = circumference_mm + case_when(
+      tree == "1" ~ 2.5,
+      tree == "3" ~ -2.5,
+      .default = 0
+    )
+  )
 orange_plot +
   geom_line(aes(group = tree), color = "#647F86", linewidth = 0.65) +
   geom_point(size = 1.8, color = "#236778") +
   geom_text(
     data = endpoints,
-    aes(y = label_mm, label = tree),
+    mapping = aes(y = label_mm, label = tree),
     nudge_x = 55,
     size = 3.3
   ) +

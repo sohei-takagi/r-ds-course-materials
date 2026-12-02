@@ -110,9 +110,16 @@ observed_rates
 
 standardized_long <- standardized |>
   pivot_longer(cols = c(no, yes), names_to = "video", values_to = "rate")
-ggplot(standardized_long, aes(x = 100 * basic_share, y = 100 * rate)) +
-  geom_line(aes(linetype = video, color = video), linewidth = 0.9) +
-  geom_point(data = observed_rates, aes(shape = video, color = video), size = 3) +
+ggplot(
+  data = standardized_long,
+  mapping = aes(x = 100 * basic_share, y = 100 * rate)
+) +
+  geom_line(mapping = aes(linetype = video, color = video), linewidth = 0.9) +
+  geom_point(
+    data = observed_rates,
+    mapping = aes(shape = video, color = video),
+    size = 3
+  ) +
   scale_shape_manual(values = c(yes = 16, no = 17)) +
   scale_linetype_manual(values = c(yes = "solid", no = "dashed")) +
   scale_color_manual(values = c(yes = "#234d62", no = "#a64e2d")) +
@@ -151,11 +158,16 @@ edges <- tibble(
 )
 ggplot() +
   geom_segment(
-    data = edges, aes(x = x, y = y, xend = xend, yend = yend, linetype = line),
+    data = edges,
+    mapping = aes(x = x, y = y, xend = xend, yend = yend, linetype = line),
     arrow = grid::arrow(length = grid::unit(2.8, "mm"), type = "closed"),
     linewidth = 0.75, color = "#23536b"
   ) +
-  geom_text(data = nodes, aes(x = x, y = y, label = label), size = 4) +
+  geom_text(
+    data = nodes,
+    mapping = aes(x = x, y = y, label = label),
+    size = 4
+  ) +
   scale_linetype_identity() +
   coord_cartesian(xlim = c(0, 10), ylim = c(0.8, 5.6)) +
   theme_void()
