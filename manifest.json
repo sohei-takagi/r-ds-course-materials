@@ -66,8 +66,8 @@
   },
   {
     "path": "practice/r-practice.zip",
-    "bytes": 918085,
-    "sha256": "25cf87121ddf14d9768489e45a087fd10fb6e0ad078af80cad03224e5e3f28b4"
+    "bytes": 918157,
+    "sha256": "b24f3962f82f092708a549f0ad22921f8e64373fc64a5ea79855cbbba4b4eee5"
   },
   {
     "path": "practice/r-course.zip",
@@ -241,8 +241,8 @@
   },
   {
     "path": "practice/autumn-02.ipynb",
-    "bytes": 94519,
-    "sha256": "4ed128a194ba9ca921ad7044ef0ff59cfb3923cc19994a558776cf6905876ec6"
+    "bytes": 94791,
+    "sha256": "b8a5a2a75a8e34cbd52c17d6eefba39221d0704ac0293ea792518892672e7362"
   },
   {
     "path": "practice/autumn-02.R",
@@ -251,8 +251,8 @@
   },
   {
     "path": "practice/autumn-03.ipynb",
-    "bytes": 54798,
-    "sha256": "169ee2e83497693dc4666733f262d2deb0b075f35c04d7b7ee666481ae0ba3aa"
+    "bytes": 54858,
+    "sha256": "2493d3e5f480b0e5b7f3b398586c1e389e14f99dc99fb2a76bb62444bca36780"
   },
   {
     "path": "practice/autumn-03.R",
