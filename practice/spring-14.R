@@ -239,8 +239,10 @@ year_plot
 # 図だけを保存する ----
 
 image_path <- file.path(tempdir(), "yearly-loans.png")
-ggsave(filename = image_path, plot = year_plot, width = 6.8, height = 3.1,
-       units = "in", dpi = 150, bg = "white")
+ggsave(
+  filename = image_path, plot = year_plot,
+  width = 6.8, height = 3.1, units = "in", dpi = 150, bg = "white"
+)
 tibble(
   file = basename(image_path),
   written = file.exists(image_path),
