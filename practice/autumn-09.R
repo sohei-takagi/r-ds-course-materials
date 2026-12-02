@@ -218,6 +218,7 @@ moving <- bike |>
     previous_three = (day_1 + day_2 + day_3) / 3
   )
 moving |>
+  filter(date <= as.Date("2011-01-06")) |>
   select(date, cnt, day_1, day_2, day_3, previous_three)
 
 moving |>

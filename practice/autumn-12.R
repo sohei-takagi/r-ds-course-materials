@@ -196,7 +196,7 @@ three_cases <- tibble(
 three_cases$prob_eight <- predict(fit, newdata = three_cases, type = "response")
 three_cases
 
-# 初めて見る字を読む ----
+# 検証用の画像で比べる ----
 
 results <- validation |>
   mutate(

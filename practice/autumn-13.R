@@ -74,7 +74,7 @@ counts |>
     accuracy = correct / total
   )
 
-# 割る相手を選ぶ ----
+# 再現率と適合率 ----
 
 by_actual <- counts |>
   group_by(digit) |>
@@ -436,13 +436,13 @@ prevalence <- tibble(
 prevalence |>
   select(share_eight, eights, true_positive, false_positive, predicted_eights, precision)
 
-# 新しい用紙に渡す記録（補足） ----
+# 予測確率の丸め方（補足） ----
 
 display_check <- results |>
   transmute(
     source_row, digit, full = prob_eight, displayed = round(prob_eight, 1),
-    from_full = if_else(full >= 0.5, 8L, 3L),
-    from_display = if_else(displayed >= 0.5, 8L, 3L)
+    from_full = if_else(full >= 0.8, 8L, 3L),
+    from_display = if_else(displayed >= 0.8, 8L, 3L)
   )
 display_check |>
   count(changed = from_full != from_display)
@@ -450,11 +450,11 @@ display_check |>
   filter(from_full != from_display)
 
 tibble(
-  image = c("A", "B", "C"), score = c(0.49, 0.50, 0.51)
+  image = c("A", "B", "C"), score = c(0.79, 0.80, 0.81)
 ) |>
   mutate(
-    if_including_boundary = if_else(score >= 0.5, 8L, 3L),
-    if_excluding_boundary = if_else(score > 0.5, 8L, 3L)
+    if_including_boundary = if_else(score >= 0.8, 8L, 3L),
+    if_excluding_boundary = if_else(score > 0.8, 8L, 3L)
   )
 
 # 人に回す範囲と誤読（補足） ----
