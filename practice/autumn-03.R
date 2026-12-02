@@ -178,8 +178,8 @@ all.equal(tidy_gaps$difference, as.numeric(null_differences))
 
 # 得点に同点がある場合 ----
 
-four_scores <- c(0, 1, 1, 2)
-four_allocations <- combn(1:4, 2)
+four_scores <- c(1, 1, 2, 2)
+four_allocations <- combn(x = seq_along(four_scores), m = 2)
 four_outcomes <- tibble(
   first = four_allocations[1, ],
   second = four_allocations[2, ],

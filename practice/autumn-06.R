@@ -439,3 +439,10 @@ bind_rows(
     residual = round(residual, 2)
   ) |>
   as.data.frame()
+
+weather |>
+  filter(between(yokohama_max_c, 29, 31)) |>
+  summarize(
+    days = n(), days_at_30 = sum(yokohama_max_c == 30),
+    lowest = min(ebina_max_c), highest = max(ebina_max_c)
+  )
