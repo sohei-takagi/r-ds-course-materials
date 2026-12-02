@@ -311,6 +311,7 @@ weather_by_month |>
 filter(weather, ebina_quality == "quasi-normal")
 
 # 3. この行の日付と気温を気象庁の表で確かめてください。問 2 で求めた平均にはこの日の値も含まれます。そのことが読み手に伝わるように，出所を添えて注記を書きましょう。気象庁の 6 月の日最高気温
+# https://www.data.jma.go.jp/stats/etrn/view/daily_h1.php?prec_no=46&block_no=00&year=2024&month=6&day=&view=p3
 
 # 問 3 のコード
 

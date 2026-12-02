@@ -17,7 +17,7 @@ bike |>
 
 # 日付と行番号 ----
 
-dates <- as.Date(bike$dteday)
+dates <- bike$dteday
 calendar <- seq(as.Date("2011-01-01"), as.Date("2012-12-31"), by = "day")
 c(
   rows = nrow(bike),
