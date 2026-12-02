@@ -1,6 +1,6 @@
 # 収録データと出典
 
-実習に使う 8 個の CSV は，配布用 ZIP の `data` フォルダーに入っています。ここでは，2026 年 12 月 1〜2 日に確認した原資料と，教材で使う地点や項目をどう選んだかを示します。教材用に整理した CSV の文字コードは UTF-8 です。
+実習に使う 8 個の CSV は，配布用 ZIP の `data` フォルダーに入っています。ここでは，2026 年 12 月 1〜3 日に確認した原資料と，教材で使う地点や項目をどう選んだかを示します。教材用に整理した CSV の文字コードは UTF-8 です。
 
 ## 気象庁
 
@@ -12,9 +12,9 @@
 
 横浜市教育委員会事務局『横浜市の図書館 2025』令和 6 年度利用統計「個人貸出」の貸出冊数と一日平均利用状況。CC BY 4.0。17 地域館を選び，表の列名を付け直しました。館名の表記と測定値には変更を加えていません。[資料・利用条件](https://www.city.yokohama.lg.jp/kurashi/kyodo-manabi/library/unei/Annual-report/nenpou2025.html) ／ [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-元の[貸出冊数](https://www.city.yokohama.lg.jp/kurashi/kyodo-manabi/library/unei/Annual-report/nenpou2025.files/13_kashidashisassu.csv)を `library-loans.csv` に，[一日平均利用状況](https://www.city.yokohama.lg.jp/kurashi/kyodo-manabi/library/unei/Annual-report/nenpou2025.files/13_ichinichi.csv)を `library-daily.csv` にまとめました。どちらも 1 行が一つの図書館に当たります。年間表の「総数」と 1 日平均表の「全館平均」は，それぞれ原表で確認できます。
+年間貸出冊数を `library-loans.csv` に，1 日平均の利用状況を `library-daily.csv` にまとめました。どちらも 1 行が 1 館です。17 館の数値は冊子と一致します。市の年間貸出 CSV では，末尾 2 行の項目名と冊数の対応が冊子と異なります。インターネットによる貸出延長や図書取次サービスの冊数を調べるときは，冊子の 13 ページを参照してください。[年間貸出 CSV](https://www.city.yokohama.lg.jp/kurashi/kyodo-manabi/library/unei/Annual-report/nenpou2025.files/13_kashidashisassu.csv) ／ [1 日平均の CSV](https://www.city.yokohama.lg.jp/kurashi/kyodo-manabi/library/unei/Annual-report/nenpou2025.files/13_ichinichi.csv) ／ [冊子 13 ページ](https://www.city.yokohama.lg.jp/kurashi/kyodo-manabi/library/unei/Annual-report/nenpou2025.files/0195_20250707.pdf#page=2)
 
-秋の最終回では，横浜市が公開している過年度の「貸出冊数」も使います。2023 年版には 2020〜2022 年度，2024 年版には 2021〜2023 年度の冊数があります。次の 2 ファイルはダウンロードした CSV の名前を変更したものです。
+第 30 章では，横浜市が公開している過年度の「貸出冊数」も使います。2023 年版には 2020〜2022 年度，2024 年版には 2021〜2023 年度の冊数があります。次の 2 ファイルはダウンロードした CSV の名前を変更したものです。
 
 | 配布ファイル | 出典 | 元ファイルの文字コード |
 |---|---|---|

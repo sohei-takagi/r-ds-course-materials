@@ -84,19 +84,19 @@ ggplot(early_1964, aes(x = date, y = ppm)) +
   geom_line(color = "grey55") +
   geom_point(aes(shape = interpolated), size = 3) +
   scale_shape_manual(values = c("FALSE" = 16, "TRUE" = 1),
-                     labels = c("Measured", "Interpolated"), name = NULL) +
+                     labels = c("Endpoint", "Interpolated"), name = NULL) +
   scale_x_date(date_breaks = "1 month", date_labels = "%m") +
   labs(x = "Month in 1964", y = "CO2 (ppm)") +
   theme(legend.position = "bottom")
 
 # 記録がない月の追加 ----
 
-recorded <- early_1964 |>
+endpoints <- early_1964 |>
   filter(!interpolated) |>
   select(date, ppm)
 five_months <- tibble(date = seq(as.Date("1964-01-01"),
                                  as.Date("1964-05-01"), by = "month"))
-left_join(five_months, recorded, by = "date", relationship = "one-to-one") |>
+left_join(five_months, endpoints, by = "date", relationship = "one-to-one") |>
   mutate(previous = lag(ppm))
 
 # 長期の変化 ----
@@ -139,7 +139,7 @@ ggplot(annual, aes(x = year, y = mean_ppm)) +
 # 回答
 #
 
-# 3. 1964 年の年平均を，補間値を含む 12 か月と，観測値のある 9 か月で求めます。後者の値を，他の年の 12 か月分の値と同じ条件で比較できるか，欠けた月を挙げて説明します。
+# 3. 1964 年の濃度の平均を，全 12 か月で求めた場合と，補間した月を除いた 9 か月で求めた場合とで比べましょう。どの月が抜けているかを確かめ，他の年の 12 か月分の平均と比べるときの注意点を説明してください。
 
 # 問 3 のコード
 
