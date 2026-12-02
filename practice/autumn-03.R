@@ -8,8 +8,8 @@ library(tidyverse)
 
 score <- c(7, 9, 10, 12, 4, 5, 6, 8)
 new_ids <- 1:4
-difference <- function(ids) {
-  mean(score[ids]) - mean(score[-ids])
+difference <- function(ids, values = score) {
+  mean(values[ids]) - mean(values[-ids])
 }
 observed <- difference(new_ids)
 observed
@@ -230,11 +230,8 @@ data.frame(people, number_of_ways, minimum_two_sided = 2 / number_of_ways)
 
 pass <- as.integer(score >= 8)
 data.frame(participant = seq_along(score), score, pass)
-gap_in_values <- function(values, ids) {
-  mean(values[ids]) - mean(values[-ids])
-}
-observed_pass <- gap_in_values(pass, new_ids)
-null_pass <- apply(allocations, 2, function(ids) gap_in_values(pass, ids))
+observed_pass <- difference(new_ids, values = pass)
+null_pass <- apply(X = allocations, MARGIN = 2, FUN = difference, values = pass)
 table(null_pass)
 mean(abs(null_pass) >= abs(observed_pass))
 
@@ -250,8 +247,8 @@ actual_tests
 # 点数の単位 ----
 
 score_tens <- 10 * score
-obs_tens <- gap_in_values(score_tens, new_ids)
-null_tens <- apply(allocations, 2, function(ids) gap_in_values(score_tens, ids))
+obs_tens <- difference(new_ids, values = score_tens)
+null_tens <- apply(X = allocations, MARGIN = 2, FUN = difference, values = score_tens)
 c(
   original_difference = observed,
   rescaled_difference = obs_tens,
@@ -311,10 +308,8 @@ data.frame(
 
 check_constant_shift <- function(shift) {
   adjusted <- score - shift * (seq_along(score) %in% new_ids)
-  observed_adjusted <- gap_in_values(adjusted, new_ids)
-  reference <- apply(
-    allocations, 2, function(ids) gap_in_values(adjusted, ids)
-  )
+  observed_adjusted <- difference(new_ids, values = adjusted)
+  reference <- apply(X = allocations, MARGIN = 2, FUN = difference, values = adjusted)
   c(
     observed_minus_shift = observed_adjusted,
     p = mean(abs(reference) >= abs(observed_adjusted))

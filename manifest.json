@@ -66,13 +66,13 @@
   },
   {
     "path": "practice/r-practice.zip",
-    "bytes": 914810,
-    "sha256": "daf3c04e24b906d1cdb7d4f1a49b519be2d85b22e5c781742a30f3424df13bd6"
+    "bytes": 914756,
+    "sha256": "8b765ca2b7a5202a46daf07e2471cca105eecc7accce58c5ff92cc9284b1b412"
   },
   {
     "path": "practice/r-course.zip",
-    "bytes": 223020,
-    "sha256": "942f2993ef350137022926205c60eef48923361c89a6f45b6964da66533b7389"
+    "bytes": 223192,
+    "sha256": "ba7e4a188b4808efee72fb7b3fa1853f92ae533169cf0ad9671fbdc0b3a6bbe1"
   },
   {
     "path": "practice/library-report.zip",
@@ -241,33 +241,33 @@
   },
   {
     "path": "practice/autumn-02.ipynb",
-    "bytes": 94657,
-    "sha256": "2135ab66e8648aa0d935afb09e5a75588fd5b570011bd5b58dbaa9bca2fcfe66"
+    "bytes": 94918,
+    "sha256": "07798cc68541ee1df593918d44028dfc2ff73ad3c39c735a43a44c5da0c520de"
   },
   {
     "path": "practice/autumn-02.R",
-    "bytes": 13236,
-    "sha256": "73c16cd090e6e91b807fea5a6d2d6fc1cf2a107f2e1c5048c77c4d89310dd031"
+    "bytes": 13448,
+    "sha256": "ab56efc0ed064e9eba1209c1a9a132fc2d2d7249346030609e3906bcaacf330a"
   },
   {
     "path": "practice/autumn-03.ipynb",
-    "bytes": 54767,
-    "sha256": "35cf6071fcbbf09fccf48d2f9634669a51d3200e39c51143d698532a3f44f987"
+    "bytes": 54742,
+    "sha256": "1ea261b007826f1210f998728c29096541d7dba47f9f315d3d82034ecb0d3672"
   },
   {
     "path": "practice/autumn-03.R",
-    "bytes": 11442,
-    "sha256": "7e023368672b12060d938c466d97819e68940f4303828735fbe59c4a4cfcd4cf"
+    "bytes": 11404,
+    "sha256": "ca51e9946c8fca47e1ef8423547ebee1772ad0666680d563fb28db0513392ed5"
   },
   {
     "path": "practice/autumn-04.ipynb",
-    "bytes": 61200,
-    "sha256": "e519788249d45a21d177fe3b65883af5f8c92177d354c482152b1705d811d895"
+    "bytes": 61527,
+    "sha256": "d0e352be65584f0a63e5d422e29703b98c504d0d64d9dab021f8732bf26c5bec"
   },
   {
     "path": "practice/autumn-04.R",
-    "bytes": 11674,
-    "sha256": "77b1a7ba431de51907fe48dda4dac53739feca6c76814b7aacaafcb897d33941"
+    "bytes": 11983,
+    "sha256": "a10453e44ec1aa3a30f493dbaf63ada7f49fb6bfa1491c8cfe1164c263edf6de"
   },
   {
     "path": "practice/autumn-05.ipynb",

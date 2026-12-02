@@ -237,8 +237,8 @@ mean(assigned_gap)
 no_comparison <- study |>
   filter(!(level == "advanced" & video == "no"))
 no_comparison |>
-  count(level, video) |>
-  tidyr::complete(level, video, fill = list(n = 0))
+  select(level, video, total) |>
+  tidyr::complete(level, video, fill = list(total = 0))
 no_comparison |>
   select(level, video, rate) |>
   pivot_wider(names_from = video, values_from = rate)
@@ -286,14 +286,14 @@ round(
 
 # 調査票と比較条件 ----
 
-registered <- 100
+assigned <- 100
 absent <- 10
 passed_on_exam <- 54
 c(
-  among_exam_takers = passed_on_exam / (registered - absent),
-  took_and_passed = passed_on_exam / registered,
-  lower_if_all_took = passed_on_exam / registered,
-  upper_if_all_took = (passed_on_exam + absent) / registered
+  among_exam_takers = passed_on_exam / (assigned - absent),
+  took_and_passed = passed_on_exam / assigned,
+  lower_if_all_took = passed_on_exam / assigned,
+  upper_if_all_took = (passed_on_exam + absent) / assigned
 )
 
 # 動画の配布と実際の視聴（補足） ----
@@ -369,7 +369,7 @@ glimpse(record_layout)
 # 回答
 #
 
-# 3. ルール違反を数えるなら，台数を数える時間帯をそろえるか，駐輪中の台数を分母にするかを決めます。規模の違う二つの駐輪場を，違反台数だけで比べると何が混じりますか。
+# 3. 規模の違う二つの駐輪場を，同じ時間帯に調べます。違反台数の多い方が，違反の割合も高いと言えるでしょうか。割合を比べるには，違反台数のほかに何を数えればよいでしょうか。
 
 # 問 3 のコード
 
@@ -378,9 +378,9 @@ glimpse(record_layout)
 
 # 演習 ----
 
-# 15〜20 分で，冒頭の「動画を取りやめるか」という相談に答えてください。
+# 冒頭の 200 人分の記録を見て，担当者が「視聴者の合格率は 54 %，非視聴者は 76 % です。次回から動画の配布をやめた方がよいでしょうか」と相談してきました。15〜20 分で，次の問いに沿って返事を考えてください。
 
-# 1. 基礎問題が 8 割，発展問題が 2 割の対象に変え，両群の割合を計算します。`weights <- c(advanced = 0.2, basic = 0.8)` に変更し，手でも一方を確かめてください。両群の割合と，その差のうち，どちらが変わりましたか。
+# 1. 「構成をそろえた比較」の `weights` を `c(advanced = 0.2, basic = 0.8)` に替え，視聴群と非視聴群の合格率を求めてください。片方の合格率は手でも確かめます。基礎と発展を半数ずつとしたときに比べて，両群の合格率はどう変わりましたか。合格率の差（視聴群 − 非視聴群）も変わりましたか。
 
 # 問 1 のコード
 

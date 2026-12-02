@@ -272,9 +272,13 @@ by_person
 set.seed(828)
 person_boot <- bootstrap_mean(by_person$minutes, 2000)
 row_boot <- bootstrap_mean(commute$minutes, 2000)
-rbind(
-  student_unit = round(stat_interval(person_boot), 1),
-  row_unit = round(stat_interval(row_boot), 1)
+probs <- c(0.025, 0.5, 0.975)
+round(
+  rbind(
+    student_unit = quantile(person_boot, probs = probs),
+    row_unit = quantile(row_boot, probs = probs)
+  ),
+  1
 )
 
 # 連続した観測の再標本化（補足） ----
@@ -391,7 +395,7 @@ bind_rows(
 # 回答
 #
 
-# 2. 今度は 2012 年 7 月だけを記録できたとします。`july <- filter(bike, yr == 1, mnth == 7)` とし，`bootstrap_mean(july$cnt, 4000)` から区間を作ります。両端と 2 年間の全日平均との位置関係を示してください。なぜ中心が移動したのでしょう。
+# 2. 今度は 2012 年 7 月だけを記録できたとします。`july <- filter(bike, yr == 1, mnth == 7)` でその月の記録を選びましょう。`set.seed(9002)` を実行してから `bootstrap_mean(july$cnt, 4000)` で平均を求め，2.5 % 点と 97.5 % 点を使って区間を作ってください。この区間を 2 年間の全日平均と比べ，7 月の記録だけを使ったことが結果にどう表れたかを説明してください。
 
 # 問 2 のコード
 
