@@ -275,9 +275,11 @@ loans_2024 <- three_years |>
   filter(year == 2024) |>
   mutate(implied_days = books_year / books_day)
 loans_2024 |>
-  select(library, books_year, books_day, implied_days) |>
-  slice_head(n = 4) |>
-  mutate(implied_days = round(implied_days, 3)) |>
+  filter(library %in% c("鶴見", "南")) |>
+  transmute(
+    library, books_year, books_day,
+    implied_days = round(implied_days, 3)
+  ) |>
   as.data.frame()
 
 calendar_days <- as.integer(as.Date("2025-04-01") - as.Date("2024-04-01"))

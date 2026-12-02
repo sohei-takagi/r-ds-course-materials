@@ -367,9 +367,9 @@ airquality |>
 months_to_check <- c(5, 6, 7)
 month_tables <- purrr::map(months_to_check, prepare_month)
 length(month_tables)
+class(month_tables[2])
 month_tables[[2]] |>
-  select(Month, Day, Ozone) |>
-  slice_head(n = 3)
+  count(Month, name = "days")
 
 days_each_month <- purrr::map_int(month_tables, nrow)
 tibble(month = months_to_check, rows = days_each_month)
