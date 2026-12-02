@@ -38,6 +38,8 @@ observed_mean(c(0, NA, 0))
 observed_mean(c(NA_real_, NA_real_))
 observed_mean(numeric(0))
 
+values
+
 # for 文 ----
 
 may <- airquality$Ozone[airquality$Month == 5]
@@ -99,7 +101,7 @@ airquality |>
 # 回答
 #
 
-# 2. 欠損値を除いた中央値を返す `observed_median()` を作りましょう。`c(10, NA, 10, 40)` と，全要素が欠けた例で確かめます。第 1 の入力では平均は 20，中央値は 10 です。
+# 2. 欠損値を除いた中央値を返す `observed_median()` を作りましょう。`c(10, NA, 10, 40)` の平均は 20，中央値は 10 です。次に，`c(NA_real_, NA_real_)` と `numeric(0)` を渡してください。入力の長さはそれぞれ 2 と 0 ですが，どちらの中央値も `NA` になることを確かめます。
 
 # 問 2 のコード
 
@@ -313,7 +315,7 @@ plot_ozone_days <- function(month_rows, title) {
     geom_point(na.rm = TRUE, color = "#266375", size = 2.4) +
     scale_x_continuous(
       limits = range(month_rows$Day),
-      breaks = c(1, 10, 20, max(month_rows$Day))
+      breaks = unique(c(1, 10, 20, max(month_rows$Day)))
     ) +
     labs(title = title, x = "Day of month", y = "Ozone (ppb)")
 }
@@ -393,7 +395,7 @@ purrr::map(month_tables, ozone_summary) |>
 # 回答
 #
 
-# 2. `tryCatch(prepare_month(4), error = conditionMessage)` で，4 月を指定したときのエラーメッセージを読んでください。4 月の行が一つもない場合と，日ごとの行はあるのに `Ozone` がすべて `NA` の場合とでは，表や図で何を区別したいでしょうか。
+# 2. `tryCatch(prepare_month(4), error = conditionMessage)` で，4 月を指定したときのメッセージを読んでください。次に，`prepare_month(6) |> filter(Day <= 6)` で 6 月の最初の 6 日分を取り出し，`plot_ozone_days()` で描いた図に `y_scale` を足しましょう。点が一つもないのはなぜでしょうか。4 月との違いと，6 月全体に期間を広げたときに点がいくつ現れるかを，元の表から説明してください。
 
 # 問 2 のコード
 

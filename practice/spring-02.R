@@ -331,6 +331,13 @@ sum(all_prices)
 # 回答
 #
 
+lunch_receipts <- c(月 = 360, 月 = 120, 火 = 550)
+lunch_receipts["月"]
+
+monday_receipts <- lunch_receipts[names(lunch_receipts) == "月"]
+monday_receipts
+sum(monday_receipts)
+
 # 図書館の貸出冊数（補足） ----
 
 # 館ごとの合計 ----
