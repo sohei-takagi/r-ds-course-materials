@@ -50,6 +50,7 @@ day[!is.na(returns_with_na)]
 
 length(returns_with_na)
 sum(!is.na(returns_with_na))
+returns_with_na >= 4
 sum(returns_with_na >= 4, na.rm = TRUE)
 
 mean(returns_with_na)
@@ -152,7 +153,7 @@ c(calendar_days = nrow(june), measured_days = sum(!is.na(june$Ozone)))
 # 回答
 #
 
-# 2. 5 月のうち，オゾンと日射量のどちらかが欠けた日を取り出し，次にどちらも欠けた日を取り出しましょう。`|` と `&` はどちらに使いますか。
+# 2. 5 月のうち，オゾン濃度と日射量の少なくとも一方が欠けた日を取り出し，次に両方が欠けた日を取り出しましょう。`|` と `&` はどちらに使いますか。
 
 # 問 2 のコード
 

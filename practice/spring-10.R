@@ -16,8 +16,7 @@ head(co2, 12)
 
 dates <- seq(from = as.Date("1959-01-01"), by = "month", length.out = length(co2))
 carbon <- tibble(date = dates, ppm = as.numeric(co2))
-slice_head(carbon, n = 6) |>
-  as.data.frame()
+as.data.frame(head(carbon))
 
 # 季節変動 ----
 

@@ -131,9 +131,8 @@ library_loans |>
 
 library_daily <- read_csv(file = "data/library-daily.csv", show_col_types = FALSE)
 library_daily |>
-  select(library, books, books_per_borrower) |>
-  slice_head(n = 3) |>
-  as.data.frame()
+  filter(library == "鶴見") |>
+  select(library, books, books_per_borrower)
 
 # 山岳レースのコース記録 ----
 

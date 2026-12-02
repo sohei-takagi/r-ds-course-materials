@@ -16,8 +16,8 @@
   },
   {
     "path": "data/README.md",
-    "bytes": 6636,
-    "sha256": "5fc9b58d709c45d2d2f9a0478c3cb167184f6042a1e6f3ce5498628c9bc0aa33"
+    "bytes": 6321,
+    "sha256": "ce7cab46a8e1832a13c1621f59f0fb1b4d16ea881120d4a1374d1af5cfd3b0c3"
   },
   {
     "path": "data/bike-day.csv",
@@ -66,13 +66,13 @@
   },
   {
     "path": "practice/r-practice.zip",
-    "bytes": 917259,
-    "sha256": "32e9254cd1b500b6718736a2674de7fe355bc449ffd17ce3014ab8d78000848f"
+    "bytes": 917336,
+    "sha256": "0fb0491c18bf28e75cde6d6281e07112aaa13e953385d319656d594f2f8ad6bc"
   },
   {
     "path": "practice/r-course.zip",
-    "bytes": 225243,
-    "sha256": "9c15e28c9fdee21cbc07578cb556bb3fe3e9e8c1670af61d2f243119c8fe1fc9"
+    "bytes": 227165,
+    "sha256": "202b3ef8e5c7a2ff4f8ecb14137134c10b49d27e65cf5de773aeb84c9a24daaa"
   },
   {
     "path": "practice/library-report.zip",
@@ -81,8 +81,8 @@
   },
   {
     "path": "practice/spring-01.ipynb",
-    "bytes": 92420,
-    "sha256": "129db673db52e082066a3370edd456f67cc7db3362b5490fe6ee22632135f67f"
+    "bytes": 92591,
+    "sha256": "287c0f4b06a1722e572a19c0f079eda381519bbe0796d909784331e52da0aa9f"
   },
   {
     "path": "practice/spring-01.R",
@@ -91,23 +91,23 @@
   },
   {
     "path": "practice/spring-02.ipynb",
-    "bytes": 61689,
-    "sha256": "a61f85f4eb8ac2c52bb55aae0e490cb34a3a8f01898eff3293825c47bd8ec181"
+    "bytes": 61695,
+    "sha256": "9f5771864b28bb8b8202a243ffc628af3fc51bd7c26f942fab31dc1466bec656"
   },
   {
     "path": "practice/spring-02.R",
-    "bytes": 7688,
-    "sha256": "281ee3f2210543a308400a26d28d0ce480cb763cf736884709ef43f1dbd1da7a"
+    "bytes": 7670,
+    "sha256": "4cb4fd72aabce356922a9f2bc77bbf96346eb804808937a12397c05fb52484bf"
   },
   {
     "path": "practice/spring-03.ipynb",
-    "bytes": 63386,
-    "sha256": "2d4caf37b7fb740a4361b605d7dc66d76b71b8e4b1638db088fa6ee45d078d6d"
+    "bytes": 63539,
+    "sha256": "197ce37c78a63678193051376b3ca5fcbd77379e0244256cb733cf68e29ed060"
   },
   {
     "path": "practice/spring-03.R",
-    "bytes": 10141,
-    "sha256": "bf301177d68d0a8b0e217809e6ee3f88151452aaa7bd2ad83e185d641f3958c9"
+    "bytes": 10174,
+    "sha256": "2d93f98e51a28ded5e880178602fe89f8d25322bb80cf3af4fe3cfc7ac03c31c"
   },
   {
     "path": "practice/spring-04.ipynb",
@@ -121,13 +121,13 @@
   },
   {
     "path": "practice/spring-05.ipynb",
-    "bytes": 60044,
-    "sha256": "3ea7b30360e39590a4a618037e9fe40810c12aba790043d6c48fb22898b5366e"
+    "bytes": 60150,
+    "sha256": "ad0ea9b2a88f9860f33555869304afa48f1bcaefd49cc7ce3aefc13e98631532"
   },
   {
     "path": "practice/spring-05.R",
-    "bytes": 10421,
-    "sha256": "6e1badad98358df11d13a34f74e06e9256533f88a25d089e4ed41bf1d4a319c8"
+    "bytes": 10513,
+    "sha256": "7e5c36da5ee9133203e97fdc0c4f79c3149f5bbc430de7b8e4ba8fc3a08d5330"
   },
   {
     "path": "practice/spring-06.ipynb",
@@ -171,23 +171,23 @@
   },
   {
     "path": "practice/spring-10.ipynb",
-    "bytes": 92894,
-    "sha256": "3556678d9107a7ead3b706f2f95b0ee44bbd1203fe9596b5c6e8f95b84745109"
+    "bytes": 92917,
+    "sha256": "bffecf4503efd35a043b9c5219a9ccb52ef7f0df41240b96c0fb19692f252b13"
   },
   {
     "path": "practice/spring-10.R",
-    "bytes": 20288,
-    "sha256": "3f9a82abaeacfa261ee62a67fbd96b4b543e5eabd4c2426c1d5436800ad32611"
+    "bytes": 20269,
+    "sha256": "3bec6a3af0945f5d331c08afdd2c27563618345d92de995b1d5a5f80185605ae"
   },
   {
     "path": "practice/spring-11.ipynb",
-    "bytes": 97276,
-    "sha256": "8695af079fd7728a675d779f9ac7dfbb12177d5059c22f7713c171623de3e84c"
+    "bytes": 97385,
+    "sha256": "c9154fd70f89c863de7ec60fab14987da55e0130cf84ab09f7e52117249b7985"
   },
   {
     "path": "practice/spring-11.R",
-    "bytes": 20462,
-    "sha256": "f2f33c08c7203202b325966e01c49e86c4845f7cb6891f624eec409377f2c690"
+    "bytes": 20507,
+    "sha256": "43c0d0762554681ed1bc4160a7eec8bfb217abcd68b9caeab16d9d55a8bde00e"
   },
   {
     "path": "practice/spring-12.ipynb",
@@ -221,13 +221,13 @@
   },
   {
     "path": "practice/spring-15.ipynb",
-    "bytes": 124515,
-    "sha256": "1731a013c5a39c2137a56e7b8004ef8bb2b54c929eb70fbfb21eb54b06700c69"
+    "bytes": 124752,
+    "sha256": "4b0dfe3ab118a5353fa7724fd2aa662bf02ecaeaa423b8c9ca67ce555c777e44"
   },
   {
     "path": "practice/spring-15.R",
-    "bytes": 19926,
-    "sha256": "e5cb5fa0646c9549ccd3b4bc18d92dec139b7640e0dbc31a66559cfb00bdb910"
+    "bytes": 19915,
+    "sha256": "47cde988e23d4eed1572f8b2c616a95db0a4091fd0ce6f0f5c22a643551429ad"
   },
   {
     "path": "practice/autumn-01.ipynb",

@@ -232,9 +232,10 @@ classified |>
 
 # 丸めと重なる点 ----
 
-faithful |>
-  count(eruptions, waiting, sort = TRUE) |>
-  slice_head(n = 6)
+positions <- faithful |>
+  count(eruptions, waiting, name = "records")
+positions |>
+  count(records, name = "locations")
 
 geyser_plot +
   geom_count(color = "#286374", alpha = 0.65) +
