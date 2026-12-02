@@ -186,7 +186,7 @@ weather_gap |>
 
 # 6 月と 8 月の違い ----
 
-weather_month <- weather_gap |>
+weather_month <- weather |>
   mutate(month = format(date, "%m"))
 count(weather_month, month)
 
@@ -225,16 +225,16 @@ month_axes +
 
 june |>
   summarize(
-    ebina_higher = sum(gap_c > 0),
-    same = sum(gap_c == 0),
-    yokohama_higher = sum(gap_c < 0)
+    ebina_higher = sum(ebina_max_c > yokohama_max_c),
+    same = sum(ebina_max_c == yokohama_max_c),
+    yokohama_higher = sum(ebina_max_c < yokohama_max_c)
   )
 
 august |>
   summarize(
-    ebina_higher = sum(gap_c > 0),
-    same = sum(gap_c == 0),
-    yokohama_higher = sum(gap_c < 0)
+    ebina_higher = sum(ebina_max_c > yokohama_max_c),
+    same = sum(ebina_max_c == yokohama_max_c),
+    yokohama_higher = sum(ebina_max_c < yokohama_max_c)
   )
 
 # 観測値の読み方（補足） ----
@@ -244,11 +244,11 @@ august |>
 count(weather, ebina_quality)
 filter(weather, ebina_quality != "normal")
 
-weather_gap |>
+weather |>
   filter(ebina_quality == "normal") |>
   summarize(
-    included = n(), ebina_higher = sum(gap_c > 0),
-    same = sum(gap_c == 0), yokohama_higher = sum(gap_c < 0)
+    included = n(), ebina_higher = sum(ebina_max_c > yokohama_max_c),
+    same = sum(ebina_max_c == yokohama_max_c), yokohama_higher = sum(ebina_max_c < yokohama_max_c)
   )
 
 # 測定場所と比較対象 ----

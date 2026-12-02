@@ -130,19 +130,6 @@ ggplot(by_year, aes(x = year, y = books)) +
 
 # 原稿とデータのコピー ----
 
-trial_dir <- tempfile("branch-report-")
-dir.create(trial_dir)
-dir.create(file.path(trial_dir, "data"))
-writeLines(branch_source, file.path(trial_dir, "library-report.qmd"), useBytes = TRUE)
-file.copy(loan_path, file.path(trial_dir, "data", "library-loans.csv"))
-list.files(trial_dir, recursive = TRUE)
-
-copy_of_data <- read_csv(
-  file.path(trial_dir, "data", "library-loans.csv"),
-  show_col_types = FALSE
-)
-identical(as_tibble(copy_of_data), as_tibble(branches))
-
 # 館名の変更 ----
 
 other_name <- "中"
@@ -170,7 +157,7 @@ c(change_sentence(1926), change_sentence(-1581), change_sentence(0))
 
 # 表示する桁数 ----
 
-branches |>
+read_csv(file = "data/library-loans.csv", show_col_types = FALSE) |>
   filter(library %in% c("鶴見", "神奈川")) |>
   transmute(library, raw = 100 * children_2024 / total_2024, shown = round(raw, 1))
 
@@ -185,7 +172,7 @@ branches |>
 # 回答
 #
 
-# 2. `change_sentence()` を独立したコピーの原稿の冒頭の計算に加え，年度差が正の館と負の館で本文が自然に読めるかを試します。ゼロの仮の差は関数だけで試せます。
+# 2. 年度差を渡すと，正なら「○冊増えた」，負なら「○冊減った」，ゼロなら「同じ冊数だった」と返す関数を原稿に加えてください。実際に増えた館，減った館で本文を読み比べます。館名の変更に関数の例があります。
 
 # 問 2 のコード
 
@@ -217,6 +204,7 @@ branches |>
 
 # 同じ集計の見せ方 ----
 
+branches <- read_csv(file = "data/library-loans.csv", show_col_types = FALSE)
 branches |>
   filter(library %in% c("鶴見", "中")) |>
   transmute(
@@ -230,6 +218,14 @@ branches |>
 
 # 図の大きさ ----
 
+by_year <- branches |>
+  filter(library == "鶴見") |>
+  pivot_longer(
+    cols = starts_with("total_"), names_to = "year",
+    names_prefix = "total_", values_to = "books"
+  ) |>
+  mutate(year = as.integer(year))
+
 year_plot <- ggplot(by_year, aes(x = year, y = books)) +
   geom_line(color = "#286374") +
   geom_point(size = 2.6) +
@@ -239,7 +235,7 @@ year_plot
 
 # 図だけを保存する ----
 
-image_path <- file.path(trial_dir, "yearly-loans.png")
+image_path <- file.path(tempdir(), "yearly-loans.png")
 ggsave(filename = image_path, plot = year_plot, width = 6.8, height = 3.1,
        units = "in", dpi = 150, bg = "white")
 tibble(
@@ -255,6 +251,10 @@ tibble(direction = c("width", "height"), inches = c(6.8, 3.1)) |>
 
 # 中身を限定した ZIP ----
 
+trial_dir <- tempfile("branch-report-")
+dir.create(file.path(trial_dir, "data"), recursive = TRUE)
+file.copy("examples/library-report.qmd", trial_dir)
+file.copy("data/library-loans.csv", file.path(trial_dir, "data"))
 report_files <- c("library-report.qmd", "data/library-loans.csv")
 tibble(
   path = report_files,
@@ -310,14 +310,14 @@ tibble(package = packages) |>
 # 回答
 #
 
-# 2. `year_plot` を 6 インチ × 3 インチと 5 インチ × 5 インチで保存します。同じ 3 点が示す変化を比べるとき，どちらが変化を急に感じさせるかを確かめ，差の冊数は変わらないことを併記します。
+# 2. 原稿の年度別の図で `fig-width` と `fig-height` を替え，横 6 インチ・縦 3 インチの場合と，縦横ともに 5 インチの場合を別々に保存します。どちらの図で変化が急に見えるでしょうか。3 点が示す貸出冊数も確かめてください。
 
 # 問 2 のコード
 
 # 回答
 #
 
-# 3. 2 ファイルの ZIP を展開し，`data` フォルダー名を自分の練習用コピーで一時的に変更します。何を元に戻せば Render が通るでしょうか。自分のパソコンの絶対パスを原稿に書かない方法で直します。
+# 3. 練習用のコピーで `data` フォルダーの名前を一時的に変更します。何を元に戻せば Render が通るでしょうか。自分のパソコンの絶対パスを原稿に書かない方法で直します。
 
 # 問 3 のコード
 

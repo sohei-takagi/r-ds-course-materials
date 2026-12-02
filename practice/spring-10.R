@@ -221,26 +221,7 @@ weekly |>
   slice_max(trailing_7, n = 1, with_ties = TRUE) |>
   select(date, yokohama_max_c, trailing_7)
 
-# 月の重み（補足） ----
-
-monthly_temp <- weather |>
-  mutate(month = month(date)) |>
-  group_by(month) |>
-  summarize(days = n(), mean_c = mean(yokohama_max_c))
-monthly_temp
-
-c(equal_months = mean(monthly_temp$mean_c),
-  equal_days = weighted.mean(monthly_temp$mean_c, monthly_temp$days),
-  from_raw_days = mean(weather$yokohama_max_c))
-
-# 気温の前月比 ----
-
-celsius <- c(20, 25)
-fahrenheit <- celsius * 9 / 5 + 32
-c(ratio_in_celsius = celsius[2] / celsius[1],
-  ratio_in_fahrenheit = fahrenheit[2] / fahrenheit[1])
-
-# 月の日数と平均（補足） ----
+# 移動平均に使う日 ----
 
 # 1. 6 月 10 日の `trailing_3` と `centred_3` が使う日付をそれぞれ書き出し，元の 3 行の平均と照合してください。6 月 10 日の夜に計算できるのはどちらでしょうか。
 
@@ -263,16 +244,38 @@ c(ratio_in_celsius = celsius[2] / celsius[1],
 # 回答
 #
 
-# 4. 気温について，月ごとの最高値を 3 か月で平均した量と，日最高気温を 92 日で平均した量を計算してください。どの期間から何個の数を取り出したかを，それぞれ説明します。
+# 月の重み（補足） ----
 
-# 問 4 のコード
+weather <- read_csv(file = "data/kanagawa-temperature.csv", show_col_types = FALSE)
+monthly_temp <- weather |>
+  mutate(month = month(date)) |>
+  group_by(month) |>
+  summarize(days = n(), mean_c = mean(yokohama_max_c))
+monthly_temp
+
+c(equal_months = mean(monthly_temp$mean_c),
+  equal_days = weighted.mean(monthly_temp$mean_c, monthly_temp$days),
+  from_raw_days = mean(weather$yokohama_max_c))
+
+# 気温の前月比 ----
+
+celsius <- c(20, 25)
+fahrenheit <- celsius * 9 / 5 + 32
+c(ratio_in_celsius = celsius[2] / celsius[1],
+  ratio_in_fahrenheit = fahrenheit[2] / fahrenheit[1])
+
+# 月ごとの比較 ----
+
+# 1. 気温について，月ごとの最高値を 3 か月で平均した量と，日最高気温を 92 日で平均した量を計算してください。どの期間から何個の数を取り出したかを，それぞれ説明します。
+
+# 問 1 のコード
 
 # 回答
 #
 
-# 5. `co2` に戻りましょう。最初の 24 か月を描いた折れ線，39 年分を通して描いた折れ線，年ごとの平均を点で示した図があります。季節変動と長期的な濃度の上昇を説明するには，どの図を使いますか。二つ選び，それぞれに期間と単位が分かる図注を付けてください。
+# 2. `co2` に戻りましょう。最初の 24 か月を描いた折れ線，39 年分を通して描いた折れ線，年ごとの平均を点で示した図があります。季節変動と長期的な濃度の上昇を説明するには，どの図を使いますか。二つ選び，それぞれに期間と単位が分かる図注を付けてください。
 
-# 問 5 のコード
+# 問 2 のコード
 
 # 回答
 #
@@ -353,7 +356,7 @@ later |>
   group_by(month) |>
   summarize(mean_change = round(mean(difference_c), 2))
 
-# 季節の基準（補足） ----
+# 基準を変えた比較 ----
 
 # 1. 2 月の `reference_c` を使って，気温が最も低かった 2 月の年月と平均との差を求めます。全 240 か月で最も低い月と同じでしょうか。
 
@@ -485,7 +488,7 @@ with_extra |>
     duration_mean = weighted.mean(people, minutes)
   )
 
-# 観察時間（補足） ----
+# 人数と滞在時間 ----
 
 # 1. 10 時 50 分から 11 時 00 分までに，何人が何分間いたかを手で書いてください。`from` と `to` を変え，区間を切り取る計算で確かめます。
 
@@ -613,7 +616,7 @@ station_fiscal <- fiscal_months |>
   )
 station_fiscal
 
-# 乗車人員と年度（補足） ----
+# 月合計と年度合計 ----
 
 # 1. 2024 年 2 月から 3 月への変化を，月合計と 1 日平均のそれぞれについて増加率で表してください。基準になる月と単位を添え，二つの増加率の符号が違う理由を説明しましょう。
 
