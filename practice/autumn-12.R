@@ -239,7 +239,7 @@ changed_readings |>
   select(source_row, prob_left, prob_eight, read_left, read_both)
 
 changed_images <- validation |>
-  semi_join(changed_readings, by = "source_row")
+  filter(source_row %in% changed_ids)
 draw_digits(image_table(changed_images)) +
   annotate(
     "rect", xmin = 1.5, xmax = 3.5, ymin = 4.5, ymax = 6.5,

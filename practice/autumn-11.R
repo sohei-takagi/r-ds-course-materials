@@ -115,7 +115,6 @@ all.equal(select(august_again, -month), august)
 validation_data <- filter(bike, date < as.Date("2012-12-01"))
 by_month <- map(starts, function(start) predict_month(validation_data, start))
 
-map_int(by_month, nrow)
 forecasts <- list_rbind(by_month)
 count(forecasts, month)
 
