@@ -66,8 +66,8 @@
   },
   {
     "path": "practice/r-practice.zip",
-    "bytes": 974292,
-    "sha256": "6554650c2fcaf8fad5b2d35f8dec9294d935baaf14b03838ca2863797a262e61"
+    "bytes": 974439,
+    "sha256": "cb79501265a00c8878bf18f5a2e0e8c4e37ebc006ab679bc8c9c0d6ab66f6922"
   },
   {
     "path": "practice/r-course.zip",
@@ -101,8 +101,8 @@
   },
   {
     "path": "practice/spring-03.ipynb",
-    "bytes": 63539,
-    "sha256": "197ce37c78a63678193051376b3ca5fcbd77379e0244256cb733cf68e29ed060"
+    "bytes": 63679,
+    "sha256": "7f908e0fc7d8a929d84dc6ee672b0c0b091f15baf93ea58a86cc8ea7c7bcdb65"
   },
   {
     "path": "practice/spring-03.R",
@@ -161,8 +161,8 @@
   },
   {
     "path": "practice/spring-09.ipynb",
-    "bytes": 93742,
-    "sha256": "c7f98e58e6b438b699d6bd0424f7c949eef7e8e6ebb28ba652af91d35cc97daf"
+    "bytes": 94024,
+    "sha256": "044ba09b5c9714479e324dd0a73a0a467cf705f9f93936ce8459fef1d8c40f52"
   },
   {
     "path": "practice/spring-09.R",
