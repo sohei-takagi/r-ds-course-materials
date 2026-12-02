@@ -1,0 +1,47 @@
+---
+title: "月ごとのオゾン濃度"
+lang: ja
+format:
+  html:
+    embed-resources: true
+execute:
+  echo: false
+---
+
+```{r}
+#| message: false
+library(tidyverse)
+month_id <- 6
+month_days <- airquality |>
+  dplyr::filter(Month == month_id)
+month_summary <- month_days |>
+  summarize(
+    days = n(),
+    measured = sum(!is.na(Ozone)),
+    avg = mean(Ozone, na.rm = TRUE)
+  )
+knitr::kable(
+  month_summary,
+  col.names = c("暦の日数（日）", "濃度の記録がある日数（日）", "平均濃度（ppb）"),
+  digits = 1
+)
+```
+
+1973 年 `r month_id` 月の `r month_summary$days` 日間のうち，
+測定値があるのは `r month_summary$measured` 日だった。
+これらの日のオゾン濃度は，平均 `r round(month_summary$avg, 1)` ppb だった。
+
+```{r}
+#| fig-width: 6.8
+#| fig-height: 3.7
+#| fig-alt: "横軸はその月の日，縦軸はオゾン濃度。値が記録された日に点が付く。"
+ggplot(data = month_days, mapping = aes(x = Day, y = Ozone)) +
+  geom_point(na.rm = TRUE, color = "#286374", size = 2.4) +
+  scale_x_continuous(limits = range(month_days$Day),
+                     breaks = c(1, 10, 20, max(month_days$Day))) +
+  labs(x = "Day of month", y = "Ozone (ppb)")
+```
+
+点は測定値のある日を表す。出典は [R の airquality データ](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/airquality.html)。
+
+© 2026-2027 Sohei Takagi。見本の文章と図は CC BY-NC-ND 4.0，教材用の R コードは MIT ライセンスで提供します。[利用条件](https://github.com/sohei-takagi/r-ds-course-materials/blob/main/LICENSE.md) ／ [MIT 許諾文](https://raw.githubusercontent.com/sohei-takagi/r-ds-course-materials/main/LICENSE-MIT.txt)
