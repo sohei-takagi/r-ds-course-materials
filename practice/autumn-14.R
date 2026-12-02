@@ -145,11 +145,13 @@ tree_pixels |>
   filter(row == 6, column %in% c(3, 4)) |>
   select(source_row, digit, row, column, ink)
 
-branch_cells <- tibble(
-  row = 6,
-  column = c(3, 4),
-  step = c("First", "Second")
-)
+branch_cells <- bind_rows(
+  transmute(three_images, source_row, column = 3, step = "First"),
+  three_images |>
+    filter(r6c3 < 4) |>
+    transmute(source_row, column = 4, step = "Second")
+) |>
+  mutate(row = 6)
 
 ggplot(tree_pixels, aes(x = column, y = row)) +
   geom_tile(aes(fill = ink)) +
