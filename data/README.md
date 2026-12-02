@@ -40,6 +40,8 @@ E. Alpaydin & C. Kaynak（1998），*Optical Recognition of Handwritten Digits*,
 
 [UCI の ZIP](https://archive.ics.uci.edu/static/public/80/optical+recognition+of+handwritten+digits.zip) では，学習用の画像が `optdigits.tra`，別の人が書いたテスト用の画像が `optdigits.tes` に分かれています。3 と 8 は学習用に 769 枚，テスト用に 357 枚あります。
 
+第 27 章で拡大した「3」は，同じ ZIP にある `optdigits-orig.tra.Z` の 15 枚目の画像です。元の 32 × 32 画素を 4 × 4 画素ずつに区切ると，64 区画の黒画素数は `optdigits.tra` の 15 行目とすべて一致します。
+
 ## シェアサイクル
 
 H. Fanaee-T（2013），*Bike Sharing*, UCI Machine Learning Repository，CC BY 4.0。原資料の `day.csv` を `bike-day.csv` という名前で収録しています。内容は原ファイルと同一です。原ファイルの SHA-256 は `a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be` です。[UCI の原資料](https://doi.org/10.24432/C5W894) ／ [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

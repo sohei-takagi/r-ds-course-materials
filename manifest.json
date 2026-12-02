@@ -16,8 +16,8 @@
   },
   {
     "path": "data/README.md",
-    "bytes": 6674,
-    "sha256": "87e302db4124b559280219fc9b2b0f578a76954b97e87bae8b4829fcd714efab"
+    "bytes": 6939,
+    "sha256": "b60003facb040972d9b04e34dc2330e0366e9a7d80dd71d642470dc3781de610"
   },
   {
     "path": "data/bike-day.csv",
@@ -66,13 +66,13 @@
   },
   {
     "path": "practice/r-practice.zip",
-    "bytes": 975921,
-    "sha256": "27525e0acfd1c9ca9874d6ebe139a9b16f6e312a0a7a6c85ac66f57fa967b745"
+    "bytes": 1014981,
+    "sha256": "5e9f5543625ec70cd80001a6402af5fb386c00d276bd77dd7b8fd2bb648b52b3"
   },
   {
     "path": "practice/r-course.zip",
-    "bytes": 228766,
-    "sha256": "2ff6b988ce732b767c606e4dbc8407d841cddfc99b9cdacefd33486fe8bae328"
+    "bytes": 228881,
+    "sha256": "6fa3de5b2731605121f069440b217f089fc0934942e4ef15f4d8d359577dfdf8"
   },
   {
     "path": "practice/library-report.zip",
@@ -341,8 +341,8 @@
   },
   {
     "path": "practice/autumn-12.ipynb",
-    "bytes": 123192,
-    "sha256": "8396f2c5c553a49c69b2ed29fdfe9e8b7b372a078a10b9758f7b346b217e9e29"
+    "bytes": 174850,
+    "sha256": "7234832e5481fce75510f6cd86029bcb6ef0185d294989cce18a27ce60d849fb"
   },
   {
     "path": "practice/autumn-12.R",
