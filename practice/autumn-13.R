@@ -330,7 +330,7 @@ review_rule <- function(data, lower, upper) {
       auto_read = if_else(prob_eight >= .env$upper, 8L, 3L)
     ) |>
     summarize(
-      people_review = sum(review),
+      images_to_review = sum(review),
       automatic = sum(!review),
       automatic_errors = sum(!review & auto_read != digit),
       auto_error_rate = if_else(automatic > 0, automatic_errors / automatic, NA_real_)
@@ -347,8 +347,8 @@ review_candidates <- tibble(
 review_candidates
 
 review_candidates |>
-  filter(people_review <= 10) |>
-  arrange(automatic_errors, people_review) |>
+  filter(images_to_review <= 10) |>
+  arrange(automatic_errors, images_to_review) |>
   slice_head(n = 1)
 
 # ROC 曲線と適合率・再現率（補足） ----
@@ -384,10 +384,14 @@ threshold_points |>
   slice(c(1, 2, 3, n())) |>
   mutate(cutoff = format(cutoff, digits = 9))
 
+marked <- scores |>
+  filter(cutoff == 0.5) |>
+  mutate(fpr = false_positive / (false_positive + true_negative))
+
 ggplot(threshold_points, aes(x = fpr, y = recall)) +
   geom_abline(intercept = 0, slope = 1, linetype = "dashed", color = "grey55") +
   geom_path(linewidth = 0.8, color = "#176565") +
-  annotate("point", x = 4 / 98, y = 93 / 95, size = 2.8, color = "#ac502d") +
+  geom_point(data = marked, size = 2.8, color = "#ac502d") +
   coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
   labs(x = "False positive rate", y = "Recall") +
   theme_minimal(base_size = 12)
@@ -399,7 +403,7 @@ threshold_points |>
   ggplot(aes(x = recall, y = precision)) +
   geom_hline(yintercept = mean(results$digit == 8), linetype = "dashed") +
   geom_point(size = 1.2, alpha = 0.6, color = "#176565") +
-  annotate("point", x = 93 / 95, y = 93 / 97, shape = 17, size = 3, color = "#ac502d") +
+  geom_point(data = marked, shape = 17, size = 3, color = "#ac502d") +
   coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
   labs(x = "Recall", y = "Precision") +
   theme_minimal(base_size = 12)
