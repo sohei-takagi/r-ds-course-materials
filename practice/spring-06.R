@@ -1,4 +1,5 @@
-# 春学期 第 6 回　CSV の読み込み
+# 第 6 章　CSV の読み込み
+# 第 1 部　データの整理と可視化
 
 # Positron では実習用 ZIP の展開先を，RStudio ではその中の r-course.Rproj を開きます。
 

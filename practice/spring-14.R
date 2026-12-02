@@ -1,4 +1,5 @@
-# 春学期 第 14 回　Quarto レポート
+# 第 14 章　Quarto レポート
+# 第 1 部　データの整理と可視化
 
 # Positron では実習用 ZIP の展開先を，RStudio ではその中の r-course.Rproj を開きます。
 
