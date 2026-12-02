@@ -25,7 +25,7 @@ bike <- bike |>
 starts <- seq(as.Date("2012-07-01"), as.Date("2012-11-01"), by = "month")
 schedule <- tibble(
   start = starts,
-  next_start = seq(as.Date("2012-08-01"), as.Date("2012-12-01"), by = "month")
+  next_start = start + months(1)
 ) |>
   mutate(
     training_first = min(bike$date),

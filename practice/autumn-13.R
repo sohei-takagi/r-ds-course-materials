@@ -224,9 +224,13 @@ mistakes <- scores |>
   ) |>
   mutate(error = if_else(error == "false_positive", "3 read as 8", "8 read as 3"))
 
-ggplot(mistakes, aes(x = cutoff, y = images, color = error, shape = error)) +
-  geom_line() +
+ggplot(
+  data = mistakes,
+  mapping = aes(x = cutoff, y = images, color = error, shape = error)
+) +
   geom_point(size = 2.5) +
+  scale_x_continuous(breaks = cutoffs) +
+  scale_y_continuous(limits = c(0, NA), n.breaks = 7) +
   scale_color_manual(values = c("#15618a", "#bf5400")) +
   labs(x = "Cutoff", y = "Misread images", color = NULL, shape = NULL) +
   theme(legend.position = "bottom")
