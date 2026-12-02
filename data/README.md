@@ -1,6 +1,6 @@
 # 収録データと再生成方法
 
-以下は 2026 年 12 月 1 日に原資料を確認して作成した配布用ファイルです。教材用に整理した CSV の文字コードは UTF-8 です。原表をそのまま収録したファイルについては，以下に出典と読み方を示します。
+以下は 2026 年 12 月 1〜2 日に原資料を確認して作成した配布用ファイルです。教材用に整理した CSV の文字コードは UTF-8 です。原表をそのまま収録したファイルについては，以下に出典と読み方を示します。
 
 ## 気象庁
 
@@ -22,6 +22,17 @@
 | `library-report-2024.csv` | [横浜市の図書館 2024](https://www.city.yokohama.lg.jp/kurashi/kyodo-manabi/library/unei/Annual-report/nenpou2024.html)・[元の CSV](https://www.city.yokohama.lg.jp/kurashi/kyodo-manabi/library/unei/Annual-report/nenpou2024.files/0167_20240705.csv) | UTF-8（BOM 付き） |
 
 いずれも CC BY 4.0 です。元ファイルの館名，その前後の空白，数字の桁区切り，改行を保存しているので，文字コードや表記の違いを含めて授業で試せます。
+
+## 横浜市営地下鉄
+
+横浜市『横浜市統計書』第 9 章 12（2）「ブルーライン乗降車人員」の月次表を使いました。配布用の `mitsuzawa-boardings.csv` は，三ツ沢上町駅の 2023 年 1 月から 2025 年 12 月までを抜き出した 36 行の表です。元の `乗降区分` が `乗車人員` の行を使い，年と月を一つの列 `date` に，月間の乗車人員を `boardings` にしました。日付の「1 日」は月を表すために補ったもので，乗車人員の単位は人です。元データのライセンスは CC BY 4.0 です。[統計書と利用条件](https://www.city.yokohama.lg.jp/city-info/yokohamashi/tokei-chosa/portal/tokeisho/09.html)・[元の月次 CSV](https://www.city.yokohama.lg.jp/city-info/yokohamashi/tokei-chosa/portal/tokeisho/09.files/t091202-month.csv)
+
+原表は随時更新されます。今回使ったのは 2026 年 12 月 2 日取得，2026 年 9 月分までを掲載した版です。元ファイル名 `t091202-month.csv` で他の原資料と同じフォルダーに保存し，`scripts/prepare_data.py` を実行してください。新しい月が追加されても，対象期間の値が同じなら同じ教材用 CSV になります。対象期間の値が遡って変わった場合は，収録版を上書きする前にエラーを出します。
+
+| ファイル | SHA-256 |
+|:---|:---|
+| 取得時の原表 `t091202-month.csv` | `8704ad0d552478099a75388b99f2fedb960f926ada0a08e31ab419b59b8323e2` |
+| 配布用 `mitsuzawa-boardings.csv`（UTF-8，改行 LF） | `0206ae1de261696ec3d6a0afccbacb2933ecb4f741bdfc2b6e60d22e3335488b` |
 
 ## 手書き数字
 
