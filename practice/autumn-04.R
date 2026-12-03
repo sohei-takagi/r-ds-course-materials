@@ -40,8 +40,8 @@ prop.table(counts, margin = 1)
 
 changed_counts <- counts
 changed_counts["basic", "yes"] <- 20
-round(prop.table(changed_counts, margin = 1), 2)
-round(prop.table(changed_counts, margin = 2), 2)
+round(prop.table(changed_counts, margin = 1), digits = 2)
+round(prop.table(changed_counts, margin = 2), digits = 2)
 
 # 割合の平均 ----
 
@@ -294,7 +294,7 @@ round(
     uneven_center = rowMeans(uneven), uneven_spread = apply(uneven, 1, sd),
     balanced_center = rowMeans(balanced), balanced_spread = apply(balanced, 1, sd)
   ),
-  3
+  digits = 3
 )
 
 # 調査票と比較条件 ----

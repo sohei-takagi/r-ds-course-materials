@@ -113,7 +113,7 @@ conditions <- conditions |>
     varying = as.numeric(predict(varying, newdata = conditions))
   )
 conditions |>
-  mutate(across(c(common, varying), ~ round(.x, 1)))
+  mutate(across(c(common, varying), ~ round(.x, digits = 1)))
 
 # 2 種類の式の図 ----
 
@@ -138,7 +138,7 @@ ggplot(differences, aes(x = period, y = self_minus_staff)) +
 
 # 交互作用の係数 ----
 
-round(coef(varying), 2)
+round(coef(varying), digits = 2)
 
 # 式への代入 ----
 
@@ -163,7 +163,7 @@ c(manual = sum(pieces$contribution), model = unname(fitted(varying)[one]))
 
 queue$lunch_first <- relevel(queue$period, ref = "lunch")
 lunch_baseline <- lm(formula = seconds ~ counter * lunch_first, data = queue)
-round(coef(lunch_baseline), 1)
+round(coef(lunch_baseline), digits = 1)
 all.equal(fitted(lunch_baseline), fitted(varying))
 
 # 群内のばらつき ----
@@ -198,7 +198,7 @@ round(
     additive = fit_errors(common),
     interaction = fit_errors(varying)
   ),
-  2
+  digits = 2
 )
 
 # 各群の人数 ----
@@ -255,7 +255,7 @@ mix_table <- data.frame(
   average_for_mix,
   self_minus_staff = average_for_mix[, "self"] - average_for_mix[, "staff"]
 )
-round(mix_table, 1)
+round(mix_table, digits = 1)
 
 # 待ち時間のしきい値 ----
 

@@ -90,8 +90,8 @@ ranked
 august_mean <- monthly$mean_ppb[monthly$Month == 8]
 july_mean <- monthly$mean_ppb[monthly$Month == 7]
 august_mean - july_mean
-round(august_mean - july_mean, 1)
-round(august_mean, 1) - round(july_mean, 1)
+round(august_mean - july_mean, digits = 1)
+round(august_mean, digits = 1) - round(july_mean, digits = 1)
 
 # グループと列名 ----
 

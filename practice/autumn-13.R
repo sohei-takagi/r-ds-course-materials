@@ -158,7 +158,7 @@ share_table <- counts |>
   mutate(share_within_read = images / sum(images)) |>
   ungroup()
 share_table |>
-  mutate(across(starts_with("share"), ~ round(.x, 3)))
+  mutate(across(starts_with("share"), ~ round(.x, digits = 3)))
 
 counts |>
   mutate(
@@ -448,7 +448,7 @@ prevalence |>
 
 display_check <- results |>
   transmute(
-    source_row, digit, full = prob_eight, displayed = round(prob_eight, 1),
+    source_row, digit, full = prob_eight, displayed = round(prob_eight, digits = 1),
     from_full = if_else(full >= 0.8, 8L, 3L),
     from_display = if_else(displayed >= 0.8, 8L, 3L)
   )

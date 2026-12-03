@@ -366,7 +366,7 @@ library_daily |>
   filter(library == "鶴見") |>
   mutate(
     quotient = books / borrowers,
-    rounded = round(quotient, 2)
+    rounded = round(quotient, digits = 2)
   )
 
 ratio_check <- library_daily |>

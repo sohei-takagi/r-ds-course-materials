@@ -71,7 +71,7 @@ draws_30 <- replicate(1500, draw_mean(30))
 draws_90 <- replicate(1500, draw_mean(90))
 
 draws <- data.frame(n10 = draws_10, n30 = draws_30, n90 = draws_90)
-round(rbind(center = sapply(draws, mean), spread = sapply(draws, sd)), 1)
+round(rbind(center = sapply(draws, mean), spread = sapply(draws, sd)), digits = 1)
 
 draw_table <- as_tibble(draws) |>
   tidyr::pivot_longer(
@@ -104,7 +104,7 @@ same_draw <- replicate(5, {
   set.seed(31)
   draw_mean(30)
 })
-c(distinct = length(unique(same_draw)), sd = sd(same_draw))
+c(distinct = n_distinct(same_draw), sd = sd(same_draw))
 
 set.seed(161)
 sizes <- c(30, 90)
@@ -121,7 +121,7 @@ population_size <- nrow(bike)
 population_spread <- sd(bike$cnt)
 n_days <- c(10, 30, 60, 90, 731)
 finite_se <- population_spread / sqrt(n_days) * sqrt(1 - n_days / population_size)
-data.frame(n_days, standard_error = round(finite_se, 1))
+data.frame(n_days, standard_error = round(finite_se, digits = 1))
 
 sample_counts <- bike$cnt[selected]
 estimated_se <- sd(sample_counts) / sqrt(length(sample_counts)) *
@@ -177,7 +177,7 @@ round(
     center_of_off_draws = mean(off_draws),
     spread_of_off_draws = sd(off_draws)
   ),
-  1
+  digits = 1
 )
 
 # 抽出数と重み ----
@@ -229,7 +229,7 @@ compare_estimates <- function(estimates, target) {
     spread = sd(estimates), rmse = sqrt(mean(errors^2)))
 }
 round(rbind(first_year_90 = compare_estimates(from_first_year, target_mean),
-            both_years_30 = compare_estimates(from_both_years, target_mean)), 1)
+            both_years_30 = compare_estimates(from_both_years, target_mean)), digits = 1)
 
 # 一部の日の記録が届かない場合（補足） ----
 
@@ -292,7 +292,7 @@ cost_table$se_after_one_more <- se_for_n(
   cost_table$days + 1, sd(bike$cnt), nrow(bike)
 )
 cost_table$decrease <- cost_table$standard_error - cost_table$se_after_one_more
-round(cost_table, 2)
+round(cost_table, digits = 2)
 
 candidate_days <- seq_len(nrow(bike))
 needed_days <- function(assumed_sd, goal_se) {

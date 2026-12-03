@@ -11,7 +11,7 @@
 | 章 | R スクリプト | ノートブック |
 |---|---|---|
 | 第 1 章　R によるデータの可視化 | [.R](practice/spring-01.R) | [Colab で開く](https://colab.research.google.com/github/sohei-takagi/r-ds-course-materials/blob/main/practice/spring-01.ipynb)・[.ipynb](practice/spring-01.ipynb) |
-| 第 2 章　ベクトルと添字 | [.R](practice/spring-02.R) | [Colab で開く](https://colab.research.google.com/github/sohei-takagi/r-ds-course-materials/blob/main/practice/spring-02.ipynb)・[.ipynb](practice/spring-02.ipynb) |
+| 第 2 章　ベクトルとインデックス | [.R](practice/spring-02.R) | [Colab で開く](https://colab.research.google.com/github/sohei-takagi/r-ds-course-materials/blob/main/practice/spring-02.ipynb)・[.ipynb](practice/spring-02.ipynb) |
 | 第 3 章　条件抽出と欠損値 | [.R](practice/spring-03.R) | [Colab で開く](https://colab.research.google.com/github/sohei-takagi/r-ds-course-materials/blob/main/practice/spring-03.ipynb)・[.ipynb](practice/spring-03.ipynb) |
 | 第 4 章　分布と代表値 | [.R](practice/spring-04.R) | [Colab で開く](https://colab.research.google.com/github/sohei-takagi/r-ds-course-materials/blob/main/practice/spring-04.ipynb)・[.ipynb](practice/spring-04.ipynb) |
 | 第 5 章　グループ別の集計 | [.R](practice/spring-05.R) | [Colab で開く](https://colab.research.google.com/github/sohei-takagi/r-ds-course-materials/blob/main/practice/spring-05.ipynb)・[.ipynb](practice/spring-05.ipynb) |
@@ -49,7 +49,7 @@
 ## ダウンロード
 
 - [全 30 章の実習ノート（ZIP）](practice/r-practice.zip?raw=true)
-- [実習データ（CSV）](data/) ／ [データの出典と利用条件](data/README.md)
+- [実習データ（CSV・Excel）](data/) ／ [データの出典と利用条件](data/README.md)
 - [オゾン濃度のレポート見本（.qmd）](examples/ozone-report.qmd)
 - [図書館レポートの見本と CSV（ZIP）](practice/library-report.zip?raw=true)
 

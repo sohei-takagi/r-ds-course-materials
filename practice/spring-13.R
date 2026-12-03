@@ -3,7 +3,7 @@
 
 # Positron では実習用 ZIP の展開先を，RStudio ではその中の r-course.Rproj を開きます。
 
-# ファイルを個別に保存した方は，作業フォルダーの中に data フォルダーを作り，この回で使う CSV をそこに置いてください。
+# ファイルを個別に保存した方は，作業フォルダーの中に data フォルダーを作り，この回で使う CSV と Excel ファイル をそこに置いてください。
 
 # 表題と調査対象 ----
 
@@ -76,6 +76,15 @@ mean(c(60, 30, 15))
 mean(c(rep(60, 5), 30, 15))
 
 # 調査日の範囲 ----
+
+# 大学生の学業時間 ----
+
+readxl::read_excel(
+  path = "data/time-use-education.xlsx",
+  sheet = "A00600", range = "I23:R25",
+  col_names = c("education", "study_min"),
+  col_types = c("text", rep("skip", 8), "numeric")
+)
 
 # 演習 ----
 
@@ -357,7 +366,7 @@ telework |>
 telework |>
   mutate(
     recomputed = 100 * remote_thousands / population_thousands,
-    shown_to_one_decimal = round(recomputed, 1)
+    shown_to_one_decimal = round(recomputed, digits = 1)
   ) |>
   select(age, published_pct, recomputed, shown_to_one_decimal)
 

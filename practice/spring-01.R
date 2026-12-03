@@ -138,7 +138,7 @@ filter(weather, date == target_date)
 
 weather_gap <- dplyr::mutate(
   weather,
-  gap_c = round(ebina_max_c - yokohama_max_c, 1)
+  gap_c = round(ebina_max_c - yokohama_max_c, digits = 1)
 )
 gap_c <- weather_gap$gap_c
 head(gap_c, 6)
@@ -326,10 +326,10 @@ ggplot(practice_days, aes(x = forecast_c, y = yokohama_max_c)) +
   labs(x = "Practice forecast (°C)", y = "Observed in Yokohama (°C)")
 
 practice_days <- practice_days |>
-  mutate(actual_minus_forecast_c = round(yokohama_max_c - forecast_c, 1))
+  mutate(actual_minus_forecast_c = round(yokohama_max_c - forecast_c, digits = 1))
 select(practice_days, date, forecast_c, yokohama_max_c, actual_minus_forecast_c)
 
-round(mean(practice_days$actual_minus_forecast_c), 2)
+round(mean(practice_days$actual_minus_forecast_c), digits = 2)
 mean(abs(practice_days$actual_minus_forecast_c))
 
 # 1. 3 日目と 4 日目の予報はともに 24 ℃ です。表から二つの観測値を取り出し，散布図でどの組を表しているか説明してください。

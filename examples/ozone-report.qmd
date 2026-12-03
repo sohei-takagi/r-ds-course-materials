@@ -29,7 +29,7 @@ knitr::kable(
 
 1973 年 `r month_id` 月の `r month_summary$days` 日間のうち，
 測定値があるのは `r month_summary$measured` 日だった。
-これらの日のオゾン濃度は，平均 `r round(month_summary$avg, 1)` ppb だった。
+これらの日のオゾン濃度は，平均 `r round(month_summary$avg, digits = 1)` ppb だった。
 
 ```{r}
 #| fig-width: 6.8

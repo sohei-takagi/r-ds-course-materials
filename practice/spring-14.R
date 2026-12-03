@@ -43,7 +43,7 @@ airquality |>
   summarize(
     days = n(),
     measured = sum(!is.na(Ozone)),
-    mean_ppb = round(mean(Ozone, na.rm = TRUE), 1)
+    mean_ppb = round(mean(Ozone, na.rm = TRUE), digits = 1)
   )
 
 report_source <- readLines("examples/ozone-report.qmd", encoding = "UTF-8")
@@ -141,7 +141,7 @@ branches |>
   transmute(
     library,
     books = total_2024,
-    share_pct = round(100 * children_2024 / total_2024, 1),
+    share_pct = round(100 * children_2024 / total_2024, digits = 1),
     change = total_2024 - total_2023
   )
 
@@ -162,7 +162,7 @@ c(change_sentence(1926), change_sentence(-1581), change_sentence(0))
 
 read_csv(file = "data/library-loans.csv", show_col_types = FALSE) |>
   filter(library %in% c("鶴見", "神奈川")) |>
-  transmute(library, raw = 100 * children_2024 / total_2024, shown = round(raw, 1))
+  transmute(library, raw = 100 * children_2024 / total_2024, shown = round(raw, digits = 1))
 
 # グラフを渡す前の読み合わせ ----
 

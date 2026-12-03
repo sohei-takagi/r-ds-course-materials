@@ -145,8 +145,8 @@ new_ink
 score <- predict(left_fit, newdata = new_ink, type = "link")
 tibble(
   upper_left = new_ink$upper_left,
-  score_rounded = round(score, 2),
-  prob_left = round(plogis(score), 3)
+  score_rounded = round(score, digits = 2),
+  prob_left = round(plogis(score), digits = 3)
 )
 all.equal(unname(plogis(score)), unname(new_ink$prob_left))
 
@@ -187,7 +187,7 @@ fit <- glm(
   data = training,
   family = binomial()
 )
-round(coef(fit), 3)
+round(coef(fit), digits = 3)
 
 three_cases <- tibble(
   upper_left = c(20, 20, 20),

@@ -165,7 +165,7 @@ libraries |>
   select(library, children_pct, books) |>
   arrange(desc(children_pct)) |>
   slice_head(n = 4) |>
-  mutate(children_pct = round(children_pct, 1)) |>
+  mutate(children_pct = round(children_pct, digits = 1)) |>
   as.data.frame()
 
 # 演習 ----
@@ -278,7 +278,7 @@ loans_2024 |>
   filter(library %in% c("鶴見", "南")) |>
   transmute(
     library, books_year, books_day,
-    implied_days = round(implied_days, 3)
+    implied_days = round(implied_days, digits = 3)
   ) |>
   as.data.frame()
 
@@ -291,7 +291,7 @@ opening_calendar |>
   left_join(loans_2024, by = "library", relationship = "one-to-one") |>
   transmute(
     library, days, books_year,
-    calculated = round(books_year / days, 1),
+    calculated = round(books_year / days, digits = 1),
     published = books_day
   ) |>
   as.data.frame()

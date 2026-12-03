@@ -61,7 +61,7 @@ round(
     yokohama = loss(y, x),
     yokohama_plus_one = loss(y, x + 1)
   ),
-  2
+  digits = 2
 )
 
 shift <- mean(y - x)
@@ -70,7 +70,7 @@ offset_table <- data.frame(
   offset = offsets,
   sum_of_squares = sapply(offsets, function(offset) loss(y, x + offset))
 )
-round(offset_table, 3)
+round(offset_table, digits = 3)
 
 # 最小二乗法 ----
 
@@ -87,11 +87,9 @@ temperature_plot <- ggplot(weather, aes(x = yokohama_max_c, y = ebina_max_c)) +
 temperature_plot
 
 temperature_plot +
-  geom_abline(
-    intercept = unname(coef(fit)[1]),
-    slope = unname(coef(fit)[2]),
-    linewidth = 1.15,
-    color = "#a34422"
+  geom_smooth(
+    method = "lm", formula = y ~ x, se = FALSE,
+    linewidth = 1.15, color = "#a34422"
   ) +
   geom_abline(intercept = 0, slope = 1, linetype = "dashed", linewidth = 0.55) +
   geom_text(
@@ -100,7 +98,16 @@ temperature_plot +
   )
 
 first_fitted <- unname(fitted(fit)[1])
-round(c(observed = y[1], fitted = first_fitted, residual = y[1] - first_fitted), 2)
+round(c(observed = y[1], fitted = first_fitted, residual = y[1] - first_fitted), digits = 2)
+
+# base R で回帰直線を引く ----
+
+plot(
+  ebina_max_c ~ yokohama_max_c, data = weather,
+  xlim = temp_range, ylim = temp_range, asp = 1,
+  xlab = "Yokohama (deg C)", ylab = "Ebina (deg C)"
+)
+abline(fit)
 
 # 傾きの選択 ----
 
@@ -117,7 +124,7 @@ slope_table <- data.frame(
   intercept = mean_y - slope_candidates * mean_x,
   sum_of_squares = sapply(slope_candidates, compare_slope)
 )
-round(slope_table, 3)
+round(slope_table, digits = 3)
 
 fine_slopes <- seq(0.8, 1.2, length.out = 101)
 tibble(slope = fine_slopes, sum_of_squares = sapply(slope, compare_slope)) |>
@@ -137,7 +144,7 @@ small_fit$dx <- small_fit$x - mean(small_fit$x)
 small_fit$dy <- small_fit$y - mean(small_fit$y)
 small_fit$product <- small_fit$dx * small_fit$dy
 small_fit$square_x <- small_fit$dx^2
-round(small_fit, 3)
+round(small_fit, digits = 3)
 
 small_slope <- sum(small_fit$product) / sum(small_fit$square_x)
 small_intercept <- mean(small_fit$y) - small_slope * mean(small_fit$x)
@@ -146,7 +153,7 @@ round(
     by_hand = c(small_intercept, small_slope),
     by_lm = coef(lm(formula = y ~ x, data = small_fit))
   ),
-  4
+  digits = 4
 )
 
 slope_full <- cov(x, y) / var(x)
@@ -156,7 +163,7 @@ round(
     from_lm = unname(coef(fit)["yokohama_max_c"]),
     intercept = mean(y) - slope_full * mean(x)
   ),
-  4
+  digits = 4
 )
 
 same_temperature <- weather |>
@@ -171,14 +178,14 @@ conditions <- tibble(yokohama_max_c = c(28, 30, 32))
 conditions <- conditions |>
   mutate(estimated_ebina = as.numeric(predict(fit, newdata = conditions)))
 conditions |>
-  mutate(estimated_ebina = round(estimated_ebina, 2))
+  mutate(estimated_ebina = round(estimated_ebina, digits = 2))
 range(weather$yokohama_max_c)
 
 # 切片の読み方 ----
 
 weather$yokohama_from_30 <- weather$yokohama_max_c - 30
 centered_fit <- lm(formula = ebina_max_c ~ yokohama_from_30, data = weather)
-round(coef(centered_fit), 4)
+round(coef(centered_fit), digits = 4)
 c(
   at_30 = unname(coef(centered_fit)[1]),
   original_prediction = unname(predict(
@@ -211,8 +218,8 @@ data.frame(width_deg_c = widths, t(sapply(widths, band_summary)))
 exact <- coef(fit)
 manual_check <- tibble(yokohama_max_c = c(24, 30, 36)) |>
   mutate(
-    using_three_decimals = round(exact[1], 3) +
-      round(exact[2], 3) * yokohama_max_c,
+    using_three_decimals = round(exact[1], digits = 3) +
+      round(exact[2], digits = 3) * yokohama_max_c,
     model_value = unname(exact[1]) + unname(exact[2]) * yokohama_max_c,
     difference = using_three_decimals - model_value
   )
@@ -275,7 +282,7 @@ round(
       correlation = cor(by_temp$x_sorted, by_temp$y_sorted)
     )
   ),
-  4
+  digits = 4
 )
 
 weather |>
@@ -350,7 +357,7 @@ weather <- weather |>
   ungroup()
 weather |>
   select(yokohama_max_c, x_in_month, ebina_max_c, y_in_month) |>
-  mutate(across(everything(), ~ round(.x, 2)))
+  mutate(across(everything(), ~ round(.x, digits = 2)))
 
 within_month_fit <- lm(formula = y_in_month ~ x_in_month, data = weather)
 month_slopes <- sapply(month_days, function(d) {
@@ -363,7 +370,7 @@ round(
     within_months = unname(coef(within_month_fit)[2]),
     month_slopes
   ),
-  3
+  digits = 3
 )
 
 # 遠い条件への外挿 ----
@@ -413,5 +420,5 @@ round(
     at_26 = unname(two_values[1]), at_36 = unname(two_values[2]),
     change = unname(diff(two_values)), ten_slopes = 10 * unname(coef(fit)[2])
   ),
-  3
+  digits = 3
 )

@@ -312,7 +312,7 @@ test_results |>
     images = n(),
     wrong_tree = sum(read_digit != digit),
     wrong_common = sum(common_digit$digit != digit),
-    tree_error_pct = round(100 * wrong_tree / images, 1)
+    tree_error_pct = round(100 * wrong_tree / images, digits = 1)
   )
 
 # 演習 ----

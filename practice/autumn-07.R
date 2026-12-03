@@ -19,7 +19,7 @@ wood
 
 sapply(wood[c("diameter_cm", "height_m", "volume_m3")], range)
 nrow(wood)
-length(unique(wood$diameter_cm))
+n_distinct(wood$diameter_cm)
 
 # 直径をそろえた比較 ----
 
@@ -38,14 +38,14 @@ ggplot(trees, aes(x = Girth, y = Height)) +
 
 height_only <- lm(formula = Volume ~ Height, data = trees)
 with_diameter <- lm(formula = Volume ~ Girth + Height, data = trees)
-round(coef(height_only), 3)
-round(coef(with_diameter), 3)
+round(coef(height_only), digits = 3)
+round(coef(with_diameter), digits = 3)
 
 comparison <- tibble(Girth = c(11, 11), Height = c(66, 75))
 comparison <- comparison |>
   mutate(estimated_volume = as.numeric(predict(with_diameter, newdata = comparison)))
 comparison |>
-  mutate(estimated_volume = round(estimated_volume, 2)) |>
+  mutate(estimated_volume = round(estimated_volume, digits = 2)) |>
   as.data.frame()
 diff(comparison$estimated_volume)
 
@@ -57,19 +57,19 @@ fit_centered <- lm(
   formula = Volume ~ diameter_from_12 + height_from_75,
   data = centered
 )
-round(coef(fit_centered), 3)
+round(coef(fit_centered), digits = 3)
 max(abs(fitted(fit_centered) - fitted(with_diameter)))
 
 # 単位を変えた式 ----
 
 fit_metric <- lm(formula = volume_m3 ~ diameter_cm + height_m, data = wood)
-round(coef(fit_metric), 5)
+round(coef(fit_metric), digits = 5)
 
 unit_check <- c(
   diameter_cm = unname(coef(with_diameter)["Girth"]) * 0.3048^3 / 2.54,
   height_m = unname(coef(with_diameter)["Height"]) * 0.3048^3 / 0.3048
 )
-round(unit_check, 5)
+round(unit_check, digits = 5)
 max(abs(fitted(with_diameter) * 0.3048^3 - fitted(fit_metric)))
 
 # 高さを加える前後の当てはまり ----
@@ -83,7 +83,7 @@ comparison_table <- trees |>
   )
 comparison_table |>
   filter(diameter_in == 11) |>
-  mutate(across(c(diameter_only, diameter_and_height), ~ round(.x, 2)))
+  mutate(across(c(diameter_only, diameter_and_height), ~ round(.x, digits = 2)))
 
 fits <- list(
   diameter = diameter_only,
@@ -114,8 +114,8 @@ ggplot(remaining, aes(x = height_left, y = volume_left)) +
   geom_hline(yintercept = 0, linetype = "dotted", color = "grey50") +
   geom_vline(xintercept = 0, linetype = "dotted", color = "grey50") +
   geom_point(color = "#23536b") +
-  geom_abline(
-    slope = unname(coef(partial_fit)[2]), intercept = unname(coef(partial_fit)[1]),
+  geom_smooth(
+    method = "lm", formula = y ~ x, se = FALSE,
     color = "#a64e2d", linewidth = 0.9
   ) +
   labs(x = "Height residual (ft)", y = "Volume residual (cubic ft)") +
@@ -127,7 +127,7 @@ round(
     height_in_full_model = unname(coef(with_diameter)["Height"]),
     height_alone = unname(coef(height_only)["Height"])
   ),
-  3
+  digits = 3
 )
 
 # 高さごとの回帰直線（補足） ----
@@ -137,7 +137,7 @@ slices <- slices |>
   mutate(estimate = as.numeric(predict(with_diameter, newdata = slices)))
 slices |>
   arrange(Height, Girth) |>
-  mutate(estimate = round(estimate, 2))
+  mutate(estimate = round(estimate, digits = 2))
 
 ggplot(trees, aes(x = Girth, y = Volume)) +
   geom_point(color = "#606f73") +
@@ -169,7 +169,7 @@ round(
     fitted_at_actual_height = unname(predict(with_diameter, newdata = one_tree)),
     fitted_at_70 = unname(predict(with_diameter, newdata = height_70))
   ),
-  2
+  digits = 2
 )
 
 # 材積の単位換算 ----
@@ -180,13 +180,13 @@ slices_metric <- data.frame(
 )
 slices_metric$model_m3 <- predict(fit_metric, newdata = slices_metric)
 slices_metric$converted_fit <- slices$estimate * 0.3048^3
-round(head(slices_metric, 2), 3)
+round(head(slices_metric, 2), digits = 3)
 
 # 係数とその不確かさ（補足） ----
 
 coefficient_table <- coef(summary(with_diameter))
-round(coefficient_table[c("Girth", "Height"), c("Estimate", "Std. Error")], 3)
-round(confint(with_diameter, parm = c("Girth", "Height"), level = 0.95), 3)
+round(coefficient_table[c("Girth", "Height"), c("Estimate", "Std. Error")], digits = 3)
+round(confint(with_diameter, parm = c("Girth", "Height"), level = 0.95), digits = 3)
 
 # 同じ情報を二度入れた場合 ----
 
@@ -225,7 +225,7 @@ round(
     all_31 = coef(with_diameter),
     without_one = coef(fit_without_largest)
   ),
-  3
+  digits = 3
 )
 
 candidates <- data.frame(
@@ -237,7 +237,7 @@ candidates$fit_without_one <- predict(
   fit_without_largest, newdata = candidates
 )
 candidates$change <- candidates$fit_without_one - candidates$fit_all
-round(candidates, 2)
+round(candidates, digits = 2)
 
 # 材積と幹の形（補足） ----
 
@@ -252,13 +252,13 @@ wood |>
 range(wood$fraction)
 
 shape_fit <- lm(formula = volume_m3 ~ 0 + cylinder_m3, data = wood)
-round(coef(shape_fit), 3)
+round(coef(shape_fit), digits = 3)
 round(
   c(
     linear_diameter_height = sqrt(mean(residuals(fit_metric)^2)),
     proportional_cylinder = sqrt(mean(residuals(shape_fit)^2))
   ),
-  3
+  digits = 3
 )
 
 # 材積の差と予測値 ----
@@ -293,8 +293,8 @@ walk_only <- lm(formula = rent_thousand_yen ~ walk_min, data = rooms)
 ggplot(rooms, aes(x = walk_min, y = rent_thousand_yen)) +
   geom_line(aes(group = area_m2), color = "#6f8790", linewidth = 0.65) +
   geom_point(size = 2.2, color = "#23536b") +
-  geom_abline(
-    intercept = unname(coef(walk_only)[1]), slope = unname(coef(walk_only)[2]),
+  geom_smooth(
+    method = "lm", formula = y ~ x, se = FALSE,
     linetype = "dashed", linewidth = 0.95, color = "#aa4c26"
   ) +
   labs(x = "Walk from station (minutes)", y = "Monthly rent (thousand yen)") +
@@ -307,7 +307,7 @@ round(
     walk_with_area_fixed = unname(coef(room_fit)["walk_min"]),
     area_with_walk_fixed = unname(coef(room_fit)["area_m2"])
   ),
-  3
+  digits = 3
 )
 
 # 一つずつ条件を変える ----
@@ -323,7 +323,7 @@ candidate_rooms <- candidate_rooms |>
     difference_from_reference = estimate - first(estimate)
   )
 candidate_rooms |>
-  mutate(across(c(estimate, difference_from_reference), function(x) round(x, 2))) |>
+  mutate(across(c(estimate, difference_from_reference), function(x) round(x, digits = 2))) |>
   as.data.frame()
 
 both_change <- tibble(area_m2 = c(28, 32), walk_min = c(5, 12))

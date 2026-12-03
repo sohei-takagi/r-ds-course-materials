@@ -40,7 +40,7 @@ bind_rows(training = train, july = july, .id = "period") |>
 # 回帰式で予測する ----
 
 fit <- lm(formula = cnt ~ lag1 + lag7 + day_type, data = train)
-round(coef(fit), 3)
+round(coef(fit), digits = 3)
 
 predictions <- july |>
   transmute(
@@ -560,7 +560,7 @@ report <- daily_errors |>
 report
 
 report |>
-  mutate(mae_rentals = round(mae_rentals, 1)) |>
+  mutate(mae_rentals = round(mae_rentals, digits = 1)) |>
   select(method, days, mae_rentals, days_short, large_errors)
 
 # 手計算で読み直す ----
@@ -573,7 +573,7 @@ four_days <- daily_errors |>
   arrange(method, date)
 
 four_days |>
-  mutate(across(c(estimate, error, absolute_error), function(x) round(x, 1)))
+  mutate(across(c(estimate, error, absolute_error), function(x) round(x, digits = 1)))
 
 four_days |>
   group_by(method) |>

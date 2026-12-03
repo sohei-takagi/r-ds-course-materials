@@ -44,7 +44,7 @@ sum(summer_counts$n)
 
 39 + 22
 sum(temp_c >= 30)
-round(100 * sum(temp_c >= 30) / length(temp_c), 1)
+round(100 * sum(temp_c >= 30) / length(temp_c), digits = 1)
 
 # ヒストグラム ----
 
@@ -114,7 +114,7 @@ sum(week$yokohama_max_c) / nrow(week)
 mean(week$yokohama_max_c)
 
 mean(temp_c)
-round(mean(temp_c), 1)
+round(mean(temp_c), digits = 1)
 
 # 気温を小さい順に並べる ----
 
@@ -325,7 +325,7 @@ period_counts |>
   group_by(period) |>
   mutate(
     total_days = sum(days),
-    percent = round(100 * days / total_days, 1)
+    percent = round(100 * days / total_days, digits = 1)
   ) |>
   ungroup()
 
@@ -351,7 +351,7 @@ at_or_below <- c(sum(temp_c <= 25), sum(temp_c <= 30), sum(temp_c <= 35))
 data.frame(
   threshold_c = thresholds_c,
   days_at_or_below = at_or_below,
-  percent_at_or_below = round(100 * at_or_below / length(temp_c), 1)
+  percent_at_or_below = round(100 * at_or_below / length(temp_c), digits = 1)
 )
 
 at_most <- ecdf(temp_c)

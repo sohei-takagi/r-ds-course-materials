@@ -30,7 +30,7 @@ four <- weather |>
   mutate(absolute = abs(residual), squared = residual^2)
 four |>
   select(ebina_max_c, fitted, residual, absolute, squared) |>
-  mutate(across(everything(), ~ round(.x, 2)))
+  mutate(across(everything(), ~ round(.x, digits = 2)))
 
 error_summary <- function(errors) {
   c(
@@ -43,7 +43,7 @@ error_summary <- function(errors) {
 round(
   rbind(first_four = error_summary(four$residual),
         all_days = error_summary(weather$residual)),
-  2
+  digits = 2
 )
 
 rbind(
@@ -102,7 +102,7 @@ large_days <- weather |>
   arrange(desc(abs(residual))) |>
   slice_head(n = 5) |>
   select(date, yokohama_max_c, ebina_max_c, fitted, residual, ebina_quality) |>
-  mutate(across(c(fitted, residual), ~ round(.x, 2)))
+  mutate(across(c(fitted, residual), ~ round(.x, digits = 2)))
 large_days
 
 # 月ごとのずれ ----
@@ -132,7 +132,7 @@ cor(adjacent$yesterday, adjacent$today)
 set.seed(2406)
 shuffled <- daily[sample(seq_len(nrow(daily))), ]
 shuffled_fit <- lm(formula = ebina_max_c ~ yokohama_max_c, data = shuffled)
-round(rbind(original = coef(fit), shuffled = coef(shuffled_fit)), 4)
+round(rbind(original = coef(fit), shuffled = coef(shuffled_fit)), digits = 4)
 c(
   date_order = cor(adjacent$yesterday, adjacent$today),
   shuffled_order = cor(head(shuffled$residual, -1), tail(shuffled$residual, -1))
@@ -191,7 +191,7 @@ pattern_summary <- example_residuals |>
     .groups = "drop"
   )
 pattern_summary |>
-  mutate(across(c(center, spread), ~ round(.x, 2)))
+  mutate(across(c(center, spread), ~ round(.x, digits = 2)))
 
 # 曲がりに項を足す ----
 
@@ -222,7 +222,7 @@ temperature_bins <- weather |>
     .groups = "drop"
   )
 temperature_bins |>
-  mutate(across(c(center, spread), ~ round(.x, 2)))
+  mutate(across(c(center, spread), ~ round(.x, digits = 2)))
 
 # 信頼区間と予測区間 ----
 
@@ -262,7 +262,7 @@ round(
     mean = interval_from_se(estimate, mean_se, t_value),
     day = interval_from_se(estimate, one_day_se, t_value)
   ),
-  2
+  digits = 2
 )
 
 # 気温に応じた区間 ----
@@ -277,7 +277,7 @@ round(
     mean_width = mean_band[endpoints, "upr"] - mean_band[endpoints, "lwr"],
     day_width = day_band[endpoints, "upr"] - day_band[endpoints, "lwr"]
   ),
-  2
+  digits = 2
 )
 
 bands <- tibble(
@@ -330,8 +330,8 @@ toy <- data.frame(x = x, true_mean = 0.5 + x)
 toy$outcome <- toy$true_mean + rnorm(nrow(toy), mean = 0, sd = 0.8)
 toy_fit <- lm(formula = outcome ~ x, data = toy)
 target <- data.frame(x = 30)
-round(predict(toy_fit, newdata = target, interval = "confidence"), 2)
-round(predict(toy_fit, newdata = target, interval = "prediction"), 2)
+round(predict(toy_fit, newdata = target, interval = "confidence"), digits = 2)
+round(predict(toy_fit, newdata = target, interval = "prediction"), digits = 2)
 
 mean_ci <- predict(toy_fit, newdata = target, interval = "confidence")
 day_pi <- predict(toy_fit, newdata = target, interval = "prediction")
@@ -388,7 +388,7 @@ check_variant <- function(d) {
     width = unname(interval[1, "upr"] - interval[1, "lwr"])
   )
 }
-round(t(sapply(variants, check_variant)), 3)
+round(t(sapply(variants, check_variant)), digits = 3)
 
 # 残差の単位 ----
 
@@ -435,8 +435,8 @@ bind_rows(
   slice_max(weather, residual, n = 1, with_ties = FALSE)
 ) |>
   transmute(
-    date, observed = ebina_max_c, estimate = round(fitted, 2),
-    residual = round(residual, 2)
+    date, observed = ebina_max_c, estimate = round(fitted, digits = 2),
+    residual = round(residual, digits = 2)
   ) |>
   as.data.frame()
 

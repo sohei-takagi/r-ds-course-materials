@@ -14,7 +14,7 @@ outcomes <- tidyr::expand_grid(first = cards, second = cards, third = cards) |>
   mutate(average = (first + second + third) / 3)
 outcomes
 outcomes |>
-  count(average = round(average, 2), name = "ways")
+  count(average = round(average, digits = 2), name = "ways")
 
 # 同じ日が何回選ばれるか ----
 
@@ -24,8 +24,8 @@ tabulate(chosen, nbins = 3)
 mean(cards[chosen])
 weighted.mean(cards, w = tabulate(chosen, nbins = 3))
 
-patterns <- expand.grid(first = 1:3, second = 1:3, third = 1:3)
-unique_cards <- apply(patterns, 1, function(i) length(unique(i)))
+patterns <- expand_grid(first = 1:3, second = 1:3, third = 1:3)
+unique_cards <- apply(patterns, MARGIN = 1, FUN = n_distinct)
 table(unique_cards)
 sum(unique_cards == 3) / nrow(patterns)
 
@@ -34,7 +34,7 @@ sum(unique_cards == 3) / nrow(patterns)
 set.seed(73)
 without_replacement <- replicate(10, mean(sample(x = cards, size = 3, replace = FALSE)))
 with_replacement <- replicate(10, mean(sample(x = cards, size = 3, replace = TRUE)))
-round(rbind(without_replacement, with_replacement), 2)
+round(rbind(without_replacement, with_replacement), digits = 2)
 
 # ブートストラップによる区間推定 ----
 
@@ -66,7 +66,7 @@ tibble(mean_rentals = boot_means) |>
 # 分位点の取り出し方 ----
 
 eleven <- sort(boot_means[1:11])
-round(eleven, 1)
+round(eleven, digits = 1)
 c(second = eleven[2], middle = eleven[6], tenth = eleven[10])
 quantile(eleven, c(0.1, 0.5, 0.9))
 
@@ -85,7 +85,7 @@ independent_se <- sd(observed) / sqrt(n)
 finite_se <- independent_se * sqrt(1 - n / population_n)
 data.frame(
   method = c("resampling", "independent", "finite population"),
-  standard_error = round(c(sd(boot_means), independent_se, finite_se), 1)
+  standard_error = round(c(sd(boot_means), independent_se, finite_se), digits = 1)
 )
 
 # シミュレーション回数の点検 ----
@@ -116,17 +116,17 @@ boot_stats <- replicate(2000, {
   c(mean = mean(one_sample), median = median(one_sample))
 })
 dim(boot_stats)
-round(boot_stats[, 1:4], 1)
+round(boot_stats[, 1:4], digits = 1)
 
 stat_interval <- function(values) {
   c(
     lower = unname(quantile(values, 0.025)),
     middle = unname(median(values)),
     upper = unname(quantile(values, 0.975)),
-    different_values = length(unique(values))
+    different_values = n_distinct(values)
   )
 }
-round(t(apply(boot_stats, 1, stat_interval)), 1)
+round(t(apply(boot_stats, 1, stat_interval)), digits = 1)
 c(observed_mean = mean(observed), observed_median = median(observed))
 
 stat_table <- tibble(Mean = boot_stats["mean", ], Median = boot_stats["median", ]) |>
@@ -254,7 +254,7 @@ round(
     mean_difference = rowMeans(both_methods),
     standard_error = apply(both_methods, 1, sd)
   ),
-  1
+  digits = 1
 )
 
 # 同じ人の複数回の記録 ----
@@ -279,7 +279,7 @@ round(
     student_unit = quantile(person_boot, probs = probs),
     row_unit = quantile(row_boot, probs = probs)
   ),
-  1
+  digits = 1
 )
 
 # 連続した観測の再標本化（補足） ----

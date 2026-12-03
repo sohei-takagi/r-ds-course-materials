@@ -44,12 +44,12 @@ result_counts |>
 
 result_counts |>
   group_by(Gender) |>
-  mutate(within_gender = round(100 * people / sum(people), 1)) |>
+  mutate(within_gender = round(100 * people / sum(people), digits = 1)) |>
   select(Gender, Admit, people, within_gender)
 
 result_counts |>
   group_by(Admit) |>
-  mutate(within_admit = round(100 * people / sum(people), 1)) |>
+  mutate(within_admit = round(100 * people / sum(people), digits = 1)) |>
   select(Admit, Gender, people, within_admit)
 
 # 専攻別の合格率 ----
@@ -93,9 +93,9 @@ two_departments |>
     hand_check = 100 / applicants
   ) |>
   transmute(
-    Dept, applicants, original = round(admit_pct, 2),
-    reclassified = round(pct_if_one_reclassified, 2),
-    change_points = round(change_points, 2), hand_check = round(hand_check, 2)
+    Dept, applicants, original = round(admit_pct, digits = 2),
+    reclassified = round(pct_if_one_reclassified, digits = 2),
+    change_points = round(change_points, digits = 2), hand_check = round(hand_check, digits = 2)
   )
 
 two_departments |>

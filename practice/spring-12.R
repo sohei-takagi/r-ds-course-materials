@@ -61,7 +61,7 @@ for (i in seq_along(months)) {
 }
 tibble(month = months, mean_ppb = monthly_means)
 
-# 添字の間違い ----
+# インデックスの間違い ----
 
 trial <- rep(NA_real_, 2)
 month_pair <- c(5, 6)

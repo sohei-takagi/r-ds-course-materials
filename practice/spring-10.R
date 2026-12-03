@@ -347,7 +347,7 @@ ggplot(departures, aes(x = month, y = year, fill = departure_c)) +
 
 departures |>
   group_by(month) |>
-  summarize(observations = n(), mean_departure = round(mean(departure_c), 8))
+  summarize(observations = n(), mean_departure = round(mean(departure_c), digits = 8))
 
 # 基準期間を替える ----
 
@@ -361,7 +361,7 @@ later <- nottingham |>
   mutate(difference_c = celsius - reference_1920s_c)
 later |>
   group_by(month) |>
-  summarize(mean_change = round(mean(difference_c), 2))
+  summarize(mean_change = round(mean(difference_c), digits = 2))
 
 # 基準を変えた比較 ----
 

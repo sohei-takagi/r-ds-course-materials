@@ -217,7 +217,7 @@ p_path <- sapply(b_values, function(b) {
   hits <- sum(abs(simulated[seq_len(b)]) >= abs(observed))
   (hits + 1) / (b + 1)
 })
-data.frame(b_values, estimated_p = round(p_path, 3))
+data.frame(b_values, estimated_p = round(p_path, digits = 3))
 
 # 少人数で取り得る p 値 ----
 
@@ -318,7 +318,7 @@ check_constant_shift <- function(shift) {
 }
 candidate_shifts <- c(0, 1, 2, 3, 4, 5, 6)
 checks <- t(sapply(candidate_shifts, check_constant_shift))
-data.frame(all_receive = candidate_shifts, round(checks, 3))
+data.frame(all_receive = candidate_shifts, round(checks, digits = 3))
 
 # 実験記録の点検 ----
 

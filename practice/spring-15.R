@@ -90,7 +90,7 @@ day_pairs |>
     weekend_higher = sum(difference > 0),
     equal = sum(difference == 0),
     workday_higher = sum(difference < 0),
-    pct_weekend_higher = round(100 * mean(difference > 0), 1)
+    pct_weekend_higher = round(100 * mean(difference > 0), digits = 1)
   )
 
 # 利用区分別の比較 ----
@@ -148,7 +148,7 @@ races |>
 
 # 春の期末レポートは，次の問 1〜4 を一つにまとめます。
 
-# - Positron または RStudio で見本から書き始める方は，実習ファイル一式の `examples/ozone-report.qmd` を `data` フォルダーと並ぶ場所にコピーし，例えば `spring-report.qmd` と名前を付けます。`embed-resources: true` を残し，表題，本文，R コードを自分の問 1〜4 に合わせて書き換えましょう。提出するのは原稿の `.qmd` と，そこから作った `.html` です。CSV を使った場合は，原稿から見たファイルの位置を保って一緒に ZIP にまとめます。
+# - Positron または RStudio で見本から書き始める方は，実習ファイル一式の `examples/ozone-report.qmd` を `data` フォルダーと並ぶ場所にコピーし，例えば `spring-report.qmd` と名前を付けます。`embed-resources: true` を残し，表題，本文，R コードを自分の問 1〜4 に合わせて書き換えましょう。提出するのは原稿の `.qmd` と，そこから作った `.html` です。手元のデータファイルを読み込んだ場合は，原稿から見たファイルの位置を保って一緒に ZIP にまとめます。
 
 # - 配布ノートを使う場合は，選んだ題材のノートをコピーします。提出用のコピーには「実習の準備」と分析に使うセルを実行する順に残し，問 1〜4 の回答を書き加えてください。コード，図表，説明を保存した `.ipynb` を提出します。
 
@@ -292,7 +292,7 @@ focus <- branch_use |>
     books_daily = books,
     children_annual = children_2024,
     total_annual = total_2024,
-    children_pct = round(children_pct, 1)
+    children_pct = round(children_pct, digits = 1)
   )
 focus
 

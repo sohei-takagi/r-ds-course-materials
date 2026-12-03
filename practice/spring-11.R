@@ -66,7 +66,7 @@ pairs_long <- bind_rows(
 )
 pairs_long |>
   group_by(group) |>
-  summarize(points = n(), x_mean = mean(x), correlation = round(cor(x, y), 3))
+  summarize(points = n(), x_mean = mean(x), correlation = round(cor(x, y), digits = 3))
 
 ggplot(pairs_long, aes(x = x, y = y)) +
   geom_point(size = 2.3, color = "#286374") +
