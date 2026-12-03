@@ -348,7 +348,7 @@ filter(report, is.na(count))
 filter(report, count == 0)
 report_dates[!report_dates %in% report$day]
 
-# 図書館の 1 日平均（補足） ----
+# 図書館の 1 日平均（発展） ----
 
 daily_path <- "data/library-daily.csv"
 read_lines(daily_path, n_max = 3)

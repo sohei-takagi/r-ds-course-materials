@@ -342,7 +342,7 @@ week |>
   mutate(reversed = reversed_c)
 table(cut(reversed_c, breaks = limits, right = FALSE))
 
-# 累積度数と割合（補足） ----
+# 累積度数と割合（発展） ----
 
 thresholds_c <- c(25, 30, 35)
 c(sum(temp_c <= 25), sum(temp_c <= 30), sum(temp_c <= 35))

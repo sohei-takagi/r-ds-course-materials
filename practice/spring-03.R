@@ -325,7 +325,7 @@ air |>
   filter(Month == 6, Day == 7) |>
   select(Month, Day, Ozone)
 
-# 値が記録されていない日（補足） ----
+# 値が記録されていない日（発展） ----
 
 calendar <- air |>
   select(Month, Day, Ozone) |>
@@ -343,7 +343,7 @@ ggplot(calendar, aes(x = Day, y = factor(Month, levels = 9:5), fill = status)) +
   labs(x = "Day", y = "Month", fill = NULL) +
   theme(legend.position = "bottom")
 
-# オゾン濃度の記録と気温（補足） ----
+# オゾン濃度の記録と気温（発展） ----
 
 june_weather <- air |>
   filter(Month == 6) |>

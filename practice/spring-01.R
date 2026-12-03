@@ -132,7 +132,7 @@ dplyr::filter(weather, date == as.Date("2024-07-15"))
 target_date <- as.Date("2024-06-03")
 filter(weather, date == target_date)
 
-# 地点間の気温差（補足） ----
+# 地点間の気温差（発展） ----
 
 # 気温差の計算 ----
 
@@ -186,7 +186,7 @@ weather_gap |>
   slice_max(abs(gap_c), n = 1) |>
   select(date, yokohama_max_c, ebina_max_c, gap_c)
 
-# 月別の散布図（補足） ----
+# 月別の散布図（発展） ----
 
 # 6 月と 8 月の違い ----
 

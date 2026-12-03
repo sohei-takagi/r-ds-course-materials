@@ -252,7 +252,7 @@ bike |>
   filter(between(date, as.Date("2012-10-26"), as.Date("2012-11-01"))) |>
   select(date, casual, registered, cnt, workingday, weathersit)
 
-# 翌日の貸出件数の予測範囲（補足） ----
+# 翌日の貸出件数の予測範囲（発展） ----
 
 october_start <- as.Date("2012-10-01")
 summer_errors <- errors |>
@@ -311,7 +311,7 @@ daily_ranges |>
 # 回答
 #
 
-# 学習期間の長さ（補足） ----
+# 学習期間の長さ（発展） ----
 
 predict_recent <- function(data, start, days) {
   end <- seq(start, by = "month", length.out = 2)[2]
@@ -371,7 +371,7 @@ august_inputs |>
     recent = as.numeric(predict(recent_fit, newdata = august_inputs))
   )
 
-# 1 週間先までの予測（補足） ----
+# 1 週間先までの予測（発展） ----
 
 # 最初の 1 週間 ----
 

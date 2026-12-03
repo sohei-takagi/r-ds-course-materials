@@ -258,7 +258,7 @@ library_long |>
 # 回答
 #
 
-# 気温と降水量（補足） ----
+# 気温と降水量（発展） ----
 
 measurements <- tibble(
   station = rep(c("Yokohama", "Sapporo"), each = 4),
@@ -276,7 +276,7 @@ climate <- measurements |>
   )
 climate
 
-# 図書館の年度別貸出（補足） ----
+# 図書館の年度別貸出（発展） ----
 
 loans <- read_csv(file = "data/library-loans.csv", show_col_types = FALSE)
 names(loans)
@@ -356,7 +356,7 @@ loan_changes |>
   arrange(desc(change)) |>
   head(3)
 
-# 指標と月が入った列名（補足） ----
+# 指標と月が入った列名（発展） ----
 
 climate_wide <- tibble(
   station = c("Yokohama", "Sapporo"),
@@ -484,7 +484,7 @@ readings_with_d |>
 # 回答
 #
 
-# 記録のない組合せ（補足） ----
+# 記録のない組合せ（発展） ----
 
 scheduled <- tibble(
   room = c("East", "East", "West", "West", "South"),

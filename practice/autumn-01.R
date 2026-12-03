@@ -231,7 +231,7 @@ compare_estimates <- function(estimates, target) {
 round(rbind(first_year_90 = compare_estimates(from_first_year, target_mean),
             both_years_30 = compare_estimates(from_both_years, target_mean)), digits = 1)
 
-# 一部の日の記録が届かない場合（補足） ----
+# 一部の日の記録が届かない場合（発展） ----
 
 weather_groups <- bike |>
   dplyr::group_by(weathersit) |>
@@ -279,7 +279,7 @@ c(
   maximum_for_five = (known_sum + 100 * missing_n) / length(five_days)
 )
 
-# 調査日数の見積もり（補足） ----
+# 調査日数の見積もり（発展） ----
 
 se_for_n <- function(n, population_sd, population_n) {
   population_sd * sqrt((1 - n / population_n) / n)
@@ -305,7 +305,7 @@ data.frame(
   required_days = sapply(assumed_spread, needed_days, goal_se = 200)
 )
 
-# 平均から合計と割合へ（補足） ----
+# 平均から合計と割合へ（発展） ----
 
 sample_mean <- mean(bike$cnt[selected])
 estimated_total <- nrow(bike) * sample_mean

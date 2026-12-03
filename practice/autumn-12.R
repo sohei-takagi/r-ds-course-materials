@@ -273,7 +273,7 @@ draw_digits(image_table(changed_images)) +
 
 # 確認例 ----
 
-# 数字を平均した画像（補足） ----
+# 数字を平均した画像（発展） ----
 
 training |>
   group_by(digit) |>
@@ -363,7 +363,7 @@ ggplot(results, aes(x = upper_left, y = lower_left)) +
   theme_minimal(base_size = 12) +
   theme(legend.position = "bottom")
 
-# 確率と実際の割合（補足） ----
+# 確率と実際の割合（発展） ----
 
 high_group <- results |>
   filter(prob_eight > 0.8)
@@ -426,7 +426,7 @@ results |>
     brier = mean((p - actual)^2), .groups = "drop"
   )
 
-# 説明変数を替えた比較（補足） ----
+# 説明変数を替えた比較（発展） ----
 
 # 1. `lower_left` だけの式を作ります。学習用の枚数，評価した画像，判定のしきい値を本文とそろえ，三つの式による誤読の枚数を一つの表にしてください。
 

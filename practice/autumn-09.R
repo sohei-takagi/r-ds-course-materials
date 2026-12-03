@@ -207,7 +207,7 @@ week_ahead |>
 # 回答
 #
 
-# 過去 3 日の平均（補足） ----
+# 過去 3 日の平均（発展） ----
 
 moving <- bike |>
   arrange(date) |>
@@ -312,7 +312,7 @@ history |>
 # 回答
 #
 
-# 気温を予測する（補足） ----
+# 気温を予測する（発展） ----
 
 weather <- read_csv(file = "data/kanagawa-temperature.csv", show_col_types = FALSE) |>
   arrange(date)

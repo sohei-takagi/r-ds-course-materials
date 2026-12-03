@@ -75,7 +75,7 @@ july_source[july_source != report_source]
 # 回答
 #
 
-# CSV を使うレポート（補足） ----
+# CSV を使うレポート（発展） ----
 
 # フォルダーの構造 ----
 
@@ -166,7 +166,7 @@ read_csv(file = "data/library-loans.csv", show_col_types = FALSE) |>
 
 # グラフを渡す前の読み合わせ ----
 
-# 館名を替えたレポート（補足） ----
+# 館名を替えたレポート（発展） ----
 
 # 1. `library_name` を好きな 2 館に替え，それぞれの HTML を別名で保存します。2 枚目の本文や図に，1 館目の名前や冊数が残った箇所がないか調べてください。
 

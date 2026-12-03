@@ -220,7 +220,7 @@ set.seed(420)
 january_boot <- bootstrap_mean(january_days, 2000)
 c(center = mean(january_days), quantile(january_boot, c(0.025, 0.975)))
 
-# 対応を保った再標本化（補足） ----
+# 対応を保った再標本化（発展） ----
 
 paired <- sample_days |>
   select(dteday, registered, casual) |>
@@ -282,7 +282,7 @@ round(
   digits = 1
 )
 
-# 連続した観測の再標本化（補足） ----
+# 連続した観測の再標本化（発展） ----
 
 sales <- tibble(
   day = 1:8,

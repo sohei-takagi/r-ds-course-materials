@@ -149,7 +149,7 @@ lunch_table
 # 回答
 #
 
-# 支出と累計（補足） ----
+# 支出と累計（発展） ----
 
 # 水曜日までの昼食代 ----
 
@@ -233,7 +233,7 @@ mean(c(last_week, this_purchases))
 (sum(last_week) + sum(this_purchases)) /
   (length(last_week) + length(this_purchases))
 
-# 並べ替えと順位（補足） ----
+# 並べ替えと順位（発展） ----
 
 # 金額順に並べる ----
 
@@ -338,7 +338,7 @@ monday_receipts <- lunch_receipts[names(lunch_receipts) == "月"]
 monday_receipts
 sum(monday_receipts)
 
-# 図書館の貸出冊数（補足） ----
+# 図書館の貸出冊数（発展） ----
 
 # 館ごとの合計 ----
 

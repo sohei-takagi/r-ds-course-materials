@@ -292,7 +292,7 @@ c(
   mean_of_completed = mean(last_five$elapsed[last_five$started_checkout])
 )
 
-# 平均の差を確かめる（補足） ----
+# 平均の差を確かめる（発展） ----
 
 # シェアサイクルの貸出件数 ----
 

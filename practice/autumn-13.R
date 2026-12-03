@@ -355,7 +355,7 @@ review_candidates |>
   arrange(automatic_errors, images_to_review) |>
   slice_head(n = 1)
 
-# ROC 曲線と適合率・再現率（補足） ----
+# ROC 曲線と適合率・再現率（発展） ----
 
 # 極端なしきい値 ----
 
@@ -465,7 +465,7 @@ tibble(
     if_excluding_boundary = if_else(score > 0.8, 8L, 3L)
   )
 
-# 人に回す範囲と誤読（補足） ----
+# 人に回す範囲と誤読（発展） ----
 
 # 1. 確率が 0.35 以上 0.65 未満の字だけを人に回すとします。人が読む枚数と，自動で読んだ部分に残る誤読数を求め，本文の 0.2〜0.8 の場合と比べてください。
 

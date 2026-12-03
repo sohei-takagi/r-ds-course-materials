@@ -307,7 +307,7 @@ by_date |>
     joined_correlation = cor(yokohama_max_c, ebina_max_c)
   )
 
-# 日別の関係と月別の関係（補足） ----
+# 日別の関係と月別の関係（発展） ----
 
 weather <- weather |>
   mutate(month = format(date, "%m"))

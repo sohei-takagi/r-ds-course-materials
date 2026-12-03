@@ -335,7 +335,7 @@ delivery |>
 # 回答
 #
 
-# 一時利用と登録利用（補足） ----
+# 一時利用と登録利用（発展） ----
 
 member_days <- bike |>
   select(date, day_type, casual, registered) |>
@@ -455,7 +455,7 @@ part_errors |>
 # 回答
 #
 
-# 必要な個数を決める（補足） ----
+# 必要な個数を決める（発展） ----
 
 plans <- tibble(
   day = 1:10,

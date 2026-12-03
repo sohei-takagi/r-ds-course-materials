@@ -225,7 +225,7 @@ people <- c(4, 6, 8, 10)
 number_of_ways <- choose(people, people / 2)
 data.frame(people, number_of_ways, minimum_two_sided = 2 / number_of_ways)
 
-# 得点と検定統計量（補足） ----
+# 得点と検定統計量（発展） ----
 
 # 合格者の割合 ----
 
@@ -284,7 +284,7 @@ decision_table <- data.frame(
 decision_table$chance_under_null <- decision_table$rejected / ncol(allocations)
 decision_table
 
-# ペアごとの割付（補足） ----
+# ペアごとの割付（発展） ----
 
 pairs_of_people <- cbind(c(1, 5), c(2, 6), c(3, 7), c(4, 8))
 colnames(pairs_of_people) <- paste0("pair", 1:4)
@@ -298,7 +298,7 @@ paired_differences <- apply(choices, 1, function(choice) {
 table(paired_differences)
 c(observed = observed, p = mean(abs(paired_differences) >= abs(observed)))
 
-# 一定の効果を仮定した比較（補足） ----
+# 一定の効果を仮定した比較（発展） ----
 
 shift <- 2
 assumed_under_usual <- score - shift * (seq_along(score) %in% new_ids)

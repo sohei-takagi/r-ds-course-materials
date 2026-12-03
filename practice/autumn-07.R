@@ -239,7 +239,7 @@ candidates$fit_without_one <- predict(
 candidates$change <- candidates$fit_without_one - candidates$fit_all
 round(candidates, digits = 2)
 
-# 材積と幹の形（補足） ----
+# 材積と幹の形（発展） ----
 
 wood <- wood |>
   mutate(
@@ -267,7 +267,7 @@ round(
 tree_30cm <- data.frame(diameter_cm = 30, height_m = 23)
 predict(fit_metric, newdata = tree_30cm)
 
-# 駅からの徒歩時間と家賃（補足） ----
+# 駅からの徒歩時間と家賃（発展） ----
 
 rooms <- tibble(
   room = 1:12,

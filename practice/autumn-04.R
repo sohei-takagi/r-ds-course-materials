@@ -309,7 +309,7 @@ c(
   upper_if_all_took = (passed_on_exam + absent) / assigned
 )
 
-# 動画の配布と実際の視聴（補足） ----
+# 動画の配布と実際の視聴（発展） ----
 
 access_record <- tibble(
   access = c("available", "available", "unavailable"),
@@ -366,7 +366,7 @@ record_layout <- tibble(
 )
 glimpse(record_layout)
 
-# 調査の例への応用（補足） ----
+# 調査の例への応用（発展） ----
 
 # 1. 「以前からこの駐輪場をよく利用する」を図のどこに置きますか。案内を見ることと，正しく駐輪することの両方につながるかを考えます。
 

@@ -304,7 +304,7 @@ ggplot(bands, aes(x = x)) +
   theme_minimal(base_size = 12) +
   theme(legend.position = "bottom")
 
-# 別の期間での確かめ方（補足） ----
+# 別の期間での確かめ方（発展） ----
 
 early <- weather |>
   filter(date < as.Date("2024-08-01"))

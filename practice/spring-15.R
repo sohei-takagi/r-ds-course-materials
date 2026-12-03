@@ -264,7 +264,7 @@ ggplot(station_days, aes(x = date, y = gap_c)) +
   labs(x = "Date in 2024", y = "Ebina minus Yokohama (°C)") +
   theme(legend.position = "bottom")
 
-# 館ごとの冊数と構成比（補足） ----
+# 館ごとの冊数と構成比（発展） ----
 
 branch_use <- library_loans |>
   left_join(library_daily, by = "library", relationship = "one-to-one") |>
@@ -300,7 +300,7 @@ ggplot(branch_use, aes(x = books, y = children_pct)) +
   geom_point(size = 2.7, color = "#276778") +
   labs(x = "Books loaned per day", y = "Children's books (%)")
 
-# コースの記録と外れた点（補足） ----
+# コースの記録と外れた点（発展） ----
 
 races |>
   filter(dist == 3) |>
@@ -367,7 +367,7 @@ races |>
 # 回答
 #
 
-# 比較期間を動かす（補足） ----
+# 比較期間を動かす（発展） ----
 
 # 月別の集計 ----
 
@@ -510,7 +510,7 @@ library_loans |>
 # 回答
 #
 
-# 地域館の年度比較（補足） ----
+# 地域館の年度比較（発展） ----
 
 # 基準年度と単位 ----
 
@@ -592,7 +592,7 @@ library_loans |>
 
 # 比べ方を文にする ----
 
-# 年度と順位（補足） ----
+# 年度と順位（発展） ----
 
 # 1. 2023 年度から冊数が減った 4 館を取り出し，減少冊数と減少率の大きい順に並べます。どちらを比較したかを書かず，「減った順」とだけ見出しを付けると何が伝わらないでしょうか。
 

@@ -155,7 +155,7 @@ tibble(reported = c("7.54", "7.45")) |>
 # 回答
 #
 
-# 1 日の時間配分（補足） ----
+# 1 日の時間配分（発展） ----
 
 # 大分類と小分類 ----
 
@@ -274,7 +274,7 @@ toy_sample |>
 
 # 調査対象を限定した質問 ----
 
-# 配布用の集計表（補足） ----
+# 配布用の集計表（発展） ----
 
 study_days <- tribble(
   ~day,   ~people, ~mean_minutes,
@@ -298,7 +298,7 @@ study_days
 # 回答
 #
 
-# 年報の「総数」（補足） ----
+# 年報の「総数」（発展） ----
 
 loans <- read_csv(file = "data/library-loans.csv", show_col_types = FALSE)
 loans |>
@@ -326,7 +326,7 @@ loans |>
 # 回答
 #
 
-# 公表人口の単位（補足） ----
+# 公表人口の単位（発展） ----
 
 # 表頭の単位 ----
 

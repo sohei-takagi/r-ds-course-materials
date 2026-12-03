@@ -85,10 +85,15 @@ checked <- left_join(
 )
 checked
 
-inner_join(new_loans, catalogue, by = "book_id", relationship = "many-to-one") |>
-  count(genre, name = "loan_count")
-checked |>
-  count(genre, name = "loan_count")
+matched_loans <- inner_join(
+  new_loans,
+  catalogue,
+  by = "book_id",
+  relationship = "many-to-one"
+)
+matched_loans
+count(matched_loans, genre, name = "loan_count")
+count(checked, genre, name = "loan_count")
 
 # 片方の表にしかないキー ----
 
@@ -234,7 +239,7 @@ labels
 # 回答
 #
 
-# 館別・年度別の表（補足） ----
+# 館別・年度別の表（発展） ----
 
 # 館と年度の整然データ ----
 
@@ -357,7 +362,7 @@ counter_with_id |>
 # 回答
 #
 
-# 改訂日のある対応表（補足） ----
+# 改訂日のある対応表（発展） ----
 
 dated_loans <- tibble(
   loan_id = 21:24,
@@ -419,7 +424,7 @@ as_of |>
 # 回答
 #
 
-# 出発地と目的地の照合（補足） ----
+# 出発地と目的地の照合（発展） ----
 
 # 左右で異なる列名 ----
 
@@ -515,7 +520,7 @@ two_origins |>
 
 # 空港名簿と運航記録 ----
 
-# 1. 1 月 1 日の `origin` の種類数と，出発名簿で使った `faa` の種類数が違うのはなぜでしょうか。名簿側から `semi_join()` して，この日の記録に出発地として現れた空港だけを抽出します。
+# 1. 1 月 1 日の `origin` の種類数と，出発名簿で使った `faa` の種類数が違うのはなぜでしょうか。名簿を左にして `semi_join()` で行を選び，この日の記録に出発地として現れた空港だけを取り出してください。
 
 # 問 1 のコード
 
@@ -543,7 +548,7 @@ two_origins |>
 # 回答
 #
 
-# 複数の主題を持つ本（補足） ----
+# 複数の主題を持つ本（発展） ----
 
 # 本とタグの対応表 ----
 
